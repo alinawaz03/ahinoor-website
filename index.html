@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AHINOOR | Exclusive Stitched &amp; Embroidered Women &amp; Girls Wear</title>
   <meta name="description" content="Shop exclusive stitched and hand-embroidered co-ords, kurtis, and frocks for women & girls at AHINOOR. 100% Free Delivery all over Pakistan." />
+  <link rel="canonical" href="https://ahinoor.online/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AHINOOR" />
   <meta property="og:title" content="AHINOOR | Stitched & Embroidered Women & Girls Wear" />
@@ -356,7 +357,7 @@
     </div>
   </section>
 
-  <!-- Animated Picture Category Circles (No Size Chart Circle at End, New Arrivals Auto-Hides When Empty) -->
+  <!-- Animated Picture Category Circles -->
   <section class="py-7 sm:py-9 bg-[#FAF7F2] dark:bg-[#1A1215] border-b border-[#E4DDD0] dark:border-[#3E2E33]">
     <div class="max-w-5xl mx-auto px-4">
       <div class="flex items-center justify-start sm:justify-center gap-5 sm:gap-9 overflow-x-auto no-scrollbar py-2">
@@ -1249,7 +1250,6 @@
       }
     };
 
-    // Hide New Arrivals circle & badge if there are no new arrivals; sync images dynamically
     window.syncCategoryCircleImages = function() {
       const allFirst = window.PRODUCTS[0];
       const newItems = window.PRODUCTS.filter(p => p.isNew);
