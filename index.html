@@ -184,6 +184,7 @@
 </head>
 <body class="antialiased selection:bg-brand-maroon selection:text-white pb-24 md:pb-0">
 
+  <!-- Active Sale Advertisement Strip -->
   <div id="sale-ad-strip" class="hidden bg-gradient-to-r from-[#8B1E3F] via-[#6A2338] to-[#9E7B3E] text-white py-2.5 px-4 border-b border-white/15">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-center">
       <span id="sale-ad-badge" class="bg-[#F5F2EC] text-brand-maroon text-[10px] font-extrabold uppercase tracking-widest px-3 py-0.5 rounded-full">🎉 SALE LIVE</span>
@@ -192,6 +193,7 @@
     </div>
   </div>
 
+  <!-- Top Running Marquee Bar -->
   <div class="bg-[#2E1119] text-[#F5F2EC] text-xs py-2.5 border-b border-white/10 ticker-wrap">
     <div class="ticker-move">
       <div class="flex items-center space-x-8 px-6 font-medium tracking-wide">
@@ -215,6 +217,7 @@
     </div>
   </div>
 
+  <!-- Header -->
   <header class="sticky top-0 z-40 bg-gradient-to-r from-[#FDFBF7] via-[#F7EFE6] to-[#EFE4D6] dark:from-[#241A1E] dark:via-[#1F1418] dark:to-[#181013] backdrop-blur-md border-b border-[#DFD2BE] dark:border-[#3E2E33] shadow-[0_2px_16px_rgba(106,35,56,0.06)]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 sm:h-[84px] flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 lg:hidden">
@@ -255,7 +258,7 @@
 
         <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full bg-white/85 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs text-[11px] font-bold" title="Order History">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span class="hidden sm:inline">History</span>
+          <span id="header-account-label" class="hidden sm:inline">History</span>
         </button>
 
         <button type="button" onclick="toggleTheme()" class="p-2 rounded-full bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" title="Toggle Dark/Light Mode">
@@ -279,13 +282,14 @@
       <a id="mobile-new-link" href="#collection" onclick="filterProducts('new'); toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon">NEW ARRIVALS</a>
       <a href="#collection" onclick="filterProducts('all'); toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">PRET COLLECTION</a>
       <button type="button" onclick="toggleMobileMenu(); openTrackModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-teal dark:text-[#4ADE80] text-left w-full">📍 TRACK ORDER</button>
-      <button type="button" onclick="toggleMobileMenu(); openHistoryModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">🕒 HISTORY</button>
+      <button type="button" onclick="toggleMobileMenu(); openHistoryModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">🕒 ACCOUNT &amp; HISTORY</button>
       <button type="button" onclick="toggleMobileMenu(); openSizeChartModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">📏 OFFICIAL SIZE CHART</button>
       <a href="#custom-naap" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">CUSTOM STITCH &amp; EMBROIDERY</a>
       <a href="#reviews-section" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">CUSTOMER REVIEWS (20)</a>
     </div>
   </header>
 
+  <!-- Hero Section -->
   <section class="relative overflow-hidden bg-gradient-to-br from-[#F5F2EC] via-[#EFECE4] to-[#E6DFD3] dark:from-[#1E1519] dark:via-[#181014] dark:to-[#120B0E] border-b border-[#E2DBD0] dark:border-[#3E2E33]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -336,6 +340,7 @@
     </div>
   </section>
 
+  <!-- Animated Picture Category Circles -->
   <section class="py-7 sm:py-9 bg-[#FAF7F2] dark:bg-[#1A1215] border-b border-[#E4DDD0] dark:border-[#3E2E33]">
     <div class="max-w-5xl mx-auto px-4">
       <div class="flex items-center justify-start sm:justify-center gap-5 sm:gap-9 overflow-x-auto no-scrollbar py-2">
@@ -374,6 +379,7 @@
     </div>
   </section>
 
+  <!-- Catalog Section -->
   <section id="collection" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div id="catalog-sale-ad-card" class="hidden mb-7 bg-gradient-to-r from-[#6A2338] via-[#4A1727] to-[#2E1119] text-white rounded-2xl p-4 sm:p-5 border border-[#E5C687]/40 shadow-md flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-3 text-center sm:text-left">
@@ -412,6 +418,7 @@
     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7"></div>
   </section>
 
+  <!-- Brand Assurance & Trust Strip -->
   <section class="py-10 bg-white dark:bg-[#1A1215] border-y border-[#E2DBD0] dark:border-[#3E2E33]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
@@ -423,6 +430,7 @@
     </div>
   </section>
 
+  <!-- Bespoke Custom Stitching & Embroidery Order Section -->
   <section id="custom-naap" class="py-14 sm:py-24 bg-[#EAE4D9] dark:bg-[#181013] border-b border-[#DDD5C7] dark:border-[#3E2E33]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -479,7 +487,7 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">MOBILE NUMBER *</label>
-                  <input type="tel" id="naap-phone" required oninput="autoFillCustomerProfile(this.value, 'naap')" placeholder="03xx xxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" />
+                  <input type="tel" id="naap-phone" required placeholder="03xx xxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" />
                 </div>
               </div>
 
@@ -526,15 +534,9 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">HISTORY PASSWORD (FOR FIRST ORDER)</label>
-                  <input type="password" id="naap-password" minlength="4" placeholder="Password (to view history later)" class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">DELIVERY ADDRESS *</label>
-                  <input type="text" id="naap-address" required placeholder="House/Street, Area, City..." class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" />
-                </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">DELIVERY ADDRESS *</label>
+                <input type="text" id="naap-address" required placeholder="House/Street, Area, City..." class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" />
               </div>
 
               <div>
@@ -554,6 +556,7 @@
     </div>
   </section>
 
+  <!-- Customer Reviews Section -->
   <section id="reviews-section" class="py-16 sm:py-24 bg-gradient-to-b from-[#F5F2EC] via-[#F0EAE0] to-[#F5F2EC] dark:from-[#181215] dark:via-[#140E11] dark:to-[#181215] border-b border-[#E2DBD0] dark:border-[#3E2E33] px-4">
     <div class="max-w-4xl mx-auto">
       <div class="text-center space-y-2.5 mb-10 sm:mb-12">
@@ -595,6 +598,7 @@
     </div>
   </section>
 
+  <!-- Official Instagram Section -->
   <section id="instagram-section" class="py-16 sm:py-20 bg-[#F5F2EC] dark:bg-[#181215] border-b border-[#E2DBD0] dark:border-[#3E2E33] text-center px-4">
     <div class="max-w-2xl mx-auto space-y-4">
       <div class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase text-brand-maroon dark:text-[#E5C687]"><span>FOLLOW ON INSTAGRAM</span></div>
@@ -606,6 +610,7 @@
     </div>
   </section>
 
+  <!-- Footer -->
   <footer class="bg-[#EDE8DF] dark:bg-[#140E11] text-brand-charcoal dark:text-[#EFECE4] py-12 pb-24 sm:pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-[#DCD4C6] dark:border-[#3E2E33]">
@@ -629,9 +634,9 @@
         <div>
           <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-brand-charcoal dark:text-[#F3EFEA] mb-3">ORDER &amp; TRACKING</h4>
           <ul class="space-y-2 text-xs text-brand-muted dark:text-[#B5A8A3]">
-            <li>1. Book online &amp; save your password &amp; address</li>
+            <li>1. Login with Google or Gmail + Phone once</li>
             <li>2. Check status or cancel before dispatch via Track Order</li>
-            <li>3. View all past orders &amp; PostEx IDs in History</li>
+            <li>3. View all your orders instantly in History</li>
           </ul>
         </div>
       </div>
@@ -641,6 +646,7 @@
     </div>
   </footer>
 
+  <!-- Mobile Bottom Floating Animated Tab Bar -->
   <nav aria-label="Mobile Navigation Tabs" class="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 v10-mobile-dock rounded-full px-2 py-1.5 flex items-center gap-1">
     <a href="#" onclick="setMobileActiveTab(this)" class="v10-mob-btn is-active" aria-label="Home"><span>🏠</span><span class="v10-mob-label">Home</span></a>
     <a href="#collection" onclick="document.getElementById('catalog-search')?.focus(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Search"><span>🔍</span><span class="v10-mob-label">Search</span></a>
@@ -649,6 +655,62 @@
     <button type="button" onclick="openCartDrawer(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Bag"><span>🛍️</span><span class="v10-mob-label">Bag</span></button>
   </nav>
 
+  <!-- Customer Login / Create Account Gate Modal (Opens First Before Ordering) -->
+  <div id="customer-auth-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
+      <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">AHINOOR ACCOUNT</span>
+          <h3 class="font-editorial text-xl sm:text-2xl font-bold">Login To Order &amp; History</h3>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <button type="button" onclick="loginWithGoogleAccount()" class="w-full py-3 px-4 rounded-xl bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-white border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon font-bold text-xs flex items-center justify-center gap-2.5 shadow-2xs transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.76-2.4 3.6v3h3.88c2.27-2.09 3.54-5.17 3.54-8.84z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.27v3.09C3.24 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.27C.46 8.23 0 10.06 0 12s.46 3.77 1.27 5.38l4.01-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.27 6.62l4.01 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-[#DFD7C8] dark:border-[#3E2E33]"></div>
+          <span class="mx-3 text-[10px] font-bold uppercase tracking-wider text-brand-muted">OR CREATE / LOGIN WITH DETAILS</span>
+          <div class="flex-grow border-t border-[#DFD7C8] dark:border-[#3E2E33]"></div>
+        </div>
+
+        <form onsubmit="submitManualCustomerAccount(event)" class="space-y-3">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Full Name *</label>
+            <input type="text" id="auth-name" required placeholder="Aapka Naam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Gmail Account *</label>
+              <input type="email" id="auth-email" required placeholder="name@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Mobile Number *</label>
+              <input type="tel" id="auth-phone" required placeholder="03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Delivery Address *</label>
+            <textarea id="auth-address" rows="2" required placeholder="House/Street, Area, City..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm"></textarea>
+          </div>
+          <button type="submit" class="btn-sheen w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
+            ✓ CONTINUE TO ORDER &amp; HISTORY
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verified Buyer Review Submission Modal -->
   <div id="review-submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
@@ -665,6 +727,7 @@
     </div>
   </div>
 
+  <!-- Customer Order & PostEx Tracking Modal -->
   <div id="track-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-teal text-white px-6 py-4 flex items-center justify-between">
@@ -681,25 +744,31 @@
     </div>
   </div>
 
+  <!-- Customer Order History Modal (Instant Show For Logged-In Customer) -->
   <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
         <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">CUSTOMER ACCOUNT</span><h3 class="font-editorial text-xl sm:text-2xl font-bold">My Order History</h3></div>
         <button type="button" onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
       </div>
-      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
-        <form onsubmit="lookupCustomerHistory(event)" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input type="tel" id="history-phone" required placeholder="Mobile Number (03xx xxxxxxx)" class="px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm focus:outline-none focus:border-brand-maroon" />
-            <input type="password" id="history-password" required placeholder="Your Order Password" class="px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm focus:outline-none focus:border-brand-maroon" />
+
+      <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div id="history-account-bar" class="hidden p-3.5 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <p id="history-user-name" class="font-bold text-brand-maroon dark:text-[#E5C687] truncate"></p>
+            <p id="history-user-meta" class="text-[11px] text-brand-muted dark:text-[#B5A8A3] truncate"></p>
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider transition">📋 View My Orders</button>
-        </form>
-        <div id="history-result" class="space-y-3 text-xs"><p class="text-brand-muted dark:text-[#B5A8A3]">Apna mobile number aur order password enter karke apne tamam orders, PostEx tracking IDs aur Delivered status dekhein.</p></div>
+          <button type="button" onclick="switchCustomerAccount()" class="px-3 py-1.5 rounded-xl bg-[#EBE6DC] dark:bg-[#322429] font-bold text-[11px] shrink-0">Switch Account</button>
+        </div>
+
+        <div id="history-result" class="space-y-3 text-xs">
+          <p class="text-brand-muted dark:text-[#B5A8A3]">Loading your orders...</p>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- Order Confirmation Receipt Modal -->
   <div id="order-receipt-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-6 sm:p-8 text-center space-y-4 my-auto">
       <div class="w-14 h-14 rounded-full bg-[#176B58]/15 text-[#176B58] dark:text-[#4ADE80] flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
@@ -718,6 +787,7 @@
     </div>
   </div>
 
+  <!-- Checkout Form Modal -->
   <div id="checkout-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
@@ -726,6 +796,11 @@
       </div>
 
       <form id="panel-order-form" onsubmit="submitPanelOrder(event)" class="p-6 space-y-4">
+        <div id="checkout-active-user-pill" class="hidden px-3.5 py-2 rounded-xl bg-[#E8F5F0] dark:bg-[#1E332B] text-[#176B58] dark:text-[#4ADE80] text-[11px] font-bold flex items-center justify-between">
+          <span id="checkout-user-summary"></span>
+          <button type="button" onclick="closeCheckoutFormModal(); openAuthModal(null);" class="underline text-[10px] uppercase">Change Account</button>
+        </div>
+
         <div id="checkout-summary-box" class="bg-white dark:bg-[#1A1215] p-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs space-y-1"></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Full Name *</label><input type="text" id="ord-name" required placeholder="Aapka Naam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
@@ -741,15 +816,16 @@
           </select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Phone Number *</label><input type="tel" id="ord-phone" required oninput="autoFillCustomerProfile(this.value, 'ord')" placeholder="03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Password (For Order History) *</label><input type="password" id="ord-password" required minlength="4" placeholder="Set / enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Phone Number *</label><input type="tel" id="ord-phone" required placeholder="03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Gmail Account *</label><input type="email" id="ord-email" required placeholder="name@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
         </div>
-        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">City &amp; Full Delivery Address (Auto-Saved) *</label><textarea id="ord-address" rows="2" required placeholder="House/Street, Area, City..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm"></textarea></div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">City &amp; Full Delivery Address *</label><textarea id="ord-address" rows="2" required placeholder="House/Street, Area, City..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm"></textarea></div>
         <button type="submit" class="btn-sheen w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">📦 CONFIRM ORDER (FREE DELIVERY)</button>
       </form>
     </div>
   </div>
 
+  <!-- Quick View Product Modal -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/95 dark:bg-[#3E2E33] text-brand-charcoal dark:text-white hover:bg-brand-maroon hover:text-white flex items-center justify-center transition shadow-xs">✕</button>
@@ -780,6 +856,7 @@
     </div>
   </div>
 
+  <!-- Slide-over Order Bag Drawer -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="closeCartDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-xs"></div>
     <div class="fixed inset-y-0 right-0 max-w-md w-full bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] shadow-2xl flex flex-col justify-between z-10">
@@ -795,6 +872,7 @@
     </div>
   </div>
 
+  <!-- Official Size Chart Modal -->
   <div id="size-chart-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
@@ -853,8 +931,10 @@
     </div>
   </div>
 
+  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 bg-brand-charcoal text-white text-xs font-semibold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">Added to order bag! 🛍️</div>
 
+  <!-- Storefront UI Script -->
   <script>
     const BASE_PRODUCTS = [
       { id: 101, title: "Rose Pink Daisy Embroidered Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827972.jpg", fabric: "Soft Breathable Cotton Lawn Two-Piece (Shirt & Wide-Leg Trouser)", embroidery: "Delicate White & Olive Daisy Floral Embroidery on Neckline, Sleeves & Daman" },
@@ -922,6 +1002,8 @@
     let pendingCheckoutItems = [];
     let pendingCheckoutTotal = 0;
     let pendingCheckoutType = 'catalog';
+    let pendingAfterAuthAction = null;
+    let pendingCustomNaapEvent = null;
     let lastTrackedQuery = '';
 
     let currentHeroIndex = 0;
@@ -932,6 +1014,165 @@
     let isReviewPaused = false;
 
     window.formatPKR = (amount) => 'Rs. ' + Math.max(0, Math.round(Number(amount))).toLocaleString('en-PK');
+
+    function normalizePhoneKey(p) { return String(p || '').replace(/\D/g, '').slice(-10); }
+    function normalizeEmailKey(e) { return String(e || '').trim().toLowerCase(); }
+
+    function getCustomerAccounts() {
+      try { return JSON.parse(localStorage.getItem('ahinoor_customer_accounts') || '[]'); } catch (e) { return []; }
+    }
+    function saveCustomerAccounts(list) {
+      try { localStorage.setItem('ahinoor_customer_accounts', JSON.stringify(list)); } catch (e) {}
+    }
+
+    window.getActiveCustomerSession = function() {
+      try { return JSON.parse(localStorage.getItem('ahinoor_active_customer') || 'null'); } catch (e) { return null; }
+    };
+
+    window.setActiveCustomerSession = function(acc) {
+      if (!acc) return null;
+      const cleanAcc = {
+        name: (acc.name || '').trim(),
+        email: (acc.email || '').trim().toLowerCase(),
+        phone: (acc.phone || '').trim(),
+        address: (acc.address || '').trim(),
+        provider: acc.provider || 'manual'
+      };
+      try { localStorage.setItem('ahinoor_active_customer', JSON.stringify(cleanAcc)); } catch (e) {}
+
+      const list = getCustomerAccounts();
+      const pKey = normalizePhoneKey(cleanAcc.phone);
+      const eKey = normalizeEmailKey(cleanAcc.email);
+      const idx = list.findIndex(item => (eKey && normalizeEmailKey(item.email) === eKey) || (pKey.length >= 10 && normalizePhoneKey(item.phone) === pKey));
+      if (idx > -1) list[idx] = { ...list[idx], ...cleanAcc };
+      else list.unshift(cleanAcc);
+      saveCustomerAccounts(list);
+
+      syncCustomerFieldsToForms(cleanAcc);
+      updateHeaderAccountUI(cleanAcc);
+      return cleanAcc;
+    };
+
+    function syncCustomerFieldsToForms(acc) {
+      if (!acc) return;
+      if (acc.name) {
+        if (document.getElementById('ord-name')) document.getElementById('ord-name').value = acc.name;
+        if (document.getElementById('naap-name')) document.getElementById('naap-name').value = acc.name;
+      }
+      if (acc.email && document.getElementById('ord-email')) {
+        document.getElementById('ord-email').value = acc.email;
+      }
+      if (acc.phone) {
+        if (document.getElementById('ord-phone')) document.getElementById('ord-phone').value = acc.phone;
+        if (document.getElementById('naap-phone')) document.getElementById('naap-phone').value = acc.phone;
+      }
+      if (acc.address) {
+        if (document.getElementById('ord-address')) document.getElementById('ord-address').value = acc.address;
+        if (document.getElementById('naap-address')) document.getElementById('naap-address').value = acc.address;
+      }
+    }
+
+    function updateHeaderAccountUI(acc) {
+      const lbl = document.getElementById('header-account-label');
+      if (lbl) {
+        lbl.textContent = acc && acc.name ? acc.name.split(' ')[0] : 'History';
+      }
+    }
+
+    window.openAuthModal = function(afterAction = null) {
+      pendingAfterAuthAction = afterAction;
+      const acc = window.getActiveCustomerSession();
+      const list = getCustomerAccounts();
+      const seed = acc || list[0] || {};
+      if (document.getElementById('auth-name')) document.getElementById('auth-name').value = seed.name || '';
+      if (document.getElementById('auth-email')) document.getElementById('auth-email').value = seed.email || '';
+      if (document.getElementById('auth-phone')) document.getElementById('auth-phone').value = seed.phone || '';
+      if (document.getElementById('auth-address')) document.getElementById('auth-address').value = seed.address || '';
+
+      const m = document.getElementById('customer-auth-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+
+    window.closeAuthModal = function() {
+      const m = document.getElementById('customer-auth-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+
+    window.switchCustomerAccount = function() {
+      try { localStorage.removeItem('ahinoor_active_customer'); } catch (e) {}
+      updateHeaderAccountUI(null);
+      window.closeHistoryModal();
+      window.openAuthModal(() => window.openHistoryModal());
+    };
+
+    window.submitManualCustomerAccount = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const phone = document.getElementById('auth-phone').value.trim();
+      const address = document.getElementById('auth-address').value.trim();
+
+      const existing = getCustomerAccounts().find(a =>
+        (email && normalizeEmailKey(a.email) === email) ||
+        (normalizePhoneKey(phone).length >= 10 && normalizePhoneKey(a.phone) === normalizePhoneKey(phone))
+      );
+
+      const savedAcc = window.setActiveCustomerSession({
+        name: name || existing?.name || '',
+        email: email || existing?.email || '',
+        phone: phone || existing?.phone || '',
+        address: address || existing?.address || '',
+        provider: 'manual'
+      });
+
+      window.closeAuthModal();
+      window.showToast(`Welcome, ${savedAcc.name}! ✓`);
+
+      if (window.persistCustomerAccountCloud) {
+        window.persistCustomerAccountCloud(savedAcc);
+      }
+
+      if (typeof pendingAfterAuthAction === 'function') {
+        const cb = pendingAfterAuthAction;
+        pendingAfterAuthAction = null;
+        cb();
+      }
+    };
+
+    window.completeGoogleSignInSession = function(googleUser) {
+      const email = (googleUser.email || '').trim().toLowerCase();
+      const existing = getCustomerAccounts().find(a => email && normalizeEmailKey(a.email) === email);
+      const savedAcc = window.setActiveCustomerSession({
+        name: googleUser.displayName || existing?.name || 'Ahinoor Customer',
+        email: email,
+        phone: existing?.phone || '',
+        address: existing?.address || '',
+        provider: 'google'
+      });
+
+      window.closeAuthModal();
+      window.showToast(`Logged in with Google (${savedAcc.email}) ✓`);
+
+      if (window.persistCustomerAccountCloud) {
+        window.persistCustomerAccountCloud(savedAcc);
+      }
+
+      if (typeof pendingAfterAuthAction === 'function') {
+        const cb = pendingAfterAuthAction;
+        pendingAfterAuthAction = null;
+        cb();
+      }
+    };
+
+    function ensureLoggedInThen(actionFn) {
+      const acc = window.getActiveCustomerSession();
+      if (acc && (acc.email || acc.phone) && acc.name) {
+        syncCustomerFieldsToForms(acc);
+        actionFn();
+        return;
+      }
+      window.openAuthModal(actionFn);
+    }
 
     window.setDesktopActiveTab = function(el) {
       if (!el) return;
@@ -980,16 +1221,10 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
+            let w = img.width; let h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = () => resolve(ev.target.result);
@@ -1034,9 +1269,7 @@
         if (newCatItem) newCatItem.classList.add('hidden');
         if (newBadge) newBadge.classList.add('hidden');
         if (mobileNewLink) mobileNewLink.classList.add('hidden');
-        if (window.currentFilter === 'new') {
-          window.currentFilter = 'all';
-        }
+        if (window.currentFilter === 'new') window.currentFilter = 'all';
       } else {
         if (newCatItem) newCatItem.classList.remove('hidden');
         if (newBadge) newBadge.classList.remove('hidden');
@@ -1050,12 +1283,9 @@
         ['cat-img-women', womenFirst || allFirst],
         ['cat-img-frocks', frocksFirst || allFirst]
       ];
-
       map.forEach(([elId, prod]) => {
         const imgEl = document.getElementById(elId);
-        if (imgEl && prod && prod.image) {
-          imgEl.src = prod.image;
-        }
+        if (imgEl && prod && prod.image) imgEl.src = prod.image;
       });
     };
 
@@ -1077,15 +1307,9 @@
       const dressImg = primaryItem.image || (prodMatch ? prodMatch.image : '1000827972.jpg');
       const chosenFabric = document.getElementById('ord-fabric')?.value || 'Soft Cotton';
 
-      lockedCustomDress = {
-        id: primaryItem.id || (prodMatch ? prodMatch.id : Date.now()),
-        title: dressTitle,
-        image: dressImg
-      };
-
+      lockedCustomDress = { id: primaryItem.id || (prodMatch ? prodMatch.id : Date.now()), title: dressTitle, image: dressImg };
       const sel = document.getElementById('naap-article-select');
       if (sel && prodMatch) sel.value = String(prodMatch.id);
-
       const naapFab = document.getElementById('naap-fabric');
       if (naapFab) naapFab.value = chosenFabric;
 
@@ -1112,14 +1336,9 @@
 
       const warnEl = document.getElementById('ord-age-warning');
       if (warnEl) warnEl.classList.add('hidden');
-
       closeCheckoutFormModal();
       window.showToast(`Wrong age for ${tierObj.label}! Redirecting to Custom Naap for WhatsApp price quote.`);
-
-      const customSection = document.getElementById('custom-naap');
-      if (customSection) {
-        customSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      document.getElementById('custom-naap')?.scrollIntoView({ behavior: 'smooth' });
     }
 
     window.checkAgeTierMismatch = function(val) {
@@ -1127,10 +1346,7 @@
       if (!warnEl) return;
       const tierObj = findTierRangeForItems(pendingCheckoutItems);
       const ageNum = parseAgeNumber(val);
-      if (!tierObj || Number.isNaN(ageNum)) {
-        warnEl.classList.add('hidden');
-        return;
-      }
+      if (!tierObj || Number.isNaN(ageNum)) { warnEl.classList.add('hidden'); return; }
       if (ageNum < tierObj.minAge || ageNum > tierObj.maxAge) {
         warnEl.textContent = `Wrong age (${ageNum} yrs) for ${tierObj.label}. Submitting will send "${pendingCheckoutItems[0]?.title}" to Custom Naap where price will be shared on WhatsApp.`;
         warnEl.classList.remove('hidden');
@@ -1157,25 +1373,17 @@
         orderCode,
         customerName: orderData.customerName,
         phone: orderData.phone,
+        email: orderData.customerEmail || '',
         address: orderData.address,
         items: itemsText,
         total: orderData.total || 0,
         message: `New Order ${orderCode} from ${orderData.customerName} (${orderData.phone}) - ${itemsText}`
       };
-
       if (!ADMIN_WHATSAPP_WEBHOOK_URL) return;
       try {
         const bodyStr = JSON.stringify(payload);
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(ADMIN_WHATSAPP_WEBHOOK_URL, new Blob([bodyStr], { type: 'application/json' }));
-        } else {
-          fetch(ADMIN_WHATSAPP_WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: bodyStr,
-            keepalive: true
-          }).catch(() => {});
-        }
+        if (navigator.sendBeacon) navigator.sendBeacon(ADMIN_WHATSAPP_WEBHOOK_URL, new Blob([bodyStr], { type: 'application/json' }));
+        else fetch(ADMIN_WHATSAPP_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: bodyStr, keepalive: true }).catch(() => {});
       } catch (_) {}
     };
 
@@ -1243,11 +1451,8 @@
         const blob = new Blob([receiptHtml], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = url;
-        link.download = `Ahinoor_Receipt_${safeOrderId}.html`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        link.href = url; link.download = `Ahinoor_Receipt_${safeOrderId}.html`;
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
         window.open(url, '_blank', 'noopener');
         setTimeout(() => URL.revokeObjectURL(url), 15000);
       } catch (_) {}
@@ -1330,35 +1535,6 @@
       syncThemeIcon();
     };
 
-    function normalizePhoneKey(p) { return String(p || '').replace(/\D/g, '').slice(-10); }
-    function getCustomerProfiles() { try { return JSON.parse(localStorage.getItem('ahinoor_customer_profiles') || '{}'); } catch (e) { return {}; } }
-    function saveCustomerProfile(name, phone, password, address) {
-      const key = normalizePhoneKey(phone);
-      if (!key) return;
-      const profiles = getCustomerProfiles();
-      const existing = profiles[key] || {};
-      profiles[key] = { name: name || existing.name || '', phone: phone || existing.phone || '', password: password || existing.password || '', address: address || existing.address || '' };
-      try { localStorage.setItem('ahinoor_customer_profiles', JSON.stringify(profiles)); } catch (e) {}
-    }
-
-    window.autoFillCustomerProfile = function(phoneVal, prefix) {
-      const key = normalizePhoneKey(phoneVal);
-      if (key.length < 10) return;
-      const prof = getCustomerProfiles()[key];
-      if (!prof) return;
-      if (prefix === 'ord') {
-        const nameEl = document.getElementById('ord-name');
-        const addrEl = document.getElementById('ord-address');
-        if (nameEl && !nameEl.value && prof.name) nameEl.value = prof.name;
-        if (addrEl && !addrEl.value && prof.address) addrEl.value = prof.address;
-      } else if (prefix === 'naap') {
-        const nameEl = document.getElementById('naap-name');
-        const addrEl = document.getElementById('naap-address');
-        if (nameEl && !nameEl.value && prof.name) nameEl.value = prof.name;
-        if (addrEl && !addrEl.value && prof.address) addrEl.value = prof.address;
-      }
-    };
-
     window.openTrackModal = function(prefill = '') {
       const m = document.getElementById('track-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
@@ -1366,22 +1542,48 @@
       if (prefill && input) { input.value = prefill; if (window.lookupCustomerOrder) window.lookupCustomerOrder({ preventDefault: () => {} }); }
     };
     window.closeTrackModal = () => { const m = document.getElementById('track-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
-    window.openHistoryModal = function() { const m = document.getElementById('history-modal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+
+    window.openHistoryModal = function() {
+      ensureLoggedInThen(() => {
+        const m = document.getElementById('history-modal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        const acc = window.getActiveCustomerSession();
+        const bar = document.getElementById('history-account-bar');
+        if (acc && bar) {
+          bar.classList.remove('hidden');
+          document.getElementById('history-user-name').textContent = acc.name;
+          document.getElementById('history-user-meta').textContent = `${acc.email || ''} ${acc.phone ? '• ' + acc.phone : ''}`;
+        }
+        if (window.renderLoggedInCustomerHistory) window.renderLoggedInCustomerHistory();
+      });
+    };
     window.closeHistoryModal = () => { const m = document.getElementById('history-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
     window.openReviewModal = () => { const m = document.getElementById('review-submit-modal'); m.classList.remove('hidden'); m.classList.add('flex'); };
     window.closeReviewModal = () => { const m = document.getElementById('review-submit-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
     window.closeReceiptModal = () => { const m = document.getElementById('order-receipt-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
     window.closeReceiptAndTrack = () => { closeReceiptModal(); openTrackModal(lastTrackedQuery); };
     window.cancelJustBookedOrder = () => { if (lastTrackedQuery && window.customerCancelOrderByCode) window.customerCancelOrderByCode(lastTrackedQuery, true); };
 
-    function openCheckoutModal(items, total, type = 'catalog') {
+    function showCheckoutFormDirect(items, total, type = 'catalog') {
       pendingCheckoutItems = items;
       pendingCheckoutTotal = total;
       pendingCheckoutType = type;
+
+      const acc = window.getActiveCustomerSession();
+      if (acc) syncCustomerFieldsToForms(acc);
+
       const warnEl = document.getElementById('ord-age-warning');
       if (warnEl) warnEl.classList.add('hidden');
       const ageInp = document.getElementById('ord-age');
       if (ageInp) ageInp.value = '';
+
+      const userPill = document.getElementById('checkout-active-user-pill');
+      const userSum = document.getElementById('checkout-user-summary');
+      if (acc && userPill && userSum) {
+        userPill.classList.remove('hidden');
+        userSum.textContent = `Account: ${acc.name} (${acc.email || acc.phone})`;
+      }
 
       const box = document.getElementById('checkout-summary-box');
       if (type === 'custom-naap') {
@@ -1391,6 +1593,12 @@
       }
       const m = document.getElementById('checkout-form-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function openCheckoutModal(items, total, type = 'catalog') {
+      ensureLoggedInThen(() => {
+        showCheckoutFormDirect(items, total, type);
+      });
     }
     window.closeCheckoutFormModal = () => { const m = document.getElementById('checkout-form-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
 
@@ -1647,19 +1855,28 @@
       btn.classList.add('bg-brand-maroon', 'text-white', 'border-brand-maroon');
     };
 
-    window.submitCustomNaap = (e) => {
-      e.preventDefault();
+    function finalizeCustomNaapSubmission(formEl) {
       const name = document.getElementById('naap-name').value.trim();
       const phone = document.getElementById('naap-phone').value.trim();
       const chosenFabric = document.getElementById('naap-fabric')?.value || 'Soft Cotton';
       const ageYear = document.getElementById('naap-age-year').value.trim();
-      const password = document.getElementById('naap-password').value.trim();
       const address = document.getElementById('naap-address').value.trim();
       const notes = document.getElementById('naap-notes').value.trim();
       const category = document.getElementById('naap-category').value;
       const embroidery = document.getElementById('naap-embroidery').value;
       const pickedId = document.getElementById('naap-article-select')?.value;
       const pickedProd = pickedId ? window.PRODUCTS.find(p => String(p.id) === String(pickedId)) : null;
+
+      const activeAcc = window.getActiveCustomerSession();
+      const customerEmail = (activeAcc?.email || document.getElementById('ord-email')?.value || '').trim().toLowerCase();
+
+      window.setActiveCustomerSession({
+        name,
+        email: customerEmail,
+        phone,
+        address,
+        provider: activeAcc?.provider || 'manual'
+      });
 
       let chosenDressTitle = `${category} (${embroidery})`;
       let chosenDressImg = '1000827972.jpg';
@@ -1668,13 +1885,12 @@
       else if (pickedProd) { chosenDressTitle = `Custom: ${pickedProd.title}`; chosenDressImg = pickedProd.image; }
 
       const combinedSize = `${ageYear ? ageYear + ' (' + selectedNaapSize + ')' : selectedNaapSize} | Fabric: ${chosenFabric}`;
-      if (password) saveCustomerProfile(name, phone, password, address);
-
       const now = new Date();
+
       const payload = {
         customerName: name,
+        customerEmail,
         phone: phone,
-        customerPassword: password,
         address: `${address} | Fabric: ${chosenFabric} | Age/Year: ${ageYear || 'Not specified'} | Naap: ${notes} | Price Via WhatsApp`,
         items: [{ title: chosenDressTitle, image: chosenDressImg, size: combinedSize, qty: 1, price: 0 }],
         total: 0,
@@ -1683,9 +1899,19 @@
         timeStr: now.toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit', hour12: true })
       };
 
-      e.target.reset();
+      if (formEl) formEl.reset();
       clearLockedCustomDress();
+      const updatedAcc = window.getActiveCustomerSession();
+      if (updatedAcc) syncCustomerFieldsToForms(updatedAcc);
       if (window.savePanelOrder) window.savePanelOrder(payload);
+    }
+
+    window.submitCustomNaap = function(e) {
+      e.preventDefault();
+      const formEl = e.target;
+      ensureLoggedInThen(() => {
+        finalizeCustomNaapSubmission(formEl);
+      });
     };
 
     window.submitPanelOrder = function(e) {
@@ -1694,7 +1920,7 @@
       const exactAge = document.getElementById('ord-age').value.trim();
       const chosenFabric = document.getElementById('ord-fabric')?.value || 'Soft Cotton';
       const phone = document.getElementById('ord-phone').value.trim();
-      const password = document.getElementById('ord-password').value.trim();
+      const email = document.getElementById('ord-email').value.trim().toLowerCase();
       const address = document.getElementById('ord-address').value.trim();
 
       const tierObj = findTierRangeForItems(pendingCheckoutItems);
@@ -1704,7 +1930,14 @@
         return;
       }
 
-      saveCustomerProfile(name, phone, password, address);
+      const activeAcc = window.getActiveCustomerSession();
+      window.setActiveCustomerSession({
+        name,
+        email: email || activeAcc?.email || '',
+        phone,
+        address,
+        provider: activeAcc?.provider || 'manual'
+      });
 
       const itemsWithImagesFabricAndAge = pendingCheckoutItems.map(it => {
         const foundProd = window.PRODUCTS.find(p => String(p.id) === String(it.id) || p.title === it.title);
@@ -1718,8 +1951,8 @@
 
       const payload = {
         customerName: name,
+        customerEmail: email || activeAcc?.email || '',
         phone: phone,
-        customerPassword: password,
         address: addressWithDetails,
         items: itemsWithImagesFabricAndAge,
         total: pendingCheckoutTotal,
@@ -1732,6 +1965,8 @@
       updateCartUI();
       e.target.reset();
       closeCheckoutFormModal();
+      const updatedAcc = window.getActiveCustomerSession();
+      if (updatedAcc) syncCustomerFieldsToForms(updatedAcc);
 
       if (window.savePanelOrder) window.savePanelOrder(payload);
     };
@@ -1774,6 +2009,12 @@
     window.pauseReviewAutoFlip = () => { isReviewPaused = true; };
     window.resumeReviewAutoFlip = () => { isReviewPaused = false; };
 
+    const initAcc = window.getActiveCustomerSession();
+    if (initAcc) {
+      syncCustomerFieldsToForms(initAcc);
+      updateHeaderAccountUI(initAcc);
+    }
+
     renderProducts('all');
     populateCustomArticleSelect();
     syncCategoryCircleImages();
@@ -1786,9 +2027,11 @@
     startHeroAutoFlip();
   </script>
 
+  <!-- Firebase Storefront & Google Auth Sync -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, getDoc, updateDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCl1OcFNYv-7-iB4Gf2WbQO3Jw-1ipE4ww",
@@ -1800,14 +2043,50 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
     const db = getFirestore(app);
     let cloudOrders = [];
     const baseCopy = [...window.PRODUCTS];
 
+    getRedirectResult(auth).then((res) => {
+      if (res && res.user) {
+        window.completeGoogleSignInSession(res.user);
+      }
+    }).catch(() => {});
+
+    window.loginWithGoogleAccount = async function() {
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        if (result && result.user) {
+          window.completeGoogleSignInSession(result.user);
+        }
+      } catch (err) {
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+          signInWithRedirect(auth, googleProvider).catch(() => {});
+        } else {
+          window.showToast("Google login nahi ho saka. Gmail & Number se account banayein.");
+        }
+      }
+    };
+
+    window.persistCustomerAccountCloud = function(acc) {
+      if (!acc || (!acc.email && !acc.phone)) return;
+      const docId = (acc.email || acc.phone).replace(/[^a-zA-Z0-9_-]/g, '_');
+      setDoc(doc(db, "customer_accounts", docId), {
+        name: acc.name,
+        email: acc.email,
+        phone: acc.phone,
+        address: acc.address,
+        provider: acc.provider || 'manual',
+        updatedAt: serverTimestamp()
+      }, { merge: true }).catch(() => {});
+    };
+
     function getLocalOrders() { try { return JSON.parse(localStorage.getItem('ahinoor_local_orders') || '[]'); } catch (e) { return []; } }
     function saveLocalOrders(list) { try { localStorage.setItem('ahinoor_local_orders', JSON.stringify(list)); } catch (e) {} }
-    function getCustomerProfiles() { try { return JSON.parse(localStorage.getItem('ahinoor_customer_profiles') || '{}'); } catch (e) { return {}; } }
     function normalizePhoneKey(p) { return String(p || '').replace(/\D/g, '').slice(-10); }
+    function normalizeEmailKey(e) { return String(e || '').trim().toLowerCase(); }
 
     function pushLocalNotification(notif) {
       try {
@@ -1829,12 +2108,16 @@
     window.savePanelOrder = function(orderData, onSuccess) {
       const orderCode = generateOrderCode();
       const now = new Date();
+      const acc = window.getActiveCustomerSession();
+      const emailVal = (orderData.customerEmail || acc?.email || '').trim().toLowerCase();
+      const phoneVal = (orderData.phone || acc?.phone || '').trim();
+
       const newOrderObj = {
         id: 'local-' + Date.now(),
         orderCode,
         customerName: orderData.customerName,
-        phone: orderData.phone,
-        customerPassword: orderData.customerPassword || '',
+        customerEmail: emailVal,
+        phone: phoneVal,
         address: orderData.address,
         items: orderData.items || [],
         total: orderData.total || 0,
@@ -1852,19 +2135,19 @@
 
       const summary = (orderData.items || []).map(i => `${i.title} x${i.qty || 1}`).join(', ');
       const notifMsg = `New Order #${orderCode} by ${orderData.customerName} (${summary})`;
-      pushLocalNotification({ type: 'new_order', orderCode, customerName: orderData.customerName, phone: orderData.phone, message: notifMsg });
+      pushLocalNotification({ type: 'new_order', orderCode, customerName: orderData.customerName, phone: phoneVal, message: notifMsg });
 
       if (onSuccess) onSuccess();
-      window.showOrderReceipt(orderCode, orderData.customerName, orderData.phone, orderData.address, orderData.items, orderData.total);
+      window.showOrderReceipt(orderCode, orderData.customerName, phoneVal, orderData.address, orderData.items, orderData.total);
 
-      if (window.sendSilentAdminWhatsAppAlert) window.sendSilentAdminWhatsAppAlert(orderCode, orderData);
+      if (window.sendSilentAdminWhatsAppAlert) window.sendSilentAdminWhatsAppAlert(orderCode, { ...orderData, customerEmail: emailVal });
 
       Promise.allSettled([
         addDoc(collection(db, "orders"), {
           orderCode: newOrderObj.orderCode,
           customerName: newOrderObj.customerName,
+          customerEmail: newOrderObj.customerEmail,
           phone: newOrderObj.phone,
-          customerPassword: newOrderObj.customerPassword,
           address: newOrderObj.address,
           items: newOrderObj.items,
           total: newOrderObj.total,
@@ -1879,7 +2162,7 @@
           type: 'new_order',
           orderCode,
           customerName: orderData.customerName,
-          phone: orderData.phone,
+          phone: phoneVal,
           message: notifMsg,
           timeStr: newOrderObj.timeStr,
           read: false,
@@ -1900,6 +2183,50 @@
         cloudOrders = localList;
       }
     }
+
+    function getStatusBadge(status) {
+      if (status === 'Delivered') return `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 font-bold text-[10px] uppercase">Delivered ✓</span>`;
+      if (status === 'Dispatched') return `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-bold text-[10px] uppercase">Dispatched 🚚</span>`;
+      if (status === 'Cancelled') return `<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300 font-bold text-[10px] uppercase">Cancelled ✕</span>`;
+      return `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 font-bold text-[10px] uppercase">Pending</span>`;
+    }
+
+    window.renderLoggedInCustomerHistory = async function() {
+      const resBox = document.getElementById('history-result');
+      const acc = window.getActiveCustomerSession();
+      if (!acc) return;
+      resBox.innerHTML = `<p class="text-brand-muted">Loading your order history...</p>`;
+      await loadOrdersOnly();
+
+      const pKey = normalizePhoneKey(acc.phone);
+      const eKey = normalizeEmailKey(acc.email);
+
+      const matchingOrders = cloudOrders.filter(o => {
+        const matchPhone = pKey.length >= 10 && normalizePhoneKey(o.phone) === pKey;
+        const matchEmail = eKey && normalizeEmailKey(o.customerEmail) === eKey;
+        return matchPhone || matchEmail;
+      });
+
+      if (matchingOrders.length === 0) {
+        resBox.innerHTML = `<div class="p-4 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] text-brand-muted dark:text-[#B5A8A3]">Abhi tak aapke is account (${acc.email || acc.phone}) par koi order nahi mila.</div>`;
+        return;
+      }
+
+      resBox.innerHTML = matchingOrders.map(o => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]">Order # ${o.orderCode}</span>
+              <span class="text-brand-muted dark:text-[#B5A8A3] ml-1.5">${o.createdAtStr || ''} ${o.timeStr ? '• ' + o.timeStr : ''}</span>
+            </div>
+            ${getStatusBadge(o.status)}
+          </div>
+          <div class="space-y-1">${(o.items || []).map(it => `<div>• ${it.title} (${it.size || 'Custom'}) x${it.qty || 1}</div>`).join('')}</div>
+          ${o.postexTrackingId ? `<p class="text-brand-teal dark:text-[#4ADE80] font-bold">PostEx Tracking ID: <span class="font-mono">${o.postexTrackingId}</span></p>` : ''}
+          ${o.status === 'Pending' ? `<button type="button" onclick="customerCancelOrderByCode('${o.orderCode}', false)" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-[11px]">❌ Cancel Order</button>` : ''}
+        </div>
+      `).join('');
+    };
 
     window.submitVerifiedReview = async function(e) {
       e.preventDefault();
@@ -1933,49 +2260,6 @@
       window.showToast("Shukriya! Aapka verified review live ho gaya hai ★");
     };
 
-    function getStatusBadge(status) {
-      if (status === 'Delivered') return `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 font-bold text-[10px] uppercase">Delivered ✓</span>`;
-      if (status === 'Dispatched') return `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-bold text-[10px] uppercase">Dispatched 🚚</span>`;
-      if (status === 'Cancelled') return `<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300 font-bold text-[10px] uppercase">Cancelled ✕</span>`;
-      return `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 font-bold text-[10px] uppercase">Pending</span>`;
-    }
-
-    window.lookupCustomerHistory = async function(e) {
-      e.preventDefault();
-      const phoneInput = document.getElementById('history-phone').value.trim();
-      const pwInput = document.getElementById('history-password').value.trim();
-      const resBox = document.getElementById('history-result');
-      const key = normalizePhoneKey(phoneInput);
-      await loadOrdersOnly();
-
-      const profiles = getCustomerProfiles();
-      const savedProf = profiles[key];
-      const matchingOrders = cloudOrders.filter(o => normalizePhoneKey(o.phone) === key);
-
-      if (matchingOrders.length === 0) {
-        resBox.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 font-semibold">Is phone number se koi order history nahi mili.</div>`;
-        return;
-      }
-
-      const validPassword = (savedProf && savedProf.password && savedProf.password === pwInput) || matchingOrders.some(o => o.customerPassword && o.customerPassword === pwInput);
-      if (!validPassword) {
-        resBox.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 font-semibold">Phone number ya password galat hai!</div>`;
-        return;
-      }
-
-      resBox.innerHTML = matchingOrders.map(o => `
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div><span class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]">Order # ${o.orderCode}</span><span class="text-brand-muted dark:text-[#B5A8A3] ml-1.5">${o.createdAtStr || ''}</span></div>
-            ${getStatusBadge(o.status)}
-          </div>
-          <div class="space-y-1">${(o.items || []).map(it => `<div>• ${it.title} (${it.size || 'Custom'}) x${it.qty || 1}</div>`).join('')}</div>
-          ${o.postexTrackingId ? `<p class="text-brand-teal dark:text-[#4ADE80] font-bold">PostEx Tracking ID: <span class="font-mono">${o.postexTrackingId}</span></p>` : ''}
-          ${o.status === 'Pending' ? `<button type="button" onclick="customerCancelOrderByCode('${o.orderCode}', false)" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-[11px]">❌ Cancel Order</button>` : ''}
-        </div>
-      `).join('');
-    };
-
     window.customerCancelOrderByCode = async function(orderCode, fromReceipt = false) {
       await loadOrdersOnly();
       const target = cloudOrders.find(o => o.orderCode && o.orderCode.toLowerCase() === String(orderCode).toLowerCase());
@@ -1991,7 +2275,10 @@
       window.showToast(`Order #${target.orderCode} cancel kar diya gaya hai.`);
 
       if (fromReceipt) { window.closeReceiptModal(); window.openTrackModal(target.orderCode); }
-      else { window.lookupCustomerOrder({ preventDefault: () => {} }); }
+      else {
+        if (!document.getElementById('history-modal')?.classList.contains('hidden')) window.renderLoggedInCustomerHistory();
+        if (!document.getElementById('track-modal')?.classList.contains('hidden')) window.lookupCustomerOrder({ preventDefault: () => {} });
+      }
     };
 
     window.lookupCustomerOrder = async function(e) {
