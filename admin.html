@@ -290,6 +290,10 @@
     let deletedUndoStack = [];
     let deletedRedoStack = [];
 
+    function getOrderGmail(order) {
+      return (order && (order.customerEmail || order.email || '')).trim();
+    }
+
     function formatOrderDateTime(order) {
       if (order && order.createdAt && typeof order.createdAt.toDate === 'function') {
         const dt = order.createdAt.toDate();
@@ -497,10 +501,10 @@
 
     window.exportOrdersToExcel = function() {
       if (!cloudOrders || cloudOrders.length === 0) return window.showToast("Export karne ke liye koi order maujood nahi hai.");
-      const headers = ["Order ID", "Date & Time", "Customer Name", "Phone Number", "Delivery Address / Notes", "Ordered Items", "Total Price (PKR)", "PostEx Tracking ID", "Advance Status", "Status"];
+      const headers = ["Order ID", "Date & Time", "Customer Name", "Gmail Address", "Phone Number", "Delivery Address / Notes", "Ordered Items", "Total Price (PKR)", "PostEx Tracking ID", "Advance Status", "Status"];
       const escapeCsv = (val) => `"${String(val ?? '').replace(/\r?\n|\r/g, ' ').replace(/"/g, '""')}"`;
       const rows = cloudOrders.map(o => [
-        o.orderCode || '', formatOrderDateTime(o), o.customerName || '', o.phone || '',
+        o.orderCode || '', formatOrderDateTime(o), o.customerName || '', getOrderGmail(o), o.phone || '',
         o.address || '', (o.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(' | '),
         o.total || 0, o.postexTrackingId || 'Not Assigned',
         o.advanceReceived ? 'Advance Received' : (o.orderType === 'Custom Naap' ? 'Awaiting Advance' : 'COD'),
@@ -594,6 +598,7 @@
         const isCancelled = o.status === 'Cancelled';
         const isCustomOrder = o.orderType === 'Custom Naap';
         const dtLabel = formatOrderDateTime(o);
+        const gmailAddr = getOrderGmail(o);
         const advanceBadge = o.advanceReceived ? `<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 font-bold text-[10px] uppercase">💰 Advance Received</span>` : (isCustomOrder ? `<span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300 font-bold text-[10px] uppercase">Custom Naap</span>` : '');
 
         const topControls = isCancelled
@@ -632,6 +637,7 @@
                 <span class="mx-1.5 text-brand-muted">•</span>
                 <span class="font-bold">${o.customerName}</span>
                 <span class="text-brand-muted dark:text-[#B5A8A3]">(${o.phone})</span>
+                ${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}
                 <span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">${topControls}</div>
@@ -717,10 +723,11 @@
       const order = cloudOrders.find(o => o.id === docId);
       if (!order || order.status === 'Cancelled') return;
       const dtLabel = formatOrderDateTime(order);
+      const gmailAddr = getOrderGmail(order);
       const itemsHtml = (order.items || []).map((it, idx) => `<tr><td style="padding:8px; border:1px solid #ddd;">${idx + 1}</td><td style="padding:8px; border:1px solid #ddd;"><img src="${resolveItemImage(it)}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td><td style="padding:8px; border:1px solid #ddd;"><strong>${it.title}</strong></td><td style="padding:8px; border:1px solid #ddd;">${it.size || 'Custom'}</td><td style="padding:8px; border:1px solid #ddd; text-align:center;">${it.qty || 1}</td><td style="padding:8px; border:1px solid #ddd; text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td></tr>`).join('');
       const printWin = window.open('', '_blank', 'width=800,height=700');
       if (!printWin) return window.showToast("Allow pop-ups to print.");
-      printWin.document.write(`<!DOCTYPE html><html><head><title>Packing Slip - ${order.orderCode}</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #6A2338;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#6A2338;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#6A2338;">${order.orderCode}</strong><br><small>${dtLabel}</small></div></div><p><strong>Ship To:</strong> ${order.customerName} (${order.phone})<br><strong>Address:</strong> ${order.address}<br><strong>PostEx Tracking ID:</strong> ${order.postexTrackingId || 'Pending'}</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#6A2338;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>${itemsHtml}</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#f3ecee;border:1px solid #6A2338;">FREE DELIVERY | Total COD: ${order.total ? window.formatPKR(order.total) : 'Custom Quote'}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
+      printWin.document.write(`<!DOCTYPE html><html><head><title>Packing Slip - ${order.orderCode}</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #6A2338;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#6A2338;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#6A2338;">${order.orderCode}</strong><br><small>${dtLabel}</small></div></div><p><strong>Ship To:</strong> ${order.customerName} (${order.phone})${gmailAddr ? `<br><strong>Gmail:</strong> ${gmailAddr}` : ''}<br><strong>Address:</strong> ${order.address}<br><strong>PostEx Tracking ID:</strong> ${order.postexTrackingId || 'Pending'}</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#6A2338;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>${itemsHtml}</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#f3ecee;border:1px solid #6A2338;">FREE DELIVERY | Total COD: ${order.total ? window.formatPKR(order.total) : 'Custom Quote'}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
       printWin.document.close();
     };
 
