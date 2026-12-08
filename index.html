@@ -255,7 +255,7 @@
 
         <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full bg-white/85 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs text-[11px] font-bold" title="Order History">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span id="header-account-label" class="hidden sm:inline">History</span>
+          <span class="hidden sm:inline">History</span>
         </button>
 
         <button type="button" onclick="toggleTheme()" class="p-2 rounded-full bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" title="Toggle Dark/Light Mode">
@@ -267,16 +267,17 @@
           <span id="wishlist-badge" class="hidden absolute -top-1 -right-1 bg-[#D62976] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">0</span>
         </button>
 
-        <button type="button" onclick="openAuthModal(null)" id="header-login-icon-btn" class="relative p-2 rounded-full bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" title="Login / Sign In Account" aria-label="Login or Sign In">
+        <button type="button" onclick="openCartDrawer()" class="relative p-2 rounded-full bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-charcoal dark:text-[#EFECE4] hover:text-brand-maroon border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" aria-label="Order Bag">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6V4a4 4 0 00-8 0v2H4v14a2 2 0 002 2h12a2 2 0 002-2V6h-4zm-6-2a2 2 0 114 0v2h-4V4z"/></svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-maroon text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">0</span>
+        </button>
+
+        <!-- Login / Account Icon Placed Last After Bag -->
+        <button type="button" onclick="openAuthModal(null)" id="header-login-icon-btn" class="relative p-2 rounded-full bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" title="Login / Account" aria-label="Login or Account">
           <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
           </svg>
           <span id="auth-status-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#2A2225]"></span>
-        </button>
-
-        <button type="button" onclick="openCartDrawer()" class="relative p-2 rounded-full bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-charcoal dark:text-[#EFECE4] hover:text-brand-maroon border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" aria-label="Order Bag">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6V4a4 4 0 00-8 0v2H4v14a2 2 0 002 2h12a2 2 0 002-2V6h-4zm-6-2a2 2 0 114 0v2h-4V4z"/></svg>
-          <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-maroon text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">0</span>
         </button>
       </div>
     </div>
@@ -285,12 +286,12 @@
       <a href="#" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">HOME</a>
       <a id="mobile-new-link" href="#collection" onclick="filterProducts('new'); toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon">NEW ARRIVALS</a>
       <a href="#collection" onclick="filterProducts('all'); toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">PRET COLLECTION</a>
-      <button type="button" onclick="toggleMobileMenu(); openAuthModal(null)" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">👤 LOGIN / SIGN IN</button>
       <button type="button" onclick="toggleMobileMenu(); openTrackModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-teal dark:text-[#4ADE80] text-left w-full">📍 TRACK ORDER</button>
-      <button type="button" onclick="toggleMobileMenu(); openHistoryModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">🕒 ACCOUNT &amp; HISTORY</button>
+      <button type="button" onclick="toggleMobileMenu(); openHistoryModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">🕒 HISTORY</button>
       <button type="button" onclick="toggleMobileMenu(); openSizeChartModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">📏 OFFICIAL SIZE CHART</button>
       <a href="#custom-naap" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">CUSTOM STITCH &amp; EMBROIDERY</a>
       <a href="#reviews-section" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">CUSTOMER REVIEWS (20)</a>
+      <button type="button" onclick="toggleMobileMenu(); openAuthModal(null)" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">👤 LOGIN / ACCOUNT</button>
     </div>
   </header>
 
@@ -654,12 +655,12 @@
   <nav aria-label="Mobile Navigation Tabs" class="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 v10-mobile-dock rounded-full px-2 py-1.5 flex items-center gap-1">
     <a href="#" onclick="setMobileActiveTab(this)" class="v10-mob-btn is-active" aria-label="Home"><span>🏠</span><span class="v10-mob-label">Home</span></a>
     <a href="#collection" onclick="document.getElementById('catalog-search')?.focus(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Search"><span>🔍</span><span class="v10-mob-label">Search</span></a>
-    <button type="button" onclick="openAuthModal(null); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Login"><span>👤</span><span class="v10-mob-label">Account</span></button>
     <button type="button" onclick="openTrackModal(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Track"><span>📍</span><span class="v10-mob-label">Track</span></button>
     <button type="button" onclick="openCartDrawer(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Bag"><span>🛍️</span><span class="v10-mob-label">Bag</span></button>
+    <button type="button" onclick="openAuthModal(null); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Account"><span>👤</span><span class="v10-mob-label">Account</span></button>
   </nav>
 
-  <!-- Customer Login / Create Account Modal -->
+  <!-- Customer Login / Profile / Edit / Logout Modal -->
   <div id="customer-auth-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
@@ -671,67 +672,109 @@
       </div>
 
       <div class="p-6 space-y-4">
-        <button type="button" onclick="loginWithGoogleAccount()" class="w-full py-3 px-4 rounded-xl bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-white border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon font-bold text-xs flex items-center justify-center gap-2.5 shadow-2xs transition">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.76-2.4 3.6v3h3.88c2.27-2.09 3.54-5.17 3.54-8.84z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.27v3.09C3.24 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.27C.46 8.23 0 10.06 0 12s.46 3.77 1.27 5.38l4.01-3.09z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.27 6.62l4.01 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/>
-          </svg>
-          <span>Continue with Google</span>
-        </button>
+        <!-- Logged-In Profile View (Show Details + Edit Phone/Address/Password + Logout) -->
+        <div id="auth-logged-in-panel" class="hidden space-y-4">
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-1">
+            <div class="flex items-center justify-between">
+              <p id="profile-display-name" class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]"></p>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 text-[10px] font-bold">Active</span>
+            </div>
+            <p id="profile-display-email" class="text-xs text-brand-muted dark:text-[#B5A8A3]"></p>
+            <p id="profile-display-phone" class="text-xs text-brand-muted dark:text-[#B5A8A3]"></p>
+            <p id="profile-display-address" class="text-xs text-brand-muted dark:text-[#B5A8A3]"></p>
+          </div>
 
-        <p id="auth-google-hint" class="hidden text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 px-3 py-2 rounded-xl"></p>
+          <form onsubmit="saveProfileChanges(event)" class="space-y-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Update Name *</label>
+              <input type="text" id="prof-edit-name" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Update Phone Number *</label>
+                <input type="tel" id="prof-edit-phone" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">New Password</label>
+                <input type="password" id="prof-edit-password" placeholder="Leave blank to keep current" class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Update Delivery Address *</label>
+              <textarea id="prof-edit-address" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs"></textarea>
+            </div>
+            <button type="submit" class="btn-sheen w-full py-2.5 bg-[#176B58] hover:bg-[#115243] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
+              💾 SAVE ACCOUNT CHANGES
+            </button>
+          </form>
 
-        <div class="grid grid-cols-2 gap-2 bg-[#EBE6DC] dark:bg-[#1A1215] p-1 rounded-xl">
-          <button type="button" id="auth-mode-existing-btn" onclick="setAuthModalMode('existing')" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-[#241A1E] text-brand-maroon dark:text-[#E5C687] shadow-2xs transition">Already Have Account</button>
-          <button type="button" id="auth-mode-create-btn" onclick="setAuthModalMode('create')" class="py-2 rounded-lg text-xs font-bold text-brand-muted dark:text-[#B5A8A3] transition">Create Account</button>
+          <button type="button" onclick="logoutCustomerAccount()" class="w-full py-2.5 bg-red-600/10 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800 hover:bg-red-600 hover:text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
+            🚪 LOG OUT
+          </button>
         </div>
 
-        <!-- Existing Account Login (Email or Mobile + Password) -->
-        <form id="auth-existing-form" onsubmit="submitExistingAccountLogin(event)" class="space-y-3">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Gmail Or Mobile Number *</label>
-            <input type="text" id="login-identifier" required placeholder="name@gmail.com ya 03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Password *</label>
-            <input type="password" id="login-password" required placeholder="Apna Password likhein" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
-          </div>
-          <p id="auth-login-error" class="hidden text-xs text-red-600 font-semibold"></p>
-          <button type="submit" class="btn-sheen w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
-            ✓ LOGIN TO ACCOUNT &amp; ORDERS
+        <!-- Guest Login / Signup Panel -->
+        <div id="auth-guest-panel" class="space-y-4">
+          <button type="button" onclick="loginWithGoogleAccount()" class="w-full py-3 px-4 rounded-xl bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-white border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon font-bold text-xs flex items-center justify-center gap-2.5 shadow-2xs transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.76-2.4 3.6v3h3.88c2.27-2.09 3.54-5.17 3.54-8.84z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.27v3.09C3.24 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.27C.46 8.23 0 10.06 0 12s.46 3.77 1.27 5.38l4.01-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.27 6.62l4.01 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            <span>Continue with Google</span>
           </button>
-        </form>
 
-        <!-- New Account Creation Form (With Password) -->
-        <form id="auth-create-form" onsubmit="submitManualCustomerAccount(event)" class="hidden space-y-3">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Full Name *</label>
-            <input type="text" id="auth-name" required placeholder="Aapka Naam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+          <p id="auth-google-hint" class="hidden text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 px-3 py-2 rounded-xl"></p>
+
+          <div class="grid grid-cols-2 gap-2 bg-[#EBE6DC] dark:bg-[#1A1215] p-1 rounded-xl">
+            <button type="button" id="auth-mode-existing-btn" onclick="setAuthModalMode('existing')" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-[#241A1E] text-brand-maroon dark:text-[#E5C687] shadow-2xs transition">Already Have Account</button>
+            <button type="button" id="auth-mode-create-btn" onclick="setAuthModalMode('create')" class="py-2 rounded-lg text-xs font-bold text-brand-muted dark:text-[#B5A8A3] transition">Create Account</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+
+          <form id="auth-existing-form" onsubmit="submitExistingAccountLogin(event)" class="space-y-3">
             <div>
-              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Gmail Account *</label>
-              <input type="email" id="auth-email" required placeholder="name@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Gmail Or Mobile Number *</label>
+              <input type="text" id="login-identifier" required placeholder="name@gmail.com ya 03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
             </div>
             <div>
-              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Mobile Number *</label>
-              <input type="tel" id="auth-phone" required placeholder="03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Password *</label>
+              <input type="password" id="login-password" required placeholder="Apna Password likhein" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
             </div>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Create Password *</label>
-            <input type="password" id="auth-password" required minlength="4" placeholder="Password banayein (login ke liye)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Delivery Address *</label>
-            <textarea id="auth-address" rows="2" required placeholder="House/Street, Area, City..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm"></textarea>
-          </div>
-          <button type="submit" class="btn-sheen w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
-            ✓ CREATE ACCOUNT &amp; CONTINUE
-          </button>
-        </form>
+            <p id="auth-login-error" class="hidden text-xs text-red-600 font-semibold"></p>
+            <button type="submit" class="btn-sheen w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
+              ✓ LOGIN TO ACCOUNT
+            </button>
+          </form>
+
+          <form id="auth-create-form" onsubmit="submitManualCustomerAccount(event)" class="hidden space-y-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Full Name *</label>
+              <input type="text" id="auth-name" required placeholder="Aapka Naam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Gmail Account *</label>
+                <input type="email" id="auth-email" required placeholder="name@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Mobile Number *</label>
+                <input type="tel" id="auth-phone" required placeholder="03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Create Password *</label>
+              <input type="password" id="auth-password" required minlength="4" placeholder="Password banayein (login ke liye)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Delivery Address *</label>
+              <textarea id="auth-address" rows="2" required placeholder="House/Street, Area, City..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm"></textarea>
+            </div>
+            <button type="submit" class="btn-sheen w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
+              ✓ CREATE ACCOUNT &amp; LOGIN
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
@@ -770,25 +813,17 @@
     </div>
   </div>
 
-  <!-- Customer Order History Modal -->
+  <!-- Customer Order History Modal (Pure Order History Only) -->
   <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
-        <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">CUSTOMER ACCOUNT</span><h3 class="font-editorial text-xl sm:text-2xl font-bold">My Order History</h3></div>
+        <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">AHINOOR ORDERS</span><h3 class="font-editorial text-xl sm:text-2xl font-bold">History</h3></div>
         <button type="button" onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
       </div>
 
       <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-        <div id="history-account-bar" class="hidden p-3.5 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] flex items-center justify-between gap-2 text-xs">
-          <div class="min-w-0">
-            <p id="history-user-name" class="font-bold text-brand-maroon dark:text-[#E5C687] truncate"></p>
-            <p id="history-user-meta" class="text-[11px] text-brand-muted dark:text-[#B5A8A3] truncate"></p>
-          </div>
-          <button type="button" onclick="switchCustomerAccount()" class="px-3 py-1.5 rounded-xl bg-[#EBE6DC] dark:bg-[#322429] font-bold text-[11px] shrink-0">Switch Account</button>
-        </div>
-
         <div id="history-result" class="space-y-3 text-xs">
-          <p class="text-brand-muted dark:text-[#B5A8A3]">Loading your orders...</p>
+          <p class="text-brand-muted dark:text-[#B5A8A3]">Loading order history...</p>
         </div>
       </div>
     </div>
@@ -824,7 +859,7 @@
       <form id="panel-order-form" onsubmit="submitPanelOrder(event)" class="p-6 space-y-4">
         <div id="checkout-active-user-pill" class="hidden px-3.5 py-2 rounded-xl bg-[#E8F5F0] dark:bg-[#1E332B] text-[#176B58] dark:text-[#4ADE80] text-[11px] font-bold flex items-center justify-between">
           <span id="checkout-user-summary"></span>
-          <button type="button" onclick="closeCheckoutFormModal(); openAuthModal(null);" class="underline text-[10px] uppercase">Change Account</button>
+          <button type="button" onclick="closeCheckoutFormModal(); openAuthModal(null);" class="underline text-[10px] uppercase">Edit Account</button>
         </div>
 
         <div id="checkout-summary-box" class="bg-white dark:bg-[#1A1215] p-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs space-y-1"></div>
@@ -1111,23 +1146,75 @@
     }
 
     function updateHeaderAccountUI(acc) {
-      const lbl = document.getElementById('header-account-label');
       const dot = document.getElementById('auth-status-dot');
-      if (lbl) lbl.textContent = acc && acc.name ? acc.name.split(' ')[0] : 'History';
       if (dot) dot.classList.toggle('hidden', !(acc && (acc.email || acc.phone)));
     }
+
+    function refreshAuthModalPanels() {
+      const acc = window.getActiveCustomerSession();
+      const loggedPanel = document.getElementById('auth-logged-in-panel');
+      const guestPanel = document.getElementById('auth-guest-panel');
+      const heading = document.getElementById('auth-modal-heading');
+
+      if (acc && (acc.email || acc.phone) && acc.name) {
+        if (heading) heading.textContent = 'My Account';
+        if (loggedPanel) loggedPanel.classList.remove('hidden');
+        if (guestPanel) guestPanel.classList.add('hidden');
+
+        document.getElementById('profile-display-name').textContent = acc.name;
+        document.getElementById('profile-display-email').textContent = `Gmail: ${acc.email || 'Not set'}`;
+        document.getElementById('profile-display-phone').textContent = `Phone: ${acc.phone || 'Not set'}`;
+        document.getElementById('profile-display-address').textContent = `Address: ${acc.address || 'Not set'}`;
+
+        document.getElementById('prof-edit-name').value = acc.name || '';
+        document.getElementById('prof-edit-phone').value = acc.phone || '';
+        document.getElementById('prof-edit-password').value = '';
+        document.getElementById('prof-edit-address').value = acc.address || '';
+      } else {
+        if (heading) heading.textContent = 'Account Login / Sign Up';
+        if (loggedPanel) loggedPanel.classList.add('hidden');
+        if (guestPanel) guestPanel.classList.remove('hidden');
+      }
+    }
+
+    window.saveProfileChanges = function(e) {
+      e.preventDefault();
+      const acc = window.getActiveCustomerSession();
+      if (!acc) return;
+      const newName = document.getElementById('prof-edit-name').value.trim();
+      const newPhone = document.getElementById('prof-edit-phone').value.trim();
+      const newPw = document.getElementById('prof-edit-password').value.trim();
+      const newAddr = document.getElementById('prof-edit-address').value.trim();
+
+      const updated = window.setActiveCustomerSession({
+        ...acc,
+        name: newName || acc.name,
+        phone: newPhone || acc.phone,
+        password: newPw || acc.password || '',
+        address: newAddr || acc.address
+      });
+
+      if (window.persistCustomerAccountCloud) window.persistCustomerAccountCloud(updated);
+      refreshAuthModalPanels();
+      window.showToast("Account details updated ✓");
+    };
+
+    window.logoutCustomerAccount = function() {
+      try { localStorage.removeItem('ahinoor_active_customer'); } catch (e) {}
+      updateHeaderAccountUI(null);
+      refreshAuthModalPanels();
+      window.showToast("Logged out");
+    };
 
     window.setAuthModalMode = function(mode) {
       const exBtn = document.getElementById('auth-mode-existing-btn');
       const crBtn = document.getElementById('auth-mode-create-btn');
       const exForm = document.getElementById('auth-existing-form');
       const crForm = document.getElementById('auth-create-form');
-      const heading = document.getElementById('auth-modal-heading');
       const errEl = document.getElementById('auth-login-error');
       if (errEl) errEl.classList.add('hidden');
 
       if (mode === 'create') {
-        if (heading) heading.textContent = 'Create Customer Account';
         crBtn.classList.add('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs');
         crBtn.classList.remove('text-brand-muted', 'dark:text-[#B5A8A3]');
         exBtn.classList.remove('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs');
@@ -1135,7 +1222,6 @@
         crForm.classList.remove('hidden');
         exForm.classList.add('hidden');
       } else {
-        if (heading) heading.textContent = 'Login To Your Account';
         exBtn.classList.add('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs');
         exBtn.classList.remove('text-brand-muted', 'dark:text-[#B5A8A3]');
         crBtn.classList.remove('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs');
@@ -1151,19 +1237,18 @@
       if (hintEl) hintEl.classList.add('hidden');
 
       const list = getCustomerAccounts();
-      const acc = window.getActiveCustomerSession();
-      const seed = acc || list[0] || {};
-
+      const seed = list[0] || {};
       if (document.getElementById('login-identifier')) {
         document.getElementById('login-identifier').value = seed.email || seed.phone || '';
       }
       if (document.getElementById('login-password')) document.getElementById('login-password').value = '';
-      if (document.getElementById('auth-name')) document.getElementById('auth-name').value = seed.name || '';
-      if (document.getElementById('auth-email')) document.getElementById('auth-email').value = seed.email || '';
-      if (document.getElementById('auth-phone')) document.getElementById('auth-phone').value = seed.phone || '';
+      if (document.getElementById('auth-name')) document.getElementById('auth-name').value = '';
+      if (document.getElementById('auth-email')) document.getElementById('auth-email').value = '';
+      if (document.getElementById('auth-phone')) document.getElementById('auth-phone').value = '';
       if (document.getElementById('auth-password')) document.getElementById('auth-password').value = '';
-      if (document.getElementById('auth-address')) document.getElementById('auth-address').value = seed.address || '';
+      if (document.getElementById('auth-address')) document.getElementById('auth-address').value = '';
 
+      refreshAuthModalPanels();
       window.setAuthModalMode(list.length > 0 ? 'existing' : 'create');
       const m = document.getElementById('customer-auth-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
@@ -1205,7 +1290,7 @@
       );
 
       if (!matched) {
-        errEl.textContent = "Is Gmail ya Mobile se koi account nahi mila. 'Create Account' tab se naya account banayein.";
+        errEl.textContent = "Account nahi mila. 'Create Account' tab se naya account banayein.";
         errEl.classList.remove('hidden');
         return;
       }
@@ -1225,13 +1310,6 @@
         pendingAfterAuthAction = null;
         cb();
       }
-    };
-
-    window.switchCustomerAccount = function() {
-      try { localStorage.removeItem('ahinoor_active_customer'); } catch (e) {}
-      updateHeaderAccountUI(null);
-      window.closeHistoryModal();
-      window.openAuthModal(() => window.openHistoryModal());
     };
 
     window.submitManualCustomerAccount = function(e) {
@@ -1670,13 +1748,6 @@
       ensureLoggedInThen(() => {
         const m = document.getElementById('history-modal');
         m.classList.remove('hidden'); m.classList.add('flex');
-        const acc = window.getActiveCustomerSession();
-        const bar = document.getElementById('history-account-bar');
-        if (acc && bar) {
-          bar.classList.remove('hidden');
-          document.getElementById('history-user-name').textContent = acc.name;
-          document.getElementById('history-user-meta').textContent = `${acc.email || ''} ${acc.phone ? '• ' + acc.phone : ''}`;
-        }
         if (window.renderLoggedInCustomerHistory) window.renderLoggedInCustomerHistory();
       });
     };
@@ -2341,7 +2412,7 @@
       const resBox = document.getElementById('history-result');
       const acc = window.getActiveCustomerSession();
       if (!acc) return;
-      resBox.innerHTML = `<p class="text-brand-muted">Loading your order history...</p>`;
+      resBox.innerHTML = `<p class="text-brand-muted">Loading order history...</p>`;
       await loadOrdersOnly();
 
       const pKey = normalizePhoneKey(acc.phone);
@@ -2354,7 +2425,7 @@
       });
 
       if (matchingOrders.length === 0) {
-        resBox.innerHTML = `<div class="p-4 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] text-brand-muted dark:text-[#B5A8A3]">Abhi tak aapke is account (${acc.email || acc.phone}) par koi order nahi mila.</div>`;
+        resBox.innerHTML = `<div class="p-4 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] text-brand-muted dark:text-[#B5A8A3]">Is account par abhi tak koi order nahi mila.</div>`;
         return;
       }
 
