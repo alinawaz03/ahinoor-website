@@ -184,22 +184,14 @@
 </head>
 <body class="antialiased selection:bg-brand-maroon selection:text-white pb-24 md:pb-0">
 
-  <!-- Active Sale Advertisement Strip -->
   <div id="sale-ad-strip" class="hidden bg-gradient-to-r from-[#8B1E3F] via-[#6A2338] to-[#9E7B3E] text-white py-2.5 px-4 border-b border-white/15">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-center">
-      <span id="sale-ad-badge" class="bg-[#F5F2EC] text-brand-maroon text-[10px] font-extrabold uppercase tracking-widest px-3 py-0.5 rounded-full">
-        🎉 SALE LIVE
-      </span>
-      <span id="sale-ad-text" class="text-xs sm:text-sm font-bold tracking-wide">
-        New Year Sale — Flat Discount on Stitched &amp; Embroidered Suits!
-      </span>
-      <a href="#collection" onclick="filterProducts('all')" class="text-[11px] font-extrabold uppercase underline decoration-[#E5C687] text-[#FDE68A] hover:text-white">
-        Shop Now →
-      </a>
+      <span id="sale-ad-badge" class="bg-[#F5F2EC] text-brand-maroon text-[10px] font-extrabold uppercase tracking-widest px-3 py-0.5 rounded-full">🎉 SALE LIVE</span>
+      <span id="sale-ad-text" class="text-xs sm:text-sm font-bold tracking-wide">New Year Sale — Flat Discount on Stitched &amp; Embroidered Suits!</span>
+      <a href="#collection" onclick="filterProducts('all')" class="text-[11px] font-extrabold uppercase underline decoration-[#E5C687] text-[#FDE68A] hover:text-white">Shop Now →</a>
     </div>
   </div>
 
-  <!-- Top Running Marquee Bar -->
   <div class="bg-[#2E1119] text-[#F5F2EC] text-xs py-2.5 border-b border-white/10 ticker-wrap">
     <div class="ticker-move">
       <div class="flex items-center space-x-8 px-6 font-medium tracking-wide">
@@ -223,15 +215,11 @@
     </div>
   </div>
 
-  <!-- Header -->
   <header class="sticky top-0 z-40 bg-gradient-to-r from-[#FDFBF7] via-[#F7EFE6] to-[#EFE4D6] dark:from-[#241A1E] dark:via-[#1F1418] dark:to-[#181013] backdrop-blur-md border-b border-[#DFD2BE] dark:border-[#3E2E33] shadow-[0_2px_16px_rgba(106,35,56,0.06)]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 sm:h-[84px] flex items-center justify-between gap-2">
-      
       <div class="flex items-center gap-2 lg:hidden">
         <button type="button" onclick="toggleMobileMenu()" class="p-1.5 text-brand-charcoal dark:text-white hover:text-brand-maroon" aria-label="Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <a href="#" class="shrink-0">
           <div class="w-11 h-11 rounded-full p-0.5 bg-gradient-to-tr from-[#C7A15A] via-[#E5C98B] to-[#6A2338] shadow-sm">
@@ -261,17 +249,12 @@
 
       <div class="flex items-center space-x-1.5 sm:space-x-2">
         <button type="button" onclick="openTrackModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full bg-brand-teal/15 dark:bg-[#1E332B] text-brand-teal dark:text-[#4ADE80] border border-brand-teal/30 hover:bg-brand-teal hover:text-white transition text-[11px] font-bold" title="Track Order">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span class="hidden sm:inline">Track Order</span>
         </button>
 
         <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full bg-white/85 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs text-[11px] font-bold" title="Order History">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span class="hidden sm:inline">History</span>
         </button>
 
@@ -280,16 +263,12 @@
         </button>
 
         <button type="button" onclick="toggleWishlistFilter()" id="wishlist-header-btn" class="relative p-2 rounded-full bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-maroon border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" title="Saved Favorites">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-          </svg>
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
           <span id="wishlist-badge" class="hidden absolute -top-1 -right-1 bg-[#D62976] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">0</span>
         </button>
 
         <button type="button" onclick="openCartDrawer()" class="relative p-2 rounded-full bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-charcoal dark:text-[#EFECE4] hover:text-brand-maroon border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" aria-label="Order Bag">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M16 6V4a4 4 0 00-8 0v2H4v14a2 2 0 002 2h12a2 2 0 002-2V6h-4zm-6-2a2 2 0 114 0v2h-4V4z"/>
-          </svg>
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6V4a4 4 0 00-8 0v2H4v14a2 2 0 002 2h12a2 2 0 002-2V6h-4zm-6-2a2 2 0 114 0v2h-4V4z"/></svg>
           <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-maroon text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">0</span>
         </button>
       </div>
@@ -307,89 +286,56 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="relative overflow-hidden bg-gradient-to-br from-[#F5F2EC] via-[#EFECE4] to-[#E6DFD3] dark:from-[#1E1519] dark:via-[#181014] dark:to-[#120B0E] border-b border-[#E2DBD0] dark:border-[#3E2E33]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
         <div class="lg:col-span-6 space-y-5 sm:space-y-6">
-          <div id="hero-promo-pill" class="inline-block bg-[#E6E0D6] dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] text-[11px] font-semibold tracking-wide px-4 py-1.5 rounded-full">
-            100% Women &amp; Girls Handcrafted Apparel • Free Delivery
-          </div>
-
+          <div id="hero-promo-pill" class="inline-block bg-[#E6E0D6] dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] text-[11px] font-semibold tracking-wide px-4 py-1.5 rounded-full">100% Women &amp; Girls Handcrafted Apparel • Free Delivery</div>
           <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-bold text-brand-charcoal dark:text-[#F3EFEA] leading-[1.08] tracking-tight">
-            Pure Stitching &amp; <br/>
-            <span class="italic text-brand-maroon dark:text-[#E5C687] font-semibold">Delicate Embroidery</span>
+            Pure Stitching &amp; <br/><span class="italic text-brand-maroon dark:text-[#E5C687] font-semibold">Delicate Embroidery</span>
           </h1>
-
           <p class="text-brand-muted dark:text-[#B5A8A3] text-sm sm:text-[15px] max-w-lg leading-relaxed">
             Welcome to <strong class="text-brand-charcoal dark:text-white font-semibold">Ahinoor</strong>. Hum ladies aur choti bacchiyon ke liye high-grade fabric par behtareen silai aur khubsurat hath ki phoolo wali embroidery bana kar dety hain. Direct online booking &amp; live PostEx tracking!
           </p>
-
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#collection" onclick="filterProducts('all')" class="btn-sheen px-6 sm:px-7 py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold tracking-[0.14em] uppercase rounded-full transition shadow-sm">
-              EXPLORE AVAILABLE DESIGNS
-            </a>
-            <button type="button" onclick="openSizeChartModal()" class="px-5 sm:px-6 py-3.5 bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-brand-maroon/50 dark:border-[#4E3B42] text-xs font-bold tracking-[0.12em] uppercase rounded-full transition inline-flex items-center gap-2 shadow-2xs">
-              📏 VIEW SIZE CHART
-            </button>
+            <a href="#collection" onclick="filterProducts('all')" class="btn-sheen px-6 sm:px-7 py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold tracking-[0.14em] uppercase rounded-full transition shadow-sm">EXPLORE AVAILABLE DESIGNS</a>
+            <button type="button" onclick="openSizeChartModal()" class="px-5 sm:px-6 py-3.5 bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-brand-maroon/50 dark:border-[#4E3B42] text-xs font-bold tracking-[0.12em] uppercase rounded-full transition inline-flex items-center gap-2 shadow-2xs">📏 VIEW SIZE CHART</button>
           </div>
-
           <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 sm:pt-8 mt-4 border-t border-[#DFD8CC] dark:border-[#3E2E33]">
-            <div>
-              <p class="font-editorial text-lg sm:text-2xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">Stitched</p>
-              <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-brand-muted dark:text-[#B5A8A3] mt-0.5">READY TO WEAR</p>
-            </div>
-            <div>
-              <p class="font-editorial text-lg sm:text-2xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">Embroidery</p>
-              <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-brand-muted dark:text-[#B5A8A3] mt-0.5">HATH KA KAAM</p>
-            </div>
-            <div>
-              <p class="font-editorial text-lg sm:text-2xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">Free Ship</p>
-              <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-brand-muted dark:text-[#B5A8A3] mt-0.5">ALL PAKISTAN</p>
-            </div>
+            <div><p class="font-editorial text-lg sm:text-2xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">Stitched</p><p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-brand-muted dark:text-[#B5A8A3] mt-0.5">READY TO WEAR</p></div>
+            <div><p class="font-editorial text-lg sm:text-2xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">Embroidery</p><p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-brand-muted dark:text-[#B5A8A3] mt-0.5">HATH KA KAAM</p></div>
+            <div><p class="font-editorial text-lg sm:text-2xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">Free Ship</p><p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-brand-muted dark:text-[#B5A8A3] mt-0.5">ALL PAKISTAN</p></div>
           </div>
         </div>
 
-        <!-- Right Auto-Flipping Showcase Card -->
         <div class="lg:col-span-6 hero-showcase-stage" onmouseenter="pauseHeroAutoFlip()" onmouseleave="resumeHeroAutoFlip()">
           <div id="hero-showcase-card" class="bg-[#EFECE4]/90 dark:bg-[#241A1E]/90 border border-[#DFD7C8] dark:border-[#3E2E33] rounded-3xl p-4 sm:p-7 shadow-md max-w-lg mx-auto relative overflow-hidden">
             <div class="flex items-center justify-between mb-3 sm:mb-4">
               <span id="hero-card-badge" class="text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-brand-charcoal dark:text-[#E5C687]">AHINOOR • NEW ARRIVAL</span>
               <span id="hero-card-price" class="bg-[#1F2421] dark:bg-[#3E3333] text-white text-xs font-bold px-3.5 py-1 rounded-full">Rs. 2,650</span>
             </div>
-
             <div onclick="openHeroModalSuit()" class="bg-white dark:bg-[#1A1215] rounded-2xl p-2.5 sm:p-3 shadow-xs cursor-pointer overflow-hidden">
               <div class="aspect-[4/4] rounded-xl overflow-hidden bg-[#F5F2EC] dark:bg-[#120B0E]">
                 <img id="hero-card-img" src="1000827972.jpg" onerror="this.src='https://placehold.co/500x500/EBE6DC/6A2338?text=Ahinoor+Collection'" alt="Rose Pink Daisy Embroidered Co-ord" width="500" height="500" fetchpriority="high" decoding="sync" class="w-full h-full object-contain hover:scale-105 transition duration-500" />
               </div>
             </div>
-
             <div class="mt-3 text-center">
               <h4 id="hero-card-title" class="font-editorial text-lg font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">Rose Pink Daisy Embroidered Co-ord</h4>
               <p id="hero-card-emb" class="text-xs text-brand-muted dark:text-[#B5A8A3] truncate">Delicate White &amp; Olive Daisy Floral Embroidery on Neckline, Sleeves &amp; Daman</p>
             </div>
-
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mt-4">
-              <button type="button" onclick="openHeroModalSuit()" class="btn-sheen py-3 px-3 sm:px-4 bg-brand-maroon hover:bg-brand-maroonDark text-white text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase rounded-full transition">
-                VIEW SUIT DETAILS
-              </button>
-              <button type="button" onclick="orderHeroSuitDirect()" class="btn-sheen py-3 px-3 sm:px-4 bg-[#176B58] hover:bg-[#115243] text-white text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase rounded-full transition flex items-center justify-center gap-1.5">
-                <span>ORDER NOW</span>
-              </button>
+              <button type="button" onclick="openHeroModalSuit()" class="btn-sheen py-3 px-3 sm:px-4 bg-brand-maroon hover:bg-brand-maroonDark text-white text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase rounded-full transition">VIEW SUIT DETAILS</button>
+              <button type="button" onclick="orderHeroSuitDirect()" class="btn-sheen py-3 px-3 sm:px-4 bg-[#176B58] hover:bg-[#115243] text-white text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase rounded-full transition flex items-center justify-center gap-1.5"><span>ORDER NOW</span></button>
             </div>
-
             <div class="absolute bottom-0 left-0 right-0 h-1 bg-[#DFD7C8] dark:bg-[#3E2E33]">
               <div id="hero-progress" class="h-full bg-brand-maroon dark:bg-[#E5C687] review-timer-bar"></div>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- Animated Picture Category Circles -->
   <section class="py-7 sm:py-9 bg-[#FAF7F2] dark:bg-[#1A1215] border-b border-[#E4DDD0] dark:border-[#3E2E33]">
     <div class="max-w-5xl mx-auto px-4">
       <div class="flex items-center justify-start sm:justify-center gap-5 sm:gap-9 overflow-x-auto no-scrollbar py-2">
@@ -399,7 +345,6 @@
           </div>
           <span class="text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] group-hover:text-brand-maroon transition">All Suits</span>
         </a>
-
         <a id="cat-item-new" href="#collection" onclick="filterProducts('new')" class="cat-circle-item group flex flex-col items-center gap-2 shrink-0">
           <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-[#D62976] to-brand-maroon shadow-sm group-hover:shadow-md relative">
             <img id="cat-img-new" src="1000827972.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=New'" alt="New Arrivals" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" />
@@ -407,21 +352,18 @@
           </div>
           <span class="text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] group-hover:text-brand-maroon transition">New Arrivals</span>
         </a>
-
         <a href="#collection" onclick="filterProducts('girls')" class="cat-circle-item group flex flex-col items-center gap-2 shrink-0">
           <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-brand-gold to-brand-maroon shadow-sm group-hover:shadow-md">
             <img id="cat-img-girls" src="1000827976.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=Girls'" alt="Girls Co-ords" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" />
           </div>
           <span class="text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] group-hover:text-brand-maroon transition">Girls Co-ords</span>
         </a>
-
         <a href="#collection" onclick="filterProducts('women')" class="cat-circle-item group flex flex-col items-center gap-2 shrink-0">
           <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-brand-maroon to-brand-gold shadow-sm group-hover:shadow-md">
             <img id="cat-img-women" src="1000827956.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=Women'" alt="Women Kurtis" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" />
           </div>
           <span class="text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] group-hover:text-brand-maroon transition">Women Kurtis</span>
         </a>
-
         <a href="#collection" onclick="filterProducts('frocks')" class="cat-circle-item group flex flex-col items-center gap-2 shrink-0">
           <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-[#176B58] to-brand-gold shadow-sm group-hover:shadow-md">
             <img id="cat-img-frocks" src="1000827975.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=Frocks'" alt="Frocks & Peplums" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" />
@@ -432,7 +374,6 @@
     </div>
   </section>
 
-  <!-- Catalog Section -->
   <section id="collection" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div id="catalog-sale-ad-card" class="hidden mb-7 bg-gradient-to-r from-[#6A2338] via-[#4A1727] to-[#2E1119] text-white rounded-2xl p-4 sm:p-5 border border-[#E5C687]/40 shadow-md flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-3 text-center sm:text-left">
@@ -443,9 +384,7 @@
           <p id="catalog-sale-ad-sub" class="text-xs text-[#F5F2EC]/90">Enjoy special savings + 100% Free Delivery across Pakistan.</p>
         </div>
       </div>
-      <a href="#custom-naap" class="px-4 py-2 rounded-full bg-[#E5C687] text-[#2E1119] text-xs font-extrabold uppercase tracking-wider shrink-0 hover:bg-white transition">
-        Custom Order →
-      </a>
+      <a href="#custom-naap" class="px-4 py-2 rounded-full bg-[#E5C687] text-[#2E1119] text-xs font-extrabold uppercase tracking-wider shrink-0 hover:bg-white transition">Custom Order →</a>
     </div>
 
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -453,16 +392,12 @@
         <span class="text-xs font-bold tracking-[0.2em] uppercase text-brand-gold">Ahinoor Pret Collection</span>
         <h2 id="collection-heading" class="font-editorial text-3xl sm:text-4xl font-bold text-brand-charcoal dark:text-[#F3EFEA] mt-1">Stitched &amp; Embroidered Collection</h2>
       </div>
-      <button type="button" onclick="resetCatalogFilters()" class="self-start sm:self-auto px-4 py-2 rounded-full bg-[#EBE6DC] dark:bg-[#2A2225] text-xs font-bold text-brand-charcoal dark:text-[#EFECE4] hover:bg-brand-maroon hover:text-white transition">
-        Show All Suits
-      </button>
+      <button type="button" onclick="resetCatalogFilters()" class="self-start sm:self-auto px-4 py-2 rounded-full bg-[#EBE6DC] dark:bg-[#2A2225] text-xs font-bold text-brand-charcoal dark:text-[#EFECE4] hover:bg-brand-maroon hover:text-white transition">Show All Suits</button>
     </div>
 
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-8 bg-white/80 dark:bg-[#241A1E] p-3 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
       <div class="relative flex-1">
-        <svg class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
+        <svg class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         <input type="text" id="catalog-search" oninput="handleCatalogSearch()" placeholder="Search dress by color or style (e.g., Maroon, Pink, Daisy, Frock, Kurti)..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] border border-[#E2DBD0] dark:border-[#3E2E33] text-xs sm:text-sm focus:outline-none focus:border-brand-maroon transition" />
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -477,77 +412,28 @@
     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7"></div>
   </section>
 
-  <!-- Brand Assurance & Trust Strip -->
   <section class="py-10 bg-white dark:bg-[#1A1215] border-y border-[#E2DBD0] dark:border-[#3E2E33]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-        <div class="p-3 space-y-1.5">
-          <div class="w-10 h-10 rounded-full bg-brand-maroon/10 text-brand-maroon flex items-center justify-center mx-auto text-lg">🚀</div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">Free Delivery</h4>
-          <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">100% Free Shipping All Over Pakistan</p>
-        </div>
-        <div class="p-3 space-y-1.5">
-          <div class="w-10 h-10 rounded-full bg-brand-maroon/10 text-brand-maroon flex items-center justify-center mx-auto text-lg">📦</div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">Easy Order &amp; ID</h4>
-          <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Instant order number &amp; status tracking</p>
-        </div>
-        <div class="p-3 space-y-1.5">
-          <div class="w-10 h-10 rounded-full bg-brand-maroon/10 text-brand-maroon flex items-center justify-center mx-auto text-lg">🪡</div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">Artisanal Embroidery</h4>
-          <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Fine floral threadwork &amp; neat stitching</p>
-        </div>
-        <div class="p-3 space-y-1.5">
-          <div class="w-10 h-10 rounded-full bg-brand-maroon/10 text-brand-maroon flex items-center justify-center mx-auto text-lg">🚚</div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">PostEx Live Tracking</h4>
-          <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Track on Ahinoor or PostEx portal</p>
-        </div>
+        <div class="p-3 space-y-1.5"><div class="w-10 h-10 rounded-full bg-brand-maroon/10 text-brand-maroon flex items-center justify-center mx-auto text-lg">🚀</div><h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">Free Delivery</h4><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">100% Free Shipping All Over Pakistan</p></div>
+        <div class="p-3 space-y-1.5"><div class="w-10 h-10 rounded-full bg-brand-maroon/10 text-brand-maroon flex items-center justify-center mx-auto text-lg">📦</div><h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">Easy Order &amp; ID</h4><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Instant order number &amp; status tracking</p></div>
+        <div class="p-3 space-y-1.5"><div class="w-10 h-10 rounded-full bg-brand-maroon/10 text-brand-maroon flex items-center justify-center mx-auto text-lg">🪡</div><h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">Artisanal Embroidery</h4><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Fine floral threadwork &amp; neat stitching</p></div>
+        <div class="p-3 space-y-1.5"><div class="w-10 h-10 rounded-full bg-brand-maroon/10 text-brand-maroon flex items-center justify-center mx-auto text-lg">🚚</div><h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">PostEx Live Tracking</h4><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Track on Ahinoor or PostEx portal</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Bespoke Custom Stitching & Embroidery Order Section -->
   <section id="custom-naap" class="py-14 sm:py-24 bg-[#EAE4D9] dark:bg-[#181013] border-b border-[#DDD5C7] dark:border-[#3E2E33]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
         <div class="lg:col-span-5 space-y-6">
-          <div class="inline-block bg-[#242021] dark:bg-[#3E2E33] text-white text-[10px] font-bold tracking-[0.18em] uppercase px-4 py-1.5 rounded-full">
-            BESPOKE TAILORING &amp; KAAM
-          </div>
-
-          <h2 class="font-editorial text-3xl sm:text-[44px] font-bold text-brand-charcoal dark:text-[#F3EFEA] leading-[1.12]">
-            Custom Stitching &amp; <br/>
-            Embroidery Order
-          </h2>
-
-          <p class="text-sm text-brand-muted dark:text-[#B5A8A3] leading-relaxed">
-            Apni marzi ki picture upload kar ke us jaisa dress banwayein, ya hamare kisi bhi article ko select kar ke apni age/naap aur fabric ke hisab se custom banwayein. Price aapko WhatsApp par batayi jayegi.
-          </p>
-
+          <div class="inline-block bg-[#242021] dark:bg-[#3E2E33] text-white text-[10px] font-bold tracking-[0.18em] uppercase px-4 py-1.5 rounded-full">BESPOKE TAILORING &amp; KAAM</div>
+          <h2 class="font-editorial text-3xl sm:text-[44px] font-bold text-brand-charcoal dark:text-[#F3EFEA] leading-[1.12]">Custom Stitching &amp; <br/>Embroidery Order</h2>
+          <p class="text-sm text-brand-muted dark:text-[#B5A8A3] leading-relaxed">Apni marzi ki picture upload kar ke us jaisa dress banwayein, ya hamare kisi bhi article ko select kar ke apni age/naap aur fabric ke hisab se custom banwayein. Price aapko WhatsApp par batayi jayegi.</p>
           <div class="space-y-4 pt-3">
-            <div class="flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-full bg-brand-maroon text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">1</span>
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">ARTICLE SELECT YA APNI PICTURE</h4>
-                <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-relaxed">Ahinoor ka koi suit chunein ya apni pasandeeda design ki picture upload karein.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-full bg-brand-maroon text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">2</span>
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">FABRIC, AGE &amp; MEASUREMENTS</h4>
-                <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-relaxed">Soft Cotton, Khaddar ya Dhanak fabric aur exact age/naap select karein.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-3.5">
-              <span class="w-7 h-7 rounded-full bg-brand-maroon text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">3</span>
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">WHATSAPP PRICE QUOTE</h4>
-                <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-relaxed">Order submit hone ke baad hum WhatsApp par aapki custom price share karenge.</p>
-              </div>
-            </div>
+            <div class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-full bg-brand-maroon text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">1</span><div><h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">ARTICLE SELECT YA APNI PICTURE</h4><p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-relaxed">Ahinoor ka koi suit chunein ya apni pasandeeda design ki picture upload karein.</p></div></div>
+            <div class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-full bg-brand-maroon text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">2</span><div><h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">FABRIC, AGE &amp; MEASUREMENTS</h4><p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-relaxed">Soft Cotton, Khaddar ya Dhanak fabric aur exact age/naap select karein.</p></div></div>
+            <div class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-full bg-brand-maroon text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">3</span><div><h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">WHATSAPP PRICE QUOTE</h4><p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-relaxed">Order submit hone ke baad hum WhatsApp par aapki custom price share karenge.</p></div></div>
           </div>
         </div>
 
@@ -555,16 +441,10 @@
           <div class="bg-[#F9F6F0] dark:bg-[#241A1E] rounded-[28px] shadow-md border border-[#DFD7C8] dark:border-[#3E2E33] p-6 sm:p-9">
             <div class="mb-6 flex items-center justify-between gap-2">
               <div>
-                <h3 class="font-editorial text-2xl sm:text-[26px] font-bold text-brand-charcoal dark:text-[#F3EFEA]">
-                  Custom Naap &amp; Embroidery Form
-                </h3>
-                <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">
-                  Article select karein ya apni picture lagayein — price WhatsApp par batayi jayegi.
-                </p>
+                <h3 class="font-editorial text-2xl sm:text-[26px] font-bold text-brand-charcoal dark:text-[#F3EFEA]">Custom Naap &amp; Embroidery Form</h3>
+                <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Article select karein ya apni picture lagayein — price WhatsApp par batayi jayegi.</p>
               </div>
-              <button type="button" onclick="openSizeChartModal()" class="px-3 py-1.5 rounded-xl bg-brand-maroon/10 dark:bg-[#3E2E33] text-brand-maroon dark:text-[#E5C687] text-xs font-bold hover:bg-brand-maroon hover:text-white transition shrink-0">
-                📏 View Size Chart
-              </button>
+              <button type="button" onclick="openSizeChartModal()" class="px-3 py-1.5 rounded-xl bg-brand-maroon/10 dark:bg-[#3E2E33] text-brand-maroon dark:text-[#E5C687] text-xs font-bold hover:bg-brand-maroon hover:text-white transition shrink-0">📏 View Size Chart</button>
             </div>
 
             <div id="naap-selected-dress-banner" class="hidden mb-4 p-3 rounded-2xl bg-white dark:bg-[#1A1215] border border-brand-maroon/40 flex items-center justify-between gap-3">
@@ -586,7 +466,6 @@
                     <option value="">-- Optional: Pick An Article --</option>
                   </select>
                 </div>
-
                 <div>
                   <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">OR UPLOAD YOUR OWN PICTURE</label>
                   <input type="file" id="naap-custom-image" accept="image/*" onchange="handleCustomUploadedPic(this)" class="w-full px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#241A1E] text-[11px]" />
@@ -613,7 +492,6 @@
                     <option value="Dhanak">Dhanak</option>
                   </select>
                 </div>
-
                 <div>
                   <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">GARMENT CATEGORY</label>
                   <select id="naap-category" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
@@ -623,7 +501,6 @@
                     <option value="Custom Embroidered Peplum Suit">Custom Embroidered Peplum Suit</option>
                   </select>
                 </div>
-
                 <div>
                   <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">EMBROIDERY STYLE</label>
                   <select id="naap-embroidery" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
@@ -633,7 +510,6 @@
                     <option value="Minimalist Scattered Booti Work">Minimalist Scattered Booti Work</option>
                   </select>
                 </div>
-
                 <div>
                   <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">AGE / YEAR (MANUAL)</label>
                   <input type="text" id="naap-age-year" placeholder="e.g., 1 Year, 5 Years, 14 Years" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs focus:outline-none focus:border-brand-maroon transition" />
@@ -643,18 +519,10 @@
               <div>
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-2">QUICK SIZE PRESET</label>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="naap-size-group">
-                  <button type="button" onclick="selectNaapSize(this, 'Girls (1–5 Yrs)')" class="naap-size-btn active py-2.5 px-3 rounded-full text-xs font-semibold bg-brand-maroon text-white border border-brand-maroon shadow-xs transition whitespace-nowrap">
-                    Girls (1–5 Yrs)
-                  </button>
-                  <button type="button" onclick="selectNaapSize(this, 'Girls (6–12 Yrs)')" class="naap-size-btn py-2.5 px-3 rounded-full text-xs font-semibold bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#EFECE4] border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon transition whitespace-nowrap">
-                    Girls (6–12 Yrs)
-                  </button>
-                  <button type="button" onclick="selectNaapSize(this, 'Custom Above 12 Yrs')" class="naap-size-btn py-2.5 px-3 rounded-full text-xs font-semibold bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#EFECE4] border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon transition whitespace-nowrap">
-                    Custom Above 12 Yrs
-                  </button>
-                  <button type="button" onclick="selectNaapSize(this, 'Custom In Inches')" class="naap-size-btn py-2.5 px-3 rounded-full text-xs font-semibold bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#EFECE4] border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon transition whitespace-nowrap">
-                    Custom In Inches
-                  </button>
+                  <button type="button" onclick="selectNaapSize(this, 'Girls (1–5 Yrs)')" class="naap-size-btn active py-2.5 px-3 rounded-full text-xs font-semibold bg-brand-maroon text-white border border-brand-maroon shadow-xs transition whitespace-nowrap">Girls (1–5 Yrs)</button>
+                  <button type="button" onclick="selectNaapSize(this, 'Girls (6–12 Yrs)')" class="naap-size-btn py-2.5 px-3 rounded-full text-xs font-semibold bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#EFECE4] border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon transition whitespace-nowrap">Girls (6–12 Yrs)</button>
+                  <button type="button" onclick="selectNaapSize(this, 'Custom Above 12 Yrs')" class="naap-size-btn py-2.5 px-3 rounded-full text-xs font-semibold bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#EFECE4] border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon transition whitespace-nowrap">Custom Above 12 Yrs</button>
+                  <button type="button" onclick="selectNaapSize(this, 'Custom In Inches')" class="naap-size-btn py-2.5 px-3 rounded-full text-xs font-semibold bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#EFECE4] border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon transition whitespace-nowrap">Custom In Inches</button>
                 </div>
               </div>
 
@@ -674,9 +542,7 @@
                 <textarea id="naap-notes" rows="2" required placeholder="Age / Chest / Shirt Length / Sleeve details..." class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition"></textarea>
               </div>
 
-              <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3] bg-white/80 dark:bg-[#1A1215] px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33]">
-                ℹ️ Note: Custom stitching &amp; uploaded-picture orders are quoted and confirmed via WhatsApp before stitching.
-              </p>
+              <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3] bg-white/80 dark:bg-[#1A1215] px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33]">ℹ️ Note: Custom stitching &amp; uploaded-picture orders are quoted and confirmed via WhatsApp before stitching.</p>
 
               <button type="submit" class="btn-sheen w-full py-3.5 px-5 bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs tracking-wider uppercase rounded-full transition flex items-center justify-center gap-2.5 shadow-sm">
                 <span>📦 BOOK CUSTOM ORDER (PRICE VIA WHATSAPP)</span>
@@ -684,70 +550,43 @@
             </form>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- Customer Reviews Auto-Flipping Showcase + Verified Buyer Review Submission -->
   <section id="reviews-section" class="py-16 sm:py-24 bg-gradient-to-b from-[#F5F2EC] via-[#F0EAE0] to-[#F5F2EC] dark:from-[#181215] dark:via-[#140E11] dark:to-[#181215] border-b border-[#E2DBD0] dark:border-[#3E2E33] px-4">
     <div class="max-w-4xl mx-auto">
       <div class="text-center space-y-2.5 mb-10 sm:mb-12">
-        <span class="inline-block bg-[#E6DEC9] dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] text-[10px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full">
-          VERIFIED CLIENT LOVE • 4.9/5 RATING
-        </span>
-        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">
-          What Our Happy Customers Say
-        </h2>
-        <p class="text-xs sm:text-sm text-brand-muted dark:text-[#B5A8A3] max-w-md mx-auto">
-          Pakistan bhar se mothers aur khawateen ke aetmaad aur silai ki tareef — har 5 second baad naya review dekhein.
-        </p>
+        <span class="inline-block bg-[#E6DEC9] dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] text-[10px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full">VERIFIED CLIENT LOVE • 4.9/5 RATING</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">What Our Happy Customers Say</h2>
+        <p class="text-xs sm:text-sm text-brand-muted dark:text-[#B5A8A3] max-w-md mx-auto">Pakistan bhar se mothers aur khawateen ke aetmaad aur silai ki tareef — har 5 second baad naya review dekhein.</p>
         <div class="pt-1">
-          <button type="button" onclick="openReviewModal()" class="px-4 py-2 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] hover:bg-brand-maroon hover:text-white text-xs font-bold transition">
-            ✍️ Write a Verified Review
-          </button>
+          <button type="button" onclick="openReviewModal()" class="px-4 py-2 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] hover:bg-brand-maroon hover:text-white text-xs font-bold transition">✍️ Write a Verified Review</button>
         </div>
       </div>
 
       <div class="review-stage relative max-w-2xl mx-auto" onmouseenter="pauseReviewAutoFlip()" onmouseleave="resumeReviewAutoFlip()">
         <div id="review-card" class="bg-white dark:bg-[#241A1E] rounded-[28px] border border-[#DFD7C8] dark:border-[#3E2E33] shadow-[0_12px_36px_rgba(106,35,56,0.08)] p-6 sm:p-10 relative overflow-hidden">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-5 relative z-10">
-            <div class="flex items-center gap-1 text-[#D49A2A]" aria-label="5 out of 5 stars">
-              <span>★★★★★</span>
-            </div>
-            <span class="inline-flex items-center gap-1 bg-[#E8F5F0] dark:bg-[#1E332B] text-[#176B58] dark:text-[#4ADE80] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-              ✓ Verified Buyer
-            </span>
+            <div class="flex items-center gap-1 text-[#D49A2A]" aria-label="5 out of 5 stars"><span>★★★★★</span></div>
+            <span class="inline-flex items-center gap-1 bg-[#E8F5F0] dark:bg-[#1E332B] text-[#176B58] dark:text-[#4ADE80] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">✓ Verified Buyer</span>
           </div>
-
-          <p id="review-text" class="font-editorial text-xl sm:text-2xl text-brand-charcoal dark:text-[#F3EFEA] leading-relaxed italic min-h-[96px] sm:min-h-[84px] relative z-10">
-            "Meri beti ke liye Rose Pink Daisy Co-ord order kiya tha. Silai itni neat aur embroidery bilkul hath ke kaam jaisi nafees hai. Fabric bhi bohat soft hai!"
-          </p>
-
-          <div class="mt-4">
-            <span id="review-item" class="inline-block bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] text-brand-maroon dark:text-[#E5C687] text-[11px] font-semibold px-3 py-1 rounded-lg">
-              Ordered: Rose Pink Daisy Embroidered Co-ord
-            </span>
-          </div>
-
+          <p id="review-text" class="font-editorial text-xl sm:text-2xl text-brand-charcoal dark:text-[#F3EFEA] leading-relaxed italic min-h-[96px] sm:min-h-[84px] relative z-10"></p>
+          <div class="mt-4"><span id="review-item" class="inline-block bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] text-brand-maroon dark:text-[#E5C687] text-[11px] font-semibold px-3 py-1 rounded-lg"></span></div>
           <div class="mt-6 pt-5 border-t border-[#EFEAE0] dark:border-[#3E2E33] flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-              <div id="review-avatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-brand-maroon to-[#9E7B3E] text-white font-editorial text-lg font-bold flex items-center justify-center shadow-xs shrink-0">
-                A
-              </div>
+              <div id="review-avatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-brand-maroon to-[#9E7B3E] text-white font-editorial text-lg font-bold flex items-center justify-center shadow-xs shrink-0">A</div>
               <div>
-                <h4 id="review-author" class="text-sm font-bold text-brand-charcoal dark:text-[#F3EFEA]">Ayesha Tariq</h4>
-                <p id="review-city" class="text-xs text-brand-muted dark:text-[#B5A8A3]">Lahore • 2 days ago</p>
+                <h4 id="review-author" class="text-sm font-bold text-brand-charcoal dark:text-[#F3EFEA]"></h4>
+                <p id="review-city" class="text-xs text-brand-muted dark:text-[#B5A8A3]"></p>
               </div>
             </div>
-
             <div class="flex items-center gap-2">
               <span id="review-counter" class="text-xs font-bold text-brand-muted dark:text-[#B5A8A3] mr-1">1 / 5</span>
               <button type="button" onclick="prevReview()" aria-label="Previous Review" class="w-9 h-9 rounded-full border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#FAF7F2] dark:bg-[#1A1215] hover:bg-brand-maroon hover:text-white hover:border-brand-maroon text-brand-charcoal dark:text-[#EFECE4] flex items-center justify-center transition">‹</button>
               <button type="button" onclick="nextReview()" aria-label="Next Review" class="w-9 h-9 rounded-full border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#FAF7F2] dark:bg-[#1A1215] hover:bg-brand-maroon hover:text-white hover:border-brand-maroon text-brand-charcoal dark:text-[#EFECE4] flex items-center justify-center transition">›</button>
             </div>
           </div>
-
           <div class="absolute bottom-0 left-0 right-0 h-1 bg-[#EFEAE0] dark:bg-[#3E2E33]">
             <div id="review-progress" class="h-full bg-gradient-to-r from-brand-maroon via-[#B68D40] to-[#176B58] review-timer-bar"></div>
           </div>
@@ -756,25 +595,17 @@
     </div>
   </section>
 
-  <!-- Official Instagram Section -->
   <section id="instagram-section" class="py-16 sm:py-20 bg-[#F5F2EC] dark:bg-[#181215] border-b border-[#E2DBD0] dark:border-[#3E2E33] text-center px-4">
     <div class="max-w-2xl mx-auto space-y-4">
-      <div class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase text-brand-maroon dark:text-[#E5C687]">
-        <span>FOLLOW ON INSTAGRAM</span>
-      </div>
+      <div class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase text-brand-maroon dark:text-[#E5C687]"><span>FOLLOW ON INSTAGRAM</span></div>
       <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">@ahinoor_clothing_</h2>
-      <p class="text-sm text-brand-muted dark:text-[#B5A8A3] max-w-md mx-auto leading-relaxed">
-        Rozana ke naye designs, client videos aur stitching updates dekhne ke liye hamara official Instagram zaroor follow karein.
-      </p>
+      <p class="text-sm text-brand-muted dark:text-[#B5A8A3] max-w-md mx-auto leading-relaxed">Rozana ke naye designs, client videos aur stitching updates dekhne ke liye hamara official Instagram zaroor follow karein.</p>
       <div class="pt-3">
-        <a href="https://instagram.com/ahinoor_clothing_" target="_blank" rel="noopener" class="btn-sheen inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white text-xs font-bold tracking-[0.14em] uppercase bg-gradient-to-r from-[#D62976] via-[#962FBF] to-[#4F5BD5] hover:opacity-95 transition shadow-md">
-          <span>VISIT @AHINOOR_CLOTHING_</span>
-        </a>
+        <a href="https://instagram.com/ahinoor_clothing_" target="_blank" rel="noopener" class="btn-sheen inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white text-xs font-bold tracking-[0.14em] uppercase bg-gradient-to-r from-[#D62976] via-[#962FBF] to-[#4F5BD5] hover:opacity-95 transition shadow-md"><span>VISIT @AHINOOR_CLOTHING_</span></a>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="bg-[#EDE8DF] dark:bg-[#140E11] text-brand-charcoal dark:text-[#EFECE4] py-12 pb-24 sm:pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-[#DCD4C6] dark:border-[#3E2E33]">
@@ -784,12 +615,9 @@
           </div>
           <div>
             <span class="font-editorial text-2xl font-bold tracking-[0.2em] text-brand-maroon dark:text-[#E5C687]">AHINOOR</span>
-            <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-2 leading-relaxed max-w-xs">
-              Exclusively stitched &amp; embroidered women and girls wear. Free delivery all over Pakistan.
-            </p>
+            <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-2 leading-relaxed max-w-xs">Exclusively stitched &amp; embroidered women and girls wear. Free delivery all over Pakistan.</p>
           </div>
         </div>
-
         <div>
           <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-brand-charcoal dark:text-[#F3EFEA] mb-3">OFFICIAL CONTACT</h4>
           <ul class="space-y-2 text-xs text-brand-muted dark:text-[#B5A8A3]">
@@ -798,7 +626,6 @@
             <li>Website: <span class="font-semibold text-brand-charcoal dark:text-white">ahinoor.online</span></li>
           </ul>
         </div>
-
         <div>
           <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-brand-charcoal dark:text-[#F3EFEA] mb-3">ORDER &amp; TRACKING</h4>
           <ul class="space-y-2 text-xs text-brand-muted dark:text-[#B5A8A3]">
@@ -808,124 +635,71 @@
           </ul>
         </div>
       </div>
-
       <div class="pt-6 text-center text-xs text-brand-muted dark:text-[#B5A8A3]">
         <span>© 2026 AHINOOR (ahinoor.online) • All Rights Reserved.</span>
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Bottom Floating Animated Tab Bar -->
   <nav aria-label="Mobile Navigation Tabs" class="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 v10-mobile-dock rounded-full px-2 py-1.5 flex items-center gap-1">
-    <a href="#" onclick="setMobileActiveTab(this)" class="v10-mob-btn is-active" aria-label="Home">
-      <span>🏠</span>
-      <span class="v10-mob-label">Home</span>
-    </a>
-    <a href="#collection" onclick="document.getElementById('catalog-search')?.focus(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Search">
-      <span>🔍</span>
-      <span class="v10-mob-label">Search</span>
-    </a>
-    <button type="button" onclick="toggleWishlistFilter(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Saved">
-      <span>❤️</span>
-      <span class="v10-mob-label">Saved</span>
-    </button>
-    <button type="button" onclick="openTrackModal(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Track">
-      <span>📍</span>
-      <span class="v10-mob-label">Track</span>
-    </button>
-    <button type="button" onclick="openCartDrawer(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Bag">
-      <span>🛍️</span>
-      <span class="v10-mob-label">Bag</span>
-    </button>
+    <a href="#" onclick="setMobileActiveTab(this)" class="v10-mob-btn is-active" aria-label="Home"><span>🏠</span><span class="v10-mob-label">Home</span></a>
+    <a href="#collection" onclick="document.getElementById('catalog-search')?.focus(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Search"><span>🔍</span><span class="v10-mob-label">Search</span></a>
+    <button type="button" onclick="toggleWishlistFilter(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Saved"><span>❤️</span><span class="v10-mob-label">Saved</span></button>
+    <button type="button" onclick="openTrackModal(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Track"><span>📍</span><span class="v10-mob-label">Track</span></button>
+    <button type="button" onclick="openCartDrawer(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Bag"><span>🛍️</span><span class="v10-mob-label">Bag</span></button>
   </nav>
 
-  <!-- Verified Buyer Review Submission Modal -->
   <div id="review-submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">DELIVERED ORDERS ONLY</span>
-          <h3 class="font-editorial text-xl font-bold">Write a Verified Review</h3>
-        </div>
+        <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">DELIVERED ORDERS ONLY</span><h3 class="font-editorial text-xl font-bold">Write a Verified Review</h3></div>
         <button type="button" onclick="closeReviewModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
       </div>
       <form onsubmit="submitVerifiedReview(event)" class="p-6 space-y-4">
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Delivered Order ID (e.g., AHN-1234) *</label>
-          <input type="text" id="rev-order-code" required placeholder="AHN-1234" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Your City *</label>
-          <input type="text" id="rev-city-input" required placeholder="e.g., Lahore, Karachi, Islamabad" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Your Feedback *</label>
-          <textarea id="rev-text-input" rows="3" required placeholder="Silai, fabric aur embroidery ke baare mein apna tajurba likhein..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm"></textarea>
-        </div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Delivered Order ID (e.g., AHN-1234) *</label><input type="text" id="rev-order-code" required placeholder="AHN-1234" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Your City *</label><input type="text" id="rev-city-input" required placeholder="e.g., Lahore, Karachi, Islamabad" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Your Feedback *</label><textarea id="rev-text-input" rows="3" required placeholder="Silai, fabric aur embroidery ke baare mein apna tajurba likhein..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm"></textarea></div>
         <p id="rev-error-msg" class="hidden text-xs text-red-600 font-semibold"></p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider transition">
-          ★ Submit Verified Review
-        </button>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider transition">★ Submit Verified Review</button>
       </form>
     </div>
   </div>
 
-  <!-- Customer Order & PostEx Tracking Modal -->
   <div id="track-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-teal text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A7F3D0]">AHINOOR LIVE TRACKING</span>
-          <h3 class="font-editorial text-xl sm:text-2xl font-bold">Track or Cancel Order</h3>
-        </div>
+        <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A7F3D0]">AHINOOR LIVE TRACKING</span><h3 class="font-editorial text-xl sm:text-2xl font-bold">Track or Cancel Order</h3></div>
         <button type="button" onclick="closeTrackModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
       </div>
-
       <div class="p-6 space-y-5">
         <form onsubmit="lookupCustomerOrder(event)" class="flex gap-2">
           <input type="text" id="track-input" required placeholder="Enter Order ID (e.g., AHN-1234) or Phone..." class="flex-1 px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm focus:outline-none focus:border-brand-teal" />
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-teal hover:bg-[#115243] text-white text-xs font-bold uppercase tracking-wider transition">
-            Track
-          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-teal hover:bg-[#115243] text-white text-xs font-bold uppercase tracking-wider transition">Track</button>
         </form>
-
-        <div id="track-result" class="space-y-3 text-xs">
-          <p class="text-brand-muted dark:text-[#B5A8A3]">Apna Order Number ya Mobile Number likh kar status check karein. Dispatch hone se pehle aap order cancel bhi kar sakte hain.</p>
-        </div>
+        <div id="track-result" class="space-y-3 text-xs"><p class="text-brand-muted dark:text-[#B5A8A3]">Apna Order Number ya Mobile Number likh kar status check karein. Dispatch hone se pehle aap order cancel bhi kar sakte hain.</p></div>
       </div>
     </div>
   </div>
 
-  <!-- Customer Order History Modal -->
   <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">CUSTOMER ACCOUNT</span>
-          <h3 class="font-editorial text-xl sm:text-2xl font-bold">My Order History</h3>
-        </div>
+        <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">CUSTOMER ACCOUNT</span><h3 class="font-editorial text-xl sm:text-2xl font-bold">My Order History</h3></div>
         <button type="button" onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
       </div>
-
       <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
         <form onsubmit="lookupCustomerHistory(event)" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input type="tel" id="history-phone" required placeholder="Mobile Number (03xx xxxxxxx)" class="px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm focus:outline-none focus:border-brand-maroon" />
             <input type="password" id="history-password" required placeholder="Your Order Password" class="px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm focus:outline-none focus:border-brand-maroon" />
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider transition">
-            📋 View My Orders
-          </button>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider transition">📋 View My Orders</button>
         </form>
-
-        <div id="history-result" class="space-y-3 text-xs">
-          <p class="text-brand-muted dark:text-[#B5A8A3]">Apna mobile number aur order password enter karke apne tamam orders, PostEx tracking IDs aur Delivered status dekhein.</p>
-        </div>
+        <div id="history-result" class="space-y-3 text-xs"><p class="text-brand-muted dark:text-[#B5A8A3]">Apna mobile number aur order password enter karke apne tamam orders, PostEx tracking IDs aur Delivered status dekhein.</p></div>
       </div>
     </div>
   </div>
 
-  <!-- Order Confirmation Receipt Modal -->
   <div id="order-receipt-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-6 sm:p-8 text-center space-y-4 my-auto">
       <div class="w-14 h-14 rounded-full bg-[#176B58]/15 text-[#176B58] dark:text-[#4ADE80] flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
@@ -944,31 +718,20 @@
     </div>
   </div>
 
-  <!-- Checkout Form Modal (With Fabric Choice: Soft Cotton, Khaddar, Dhanak) -->
   <div id="checkout-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">AHINOOR CHECKOUT</span>
-          <h3 class="font-editorial text-xl sm:text-2xl font-bold">Complete Your Order</h3>
-        </div>
+        <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">AHINOOR CHECKOUT</span><h3 class="font-editorial text-xl sm:text-2xl font-bold">Complete Your Order</h3></div>
         <button type="button" onclick="closeCheckoutFormModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
       </div>
 
       <form id="panel-order-form" onsubmit="submitPanelOrder(event)" class="p-6 space-y-4">
         <div id="checkout-summary-box" class="bg-white dark:bg-[#1A1215] p-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs space-y-1"></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Full Name *</label>
-            <input type="text" id="ord-name" required placeholder="Aapka Naam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Exact Age / Year *</label>
-            <input type="text" id="ord-age" required oninput="checkAgeTierMismatch(this.value)" placeholder="e.g., 4, 8, 10" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
-          </div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Full Name *</label><input type="text" id="ord-name" required placeholder="Aapka Naam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Exact Age / Year *</label><input type="text" id="ord-age" required oninput="checkAgeTierMismatch(this.value)" placeholder="e.g., 4, 8, 10" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
         </div>
         <p id="ord-age-warning" class="hidden text-xs text-red-600 dark:text-red-400 font-bold bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 px-3 py-2 rounded-xl"></p>
-
         <div>
           <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Select Stitching Fabric *</label>
           <select id="ord-fabric" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm font-semibold focus:outline-none focus:border-brand-maroon">
@@ -977,126 +740,73 @@
             <option value="Dhanak">Dhanak</option>
           </select>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Phone Number *</label>
-            <input type="tel" id="ord-phone" required oninput="autoFillCustomerProfile(this.value, 'ord')" placeholder="03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Password (For Order History) *</label>
-            <input type="password" id="ord-password" required minlength="4" placeholder="Set / enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" />
-          </div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Phone Number *</label><input type="tel" id="ord-phone" required oninput="autoFillCustomerProfile(this.value, 'ord')" placeholder="03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Password (For Order History) *</label><input type="password" id="ord-password" required minlength="4" placeholder="Set / enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
         </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">City &amp; Full Delivery Address (Auto-Saved) *</label>
-          <textarea id="ord-address" rows="2" required placeholder="House/Street, Area, City..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm"></textarea>
-        </div>
-        <button type="submit" class="btn-sheen w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
-          📦 CONFIRM ORDER (FREE DELIVERY)
-        </button>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">City &amp; Full Delivery Address (Auto-Saved) *</label><textarea id="ord-address" rows="2" required placeholder="House/Street, Area, City..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm"></textarea></div>
+        <button type="submit" class="btn-sheen w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">📦 CONFIRM ORDER (FREE DELIVERY)</button>
       </form>
     </div>
   </div>
 
-  <!-- Quick View Product Modal -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/95 dark:bg-[#3E2E33] text-brand-charcoal dark:text-white hover:bg-brand-maroon hover:text-white flex items-center justify-center transition shadow-xs">✕</button>
-
       <div class="grid grid-cols-1 md:grid-cols-12">
         <div class="md:col-span-6 bg-white dark:bg-[#1A1215] flex items-center justify-center p-4 sm:p-6">
-          <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[#F5F2EC] dark:bg-[#120B0E]">
-            <img id="modal-img" src="" alt="Dress Preview" class="w-full h-full object-cover" />
-          </div>
+          <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[#F5F2EC] dark:bg-[#120B0E]"><img id="modal-img" src="" alt="Dress Preview" class="w-full h-full object-cover" /></div>
         </div>
-
         <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
           <div class="space-y-3">
             <span id="modal-category" class="text-[11px] font-bold uppercase tracking-widest text-brand-gold">CATEGORY</span>
             <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-bold leading-snug">Product Name</h3>
             <p id="modal-price" class="text-2xl font-bold text-brand-maroon dark:text-[#E5C687]">Rs. 3,150</p>
-
             <div class="pt-2 space-y-1.5 text-xs text-brand-muted dark:text-[#B5A8A3] border-t border-[#DFD7C8] dark:border-[#3E2E33]">
               <p><strong class="text-brand-charcoal dark:text-white">Fabric &amp; Style:</strong> <span id="modal-fabric"></span></p>
               <p><strong class="text-brand-charcoal dark:text-white">Embroidery:</strong> <span id="modal-embroidery"></span></p>
             </div>
-
             <div class="pt-2">
-              <div class="flex items-center justify-between mb-1">
-                <label class="block text-xs font-bold uppercase tracking-wider">Select Size:</label>
-                <button type="button" onclick="openSizeChartModal()" class="text-[11px] font-bold text-brand-maroon dark:text-[#E5C687] hover:underline">View Size Guide 📏</button>
-              </div>
+              <div class="flex items-center justify-between mb-1"><label class="block text-xs font-bold uppercase tracking-wider">Select Size:</label><button type="button" onclick="openSizeChartModal()" class="text-[11px] font-bold text-brand-maroon dark:text-[#E5C687] hover:underline">View Size Guide 📏</button></div>
               <div id="modal-sizes" class="grid grid-cols-2 gap-2.5"></div>
             </div>
           </div>
-
           <div id="modal-action-wrap" class="space-y-2.5 pt-2">
-            <button type="button" id="modal-add-btn" onclick="addModalProductToCart()" class="w-full py-3.5 px-4 bg-brand-charcoal dark:bg-[#3E2E33] hover:bg-brand-maroon text-white text-xs font-bold uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2">
-              <span>🛍️ ADD TO ORDER BAG</span>
-            </button>
-            <button type="button" id="modal-book-btn" onclick="openDirectModalCheckout()" class="btn-sheen w-full py-3.5 px-4 bg-[#176B58] hover:bg-[#115243] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2">
-              <span>📦 BOOK ORDER DIRECTLY</span>
-            </button>
+            <button type="button" id="modal-add-btn" onclick="addModalProductToCart()" class="w-full py-3.5 px-4 bg-brand-charcoal dark:bg-[#3E2E33] hover:bg-brand-maroon text-white text-xs font-bold uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2"><span>🛍️ ADD TO ORDER BAG</span></button>
+            <button type="button" id="modal-book-btn" onclick="openDirectModalCheckout()" class="btn-sheen w-full py-3.5 px-4 bg-[#176B58] hover:bg-[#115243] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2"><span>📦 BOOK ORDER DIRECTLY</span></button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Slide-over Order Bag Drawer -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="closeCartDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-xs"></div>
     <div class="fixed inset-y-0 right-0 max-w-md w-full bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] shadow-2xl flex flex-col justify-between z-10">
       <div class="p-5 border-b border-[#DFD7C8] dark:border-[#3E2E33] flex items-center justify-between bg-white dark:bg-[#1A1215]">
-        <div>
-          <h3 class="font-editorial text-2xl font-bold">Your Order Bag</h3>
-          <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Direct Online Booking</p>
-        </div>
+        <div><h3 class="font-editorial text-2xl font-bold">Your Order Bag</h3><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Direct Online Booking</p></div>
         <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-[#EBE6DC] dark:bg-[#3E2E33] text-brand-charcoal dark:text-white hover:bg-brand-maroon hover:text-white flex items-center justify-center transition">✕</button>
       </div>
-
       <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
-
       <div class="p-5 border-t border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] space-y-3">
-        <div class="flex items-center justify-between text-sm font-bold">
-          <span>Total (Free Delivery):</span>
-          <span id="cart-total" class="text-lg text-brand-maroon dark:text-[#E5C687]">Rs. 0</span>
-        </div>
-        <button type="button" onclick="openBagCheckoutModal()" class="btn-sheen w-full py-3.5 px-4 bg-[#176B58] hover:bg-[#115243] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
-          <span>📦 PROCEED TO CHECKOUT</span>
-        </button>
+        <div class="flex items-center justify-between text-sm font-bold"><span>Total (Free Delivery):</span><span id="cart-total" class="text-lg text-brand-maroon dark:text-[#E5C687]">Rs. 0</span></div>
+        <button type="button" onclick="openBagCheckoutModal()" class="btn-sheen w-full py-3.5 px-4 bg-[#176B58] hover:bg-[#115243] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2 shadow-sm"><span>📦 PROCEED TO CHECKOUT</span></button>
       </div>
     </div>
   </div>
 
-  <!-- Official Size Chart Modal -->
   <div id="size-chart-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">AHINOOR OFFICIAL</span>
-          <h3 class="font-editorial text-xl sm:text-2xl font-bold">Complete Size Chart (Inches)</h3>
-        </div>
+        <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">AHINOOR OFFICIAL</span><h3 class="font-editorial text-xl sm:text-2xl font-bold">Complete Size Chart (Inches)</h3></div>
         <button type="button" onclick="closeSizeChartModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
       </div>
-
       <div class="p-6 sm:p-8 space-y-8 max-h-[80vh] overflow-y-auto text-xs sm:text-sm">
         <div class="space-y-4">
           <h4 class="font-editorial text-lg font-bold text-brand-maroon dark:text-[#E5C687] border-b border-[#DFD7C8] dark:border-[#3E2E33] pb-1">👶 Babies, Toddlers &amp; Kids Size Chart</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-center border-collapse bg-white dark:bg-[#1A1215] rounded-xl overflow-hidden border border-[#DFD7C8] dark:border-[#3E2E33]">
-              <thead>
-                <tr class="bg-[#EBE6DC] dark:bg-[#322429] text-[11px] font-bold">
-                  <th class="p-2 border-r">Age / Size</th>
-                  <th class="p-2 border-r">0-6 M</th>
-                  <th class="p-2 border-r">1-2 Y</th>
-                  <th class="p-2 border-r">3-4 Y</th>
-                  <th class="p-2 border-r">5-6 Y</th>
-                  <th class="p-2 border-r">7-8 Y</th>
-                  <th class="p-2">9-12 Y</th>
-                </tr>
-              </thead>
+              <thead><tr class="bg-[#EBE6DC] dark:bg-[#322429] text-[11px] font-bold"><th class="p-2 border-r">Age / Size</th><th class="p-2 border-r">0-6 M</th><th class="p-2 border-r">1-2 Y</th><th class="p-2 border-r">3-4 Y</th><th class="p-2 border-r">5-6 Y</th><th class="p-2 border-r">7-8 Y</th><th class="p-2">9-12 Y</th></tr></thead>
               <tbody class="divide-y divide-[#DFD7C8] dark:divide-[#3E2E33]">
                 <tr><td class="p-2 font-semibold bg-[#FAF7F2] dark:bg-[#201519] border-r">Shirt Length</td><td class="p-2 border-r">13</td><td class="p-2 border-r">18</td><td class="p-2 border-r">22</td><td class="p-2 border-r">26.5</td><td class="p-2 border-r">28.5</td><td class="p-2">31.5</td></tr>
                 <tr><td class="p-2 font-semibold bg-[#FAF7F2] dark:bg-[#201519] border-r">Chest</td><td class="p-2 border-r">10</td><td class="p-2 border-r">12.5</td><td class="p-2 border-r">14</td><td class="p-2 border-r">15</td><td class="p-2 border-r">15</td><td class="p-2">17</td></tr>
@@ -1109,15 +819,7 @@
           <h4 class="font-editorial text-lg font-bold text-brand-maroon dark:text-[#E5C687] border-b border-[#DFD7C8] dark:border-[#3E2E33] pb-1">👩 Women Kurta / Shirt Size Chart</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-center border-collapse bg-white dark:bg-[#1A1215] rounded-xl overflow-hidden border border-[#DFD7C8] dark:border-[#3E2E33]">
-              <thead>
-                <tr class="bg-[#EBE6DC] dark:bg-[#322429] text-[11px] font-bold">
-                  <th class="p-2 border-r">Kurta / Shirt</th>
-                  <th class="p-2 border-r">S</th>
-                  <th class="p-2 border-r">M</th>
-                  <th class="p-2 border-r">L</th>
-                  <th class="p-2">XL</th>
-                </tr>
-              </thead>
+              <thead><tr class="bg-[#EBE6DC] dark:bg-[#322429] text-[11px] font-bold"><th class="p-2 border-r">Kurta / Shirt</th><th class="p-2 border-r">S</th><th class="p-2 border-r">M</th><th class="p-2 border-r">L</th><th class="p-2">XL</th></tr></thead>
               <tbody class="divide-y divide-[#DFD7C8] dark:divide-[#3E2E33]">
                 <tr><td class="p-2 font-semibold bg-[#FAF7F2] dark:bg-[#201519] border-r">Chest</td><td class="p-2 border-r">20</td><td class="p-2 border-r">21</td><td class="p-2 border-r">22</td><td class="p-2">23.5</td></tr>
                 <tr><td class="p-2 font-semibold bg-[#FAF7F2] dark:bg-[#201519] border-r">Shirt Length</td><td class="p-2 border-r">34</td><td class="p-2 border-r">34</td><td class="p-2 border-r">35</td><td class="p-2">35</td></tr>
@@ -1132,16 +834,7 @@
           <h4 class="font-editorial text-lg font-bold text-brand-maroon dark:text-[#E5C687] border-b border-[#DFD7C8] dark:border-[#3E2E33] pb-1">🌸 Women's Tunic Size Chart</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-center border-collapse bg-white dark:bg-[#1A1215] rounded-xl overflow-hidden border border-[#DFD7C8] dark:border-[#3E2E33]">
-              <thead>
-                <tr class="bg-[#EBE6DC] dark:bg-[#322429] text-[11px] font-bold">
-                  <th class="p-2 border-r">Measurement</th>
-                  <th class="p-2 border-r">XS</th>
-                  <th class="p-2 border-r">S</th>
-                  <th class="p-2 border-r">M</th>
-                  <th class="p-2 border-r">L</th>
-                  <th class="p-2">XL</th>
-                </tr>
-              </thead>
+              <thead><tr class="bg-[#EBE6DC] dark:bg-[#322429] text-[11px] font-bold"><th class="p-2 border-r">Measurement</th><th class="p-2 border-r">XS</th><th class="p-2 border-r">S</th><th class="p-2 border-r">M</th><th class="p-2 border-r">L</th><th class="p-2">XL</th></tr></thead>
               <tbody class="divide-y divide-[#DFD7C8] dark:divide-[#3E2E33]">
                 <tr><td class="p-2 font-semibold bg-[#FAF7F2] dark:bg-[#201519] border-r">Chest</td><td class="p-2 border-r">19</td><td class="p-2 border-r">20</td><td class="p-2 border-r">21</td><td class="p-2 border-r">22</td><td class="p-2">23.5</td></tr>
                 <tr><td class="p-2 font-semibold bg-[#FAF7F2] dark:bg-[#201519] border-r">Waist</td><td class="p-2 border-r">18</td><td class="p-2 border-r">19</td><td class="p-2 border-r">20</td><td class="p-2 border-r">21</td><td class="p-2">22</td></tr>
@@ -1160,12 +853,8 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 bg-brand-charcoal text-white text-xs font-semibold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
-    Added to order bag! 🛍️
-  </div>
+  <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 bg-brand-charcoal text-white text-xs font-semibold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">Added to order bag! 🛍️</div>
 
-  <!-- Storefront UI Script -->
   <script>
     const BASE_PRODUCTS = [
       { id: 101, title: "Rose Pink Daisy Embroidered Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827972.jpg", fabric: "Soft Breathable Cotton Lawn Two-Piece (Shirt & Wide-Leg Trouser)", embroidery: "Delicate White & Olive Daisy Floral Embroidery on Neckline, Sleeves & Daman" },
@@ -1532,43 +1221,20 @@
 <body>
   <div class="card">
     <div class="top">
-      <div>
-        <div class="brand">AHINOOR</div>
-        <div class="sub">Stitched &amp; Embroidered Women &amp; Girls Wear</div>
-      </div>
-      <div style="text-align:right;">
-        <div style="font-size:12px;font-weight:700;color:#176B58;">ORDER RECEIPT</div>
-        <div style="font-size:18px;font-weight:700;color:#6A2338;">${safeOrderId}</div>
-        <div style="font-size:12px;color:#6B6365;">Date: ${dateStr}</div>
-      </div>
+      <div><div class="brand">AHINOOR</div><div class="sub">Stitched &amp; Embroidered Women &amp; Girls Wear</div></div>
+      <div style="text-align:right;"><div style="font-size:12px;font-weight:700;color:#176B58;">ORDER RECEIPT</div><div style="font-size:18px;font-weight:700;color:#6A2338;">${safeOrderId}</div><div style="font-size:12px;color:#6B6365;">Date: ${dateStr}</div></div>
     </div>
-
     <div class="meta">
       <div><strong>Customer Name:</strong> ${safeName}</div>
       <div><strong>Phone Number:</strong> ${safePhone}</div>
       <div><strong>Delivery Address / Notes:</strong> ${safeAddress}</div>
     </div>
-
     <table>
-      <thead>
-        <tr>
-          <th style="width:36px;">#</th>
-          <th>Item</th>
-          <th>Size, Fabric &amp; Age</th>
-          <th style="text-align:center;width:55px;">Qty</th>
-          <th style="text-align:right;width:125px;">Amount</th>
-        </tr>
-      </thead>
+      <thead><tr><th style="width:36px;">#</th><th>Item</th><th>Size, Fabric &amp; Age</th><th style="text-align:center;width:55px;">Qty</th><th style="text-align:right;width:125px;">Amount</th></tr></thead>
       <tbody>${rowsHtml}</tbody>
     </table>
-
-    <div class="total">
-      Shipping: FREE DELIVERY &nbsp;|&nbsp; Total: ${safeTotal ? formatPKR(safeTotal) : 'Price Will Be Shared On WhatsApp'}
-    </div>
-
-    <div class="foot">
-      Thank you for shopping with AHINOOR (ahinoor.online) • WhatsApp Support: +92 315 4124959
-    </div>
+    <div class="total">Shipping: FREE DELIVERY &nbsp;|&nbsp; Total: ${safeTotal ? formatPKR(safeTotal) : 'Price Will Be Shared On WhatsApp'}</div>
+    <div class="foot">Thank you for shopping with AHINOOR (ahinoor.online) • WhatsApp Support: +92 315 4124959</div>
   </div>
 </body>
 </html>`;
@@ -1576,14 +1242,12 @@
       try {
         const blob = new Blob([receiptHtml], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
-
         const link = document.createElement('a');
         link.href = url;
         link.download = `Ahinoor_Receipt_${safeOrderId}.html`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-
         window.open(url, '_blank', 'noopener');
         setTimeout(() => URL.revokeObjectURL(url), 15000);
       } catch (_) {}
@@ -1613,27 +1277,11 @@
       }
 
       const saleName = se.name.trim();
-      const offLabel = Number(se.value) > 0
-        ? (se.type === 'percent' ? `${se.value}% OFF` : `RS. ${se.value} OFF`)
-        : 'SPECIAL OFFER';
+      const offLabel = Number(se.value) > 0 ? (se.type === 'percent' ? `${se.value}% OFF` : `RS. ${se.value} OFF`) : 'SPECIAL OFFER';
 
-      if (strip) {
-        strip.classList.remove('hidden');
-        if (stripBadge) stripBadge.textContent = `🎉 ${saleName.toUpperCase()}`;
-        if (stripText) stripText.textContent = `${saleName} is LIVE — ${offLabel} + 100% Free Delivery All Over Pakistan!`;
-      }
-
-      if (heroPill) {
-        heroPill.textContent = `🎉 ${saleName} (${offLabel}) • Free Delivery All Over Pakistan`;
-      }
-
-      if (catCard) {
-        catCard.classList.remove('hidden');
-        if (catTag) catTag.textContent = `🎉 ${saleName.toUpperCase()} ADVERTISEMENT`;
-        if (catTitle) catTitle.textContent = `${saleName} — ${offLabel} on Ahinoor Collection!`;
-        if (catSub) catSub.textContent = `Hurry & book your favorite stitched or embroidered suit with free delivery across Pakistan.`;
-      }
-
+      if (strip) { strip.classList.remove('hidden'); if (stripBadge) stripBadge.textContent = `🎉 ${saleName.toUpperCase()}`; if (stripText) stripText.textContent = `${saleName} is LIVE — ${offLabel} + 100% Free Delivery All Over Pakistan!`; }
+      if (heroPill) heroPill.textContent = `🎉 ${saleName} (${offLabel}) • Free Delivery All Over Pakistan`;
+      if (catCard) { catCard.classList.remove('hidden'); if (catTag) catTag.textContent = `🎉 ${saleName.toUpperCase()} ADVERTISEMENT`; if (catTitle) catTitle.textContent = `${saleName} — ${offLabel} on Ahinoor Collection!`; if (catSub) catSub.textContent = `Hurry & book your favorite stitched or embroidered suit with free delivery across Pakistan.`; }
       const leadText = `🔥 ${saleName.toUpperCase()} (${offLabel})`;
       if (mLead1) { mLead1.textContent = leadText; mLead1.classList.remove('hidden'); }
       if (mLead2) { mLead2.textContent = leadText; mLead2.classList.remove('hidden'); }
@@ -1641,15 +1289,9 @@
 
     function resolveDiscountRule(product) {
       const ov = product && product.configKey && window.SUIT_OVERRIDES ? window.SUIT_OVERRIDES[product.configKey] : null;
-      if (ov && ov.discount && Number(ov.discount.value) > 0) {
-        return { type: ov.discount.type, value: Number(ov.discount.value), labelPrefix: '' };
-      }
-      if (window.SALE_EVENT && window.SALE_EVENT.name && Number(window.SALE_EVENT.value) > 0) {
-        return { type: window.SALE_EVENT.type, value: Number(window.SALE_EVENT.value), labelPrefix: window.SALE_EVENT.name + ' • ' };
-      }
-      if (window.GLOBAL_DISCOUNT && Number(window.GLOBAL_DISCOUNT.value) > 0) {
-        return { type: window.GLOBAL_DISCOUNT.type, value: Number(window.GLOBAL_DISCOUNT.value), labelPrefix: '' };
-      }
+      if (ov && ov.discount && Number(ov.discount.value) > 0) return { type: ov.discount.type, value: Number(ov.discount.value), labelPrefix: '' };
+      if (window.SALE_EVENT && window.SALE_EVENT.name && Number(window.SALE_EVENT.value) > 0) return { type: window.SALE_EVENT.type, value: Number(window.SALE_EVENT.value), labelPrefix: window.SALE_EVENT.name + ' • ' };
+      if (window.GLOBAL_DISCOUNT && Number(window.GLOBAL_DISCOUNT.value) > 0) return { type: window.GLOBAL_DISCOUNT.type, value: Number(window.GLOBAL_DISCOUNT.value), labelPrefix: '' };
       return null;
     }
 
@@ -1666,14 +1308,11 @@
       const rule = resolveDiscountRule(product);
       const eff = window.getEffectivePrice(product.price, product);
       const saved = Math.max(0, Math.round(Number(product.price) - eff));
-
       if (rule && saved > 0) {
         const offText = rule.type === 'percent' ? `${rule.value}% OFF` : `RS. ${rule.value} OFF`;
         return `${rule.labelPrefix}${offText} • SAVE ${formatPKR(saved)}`;
       }
-      if (window.SALE_EVENT && window.SALE_EVENT.name) {
-        return `🔥 ${window.SALE_EVENT.name.toUpperCase()} SPECIAL`;
-      }
+      if (window.SALE_EVENT && window.SALE_EVENT.name) return `🔥 ${window.SALE_EVENT.name.toUpperCase()} SPECIAL`;
       return '';
     };
 
@@ -1691,23 +1330,14 @@
       syncThemeIcon();
     };
 
-    function normalizePhoneKey(p) {
-      return String(p || '').replace(/\D/g, '').slice(-10);
-    }
-    function getCustomerProfiles() {
-      try { return JSON.parse(localStorage.getItem('ahinoor_customer_profiles') || '{}'); } catch (e) { return {}; }
-    }
+    function normalizePhoneKey(p) { return String(p || '').replace(/\D/g, '').slice(-10); }
+    function getCustomerProfiles() { try { return JSON.parse(localStorage.getItem('ahinoor_customer_profiles') || '{}'); } catch (e) { return {}; } }
     function saveCustomerProfile(name, phone, password, address) {
       const key = normalizePhoneKey(phone);
       if (!key) return;
       const profiles = getCustomerProfiles();
       const existing = profiles[key] || {};
-      profiles[key] = {
-        name: name || existing.name || '',
-        phone: phone || existing.phone || '',
-        password: password || existing.password || '',
-        address: address || existing.address || ''
-      };
+      profiles[key] = { name: name || existing.name || '', phone: phone || existing.phone || '', password: password || existing.password || '', address: address || existing.address || '' };
       try { localStorage.setItem('ahinoor_customer_profiles', JSON.stringify(profiles)); } catch (e) {}
     }
 
@@ -1733,47 +1363,16 @@
       const m = document.getElementById('track-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
       const input = document.getElementById('track-input');
-      if (prefill && input) {
-        input.value = prefill;
-        if (window.lookupCustomerOrder) window.lookupCustomerOrder({ preventDefault: () => {} });
-      }
+      if (prefill && input) { input.value = prefill; if (window.lookupCustomerOrder) window.lookupCustomerOrder({ preventDefault: () => {} }); }
     };
-    window.closeTrackModal = () => {
-      const m = document.getElementById('track-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    };
-
-    window.openHistoryModal = function() {
-      const m = document.getElementById('history-modal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    };
-    window.closeHistoryModal = () => {
-      const m = document.getElementById('history-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    };
-
-    window.openReviewModal = () => {
-      const m = document.getElementById('review-submit-modal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    };
-    window.closeReviewModal = () => {
-      const m = document.getElementById('review-submit-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    };
-
-    window.closeReceiptModal = () => {
-      const m = document.getElementById('order-receipt-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    };
-    window.closeReceiptAndTrack = () => {
-      closeReceiptModal();
-      openTrackModal(lastTrackedQuery);
-    };
-    window.cancelJustBookedOrder = () => {
-      if (lastTrackedQuery && window.customerCancelOrderByCode) {
-        window.customerCancelOrderByCode(lastTrackedQuery, true);
-      }
-    };
+    window.closeTrackModal = () => { const m = document.getElementById('track-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    window.openHistoryModal = function() { const m = document.getElementById('history-modal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+    window.closeHistoryModal = () => { const m = document.getElementById('history-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    window.openReviewModal = () => { const m = document.getElementById('review-submit-modal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+    window.closeReviewModal = () => { const m = document.getElementById('review-submit-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    window.closeReceiptModal = () => { const m = document.getElementById('order-receipt-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    window.closeReceiptAndTrack = () => { closeReceiptModal(); openTrackModal(lastTrackedQuery); };
+    window.cancelJustBookedOrder = () => { if (lastTrackedQuery && window.customerCancelOrderByCode) window.customerCancelOrderByCode(lastTrackedQuery, true); };
 
     function openCheckoutModal(items, total, type = 'catalog') {
       pendingCheckoutItems = items;
@@ -1793,15 +1392,9 @@
       const m = document.getElementById('checkout-form-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
-    window.closeCheckoutFormModal = () => {
-      const m = document.getElementById('checkout-form-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    };
+    window.closeCheckoutFormModal = () => { const m = document.getElementById('checkout-form-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
 
-    window.openHeroModalSuit = () => {
-      const product = window.PRODUCTS[currentHeroIndex];
-      if (product) openProductModal(product.id);
-    };
+    window.openHeroModalSuit = () => { const product = window.PRODUCTS[currentHeroIndex]; if (product) openProductModal(product.id); };
     window.orderHeroSuitDirect = () => {
       const product = window.PRODUCTS[currentHeroIndex];
       if (!product || product.soldOut) return showToast("This suit is currently Sold Out.");
@@ -1822,14 +1415,8 @@
       openCheckoutModal([...cart], total, 'catalog');
     };
 
-    window.openSizeChartModal = () => {
-      const m = document.getElementById('size-chart-modal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    };
-    window.closeSizeChartModal = () => {
-      const m = document.getElementById('size-chart-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    };
+    window.openSizeChartModal = () => { const m = document.getElementById('size-chart-modal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+    window.closeSizeChartModal = () => { const m = document.getElementById('size-chart-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
 
     window.quickBookSuit = function(id) {
       const product = window.PRODUCTS.find(p => String(p.id) === String(id));
@@ -1842,41 +1429,23 @@
       const card = document.getElementById('hero-showcase-card');
       const progress = document.getElementById('hero-progress');
       if (!card || window.PRODUCTS.length === 0) return;
-
       currentHeroIndex = (index + window.PRODUCTS.length) % window.PRODUCTS.length;
       const product = window.PRODUCTS[currentHeroIndex];
       const effPrice = window.getEffectivePrice(product.price, product);
-
       const updateDOM = () => {
         document.getElementById('hero-card-img').src = product.image;
         document.getElementById('hero-card-title').textContent = product.title;
         document.getElementById('hero-card-emb').textContent = product.embroidery;
         document.getElementById('hero-card-price').textContent = formatPKR(effPrice);
         document.getElementById('hero-card-badge').textContent = product.soldOut ? 'AHINOOR • SOLD OUT' : (product.isNew ? 'AHINOOR • NEW ARRIVAL' : 'AHINOOR SIGNATURE PIECE');
-
-        if (progress) {
-          progress.classList.remove('review-timer-bar');
-          void progress.offsetWidth;
-          progress.classList.add('review-timer-bar');
-        }
+        if (progress) { progress.classList.remove('review-timer-bar'); void progress.offsetWidth; progress.classList.add('review-timer-bar'); }
       };
-
       if (!animate) { updateDOM(); return; }
-      card.classList.remove('review-flip-in');
-      card.classList.add('review-flip-out');
-      setTimeout(() => {
-        updateDOM();
-        card.classList.remove('review-flip-out');
-        card.classList.add('review-flip-in');
-      }, 240);
+      card.classList.remove('review-flip-in'); card.classList.add('review-flip-out');
+      setTimeout(() => { updateDOM(); card.classList.remove('review-flip-out'); card.classList.add('review-flip-in'); }, 240);
     }
 
-    function startHeroAutoFlip() {
-      clearInterval(heroInterval);
-      heroInterval = setInterval(() => {
-        if (!isHeroPaused) showHeroShowcase(currentHeroIndex + 1, true);
-      }, 5000);
-    }
+    function startHeroAutoFlip() { clearInterval(heroInterval); heroInterval = setInterval(() => { if (!isHeroPaused) showHeroShowcase(currentHeroIndex + 1, true); }, 5000); }
     window.pauseHeroAutoFlip = () => { isHeroPaused = true; };
     window.resumeHeroAutoFlip = () => { isHeroPaused = false; };
 
@@ -1886,10 +1455,7 @@
       if (!badge) return;
       if (wishlist.length > 0) { badge.textContent = wishlist.length; badge.classList.remove('hidden'); }
       else badge.classList.add('hidden');
-      if (headerBtn) {
-        headerBtn.classList.toggle('bg-brand-maroon', showOnlyWishlist);
-        headerBtn.classList.toggle('text-white', showOnlyWishlist);
-      }
+      if (headerBtn) { headerBtn.classList.toggle('bg-brand-maroon', showOnlyWishlist); headerBtn.classList.toggle('text-white', showOnlyWishlist); }
     }
 
     window.toggleWishlistItem = function(id, event) {
@@ -1899,14 +1465,12 @@
       if (idx > -1) { wishlist.splice(idx, 1); showToast("Removed from saved favorites"); }
       else { wishlist.push(strId); showToast("Saved to favorites! ❤️"); }
       try { localStorage.setItem('ahinoor_wishlist', JSON.stringify(wishlist)); } catch (e) {}
-      updateWishlistUI();
-      renderProducts(window.currentFilter);
+      updateWishlistUI(); renderProducts(window.currentFilter);
     };
 
     window.toggleWishlistFilter = function() {
       showOnlyWishlist = !showOnlyWishlist;
-      updateWishlistUI();
-      renderProducts(window.currentFilter);
+      updateWishlistUI(); renderProducts(window.currentFilter);
       document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
     };
 
@@ -1918,16 +1482,9 @@
       const grid = document.getElementById('product-grid');
       const headingEl = document.getElementById('collection-heading');
       if (headingEl) {
-        const titles = {
-          all: 'Stitched & Embroidered Collection',
-          new: 'New Arrivals Collection',
-          girls: 'Girls Co-ords Collection',
-          women: 'Women Kurtis & Suits',
-          frocks: 'Frocks & Peplums Collection'
-        };
+        const titles = { all: 'Stitched & Embroidered Collection', new: 'New Arrivals Collection', girls: 'Girls Co-ords Collection', women: 'Women Kurtis & Suits', frocks: 'Frocks & Peplums Collection' };
         headingEl.textContent = showOnlyWishlist ? 'Saved Favorites' : (titles[filter] || 'Stitched & Embroidered Collection');
       }
-
       if (!grid) return;
 
       let filtered = window.PRODUCTS.filter(p => {
@@ -1959,17 +1516,10 @@
         return `
         <div class="product-card group bg-white dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-gold/70 overflow-hidden shadow-xs hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between ${isSoldOut ? 'opacity-90' : ''}">
           <div>
-            ${topBanner ? `
-              <div class="bg-gradient-to-r from-red-600 via-brand-maroon to-red-700 text-white text-[10px] font-extrabold tracking-wider uppercase px-3 py-1.5 text-center shadow-2xs">
-                🔥 ${topBanner}
-              </div>
-            ` : ''}
-
+            ${topBanner ? `<div class="bg-gradient-to-r from-red-600 via-brand-maroon to-red-700 text-white text-[10px] font-extrabold tracking-wider uppercase px-3 py-1.5 text-center shadow-2xs">🔥 ${topBanner}</div>` : ''}
             <div onclick="openProductModal('${product.id}')" class="relative aspect-[3/4] overflow-hidden bg-[#EBE6DC] dark:bg-[#1A1215] cursor-pointer">
               <img src="${product.image}" onerror="this.src='${fallbackImg}'" alt="${product.title}" loading="lazy" decoding="async" width="400" height="533" class="w-full h-full object-cover card-img-zoom ${isSoldOut ? 'grayscale-[40%]' : ''}" />
-              ${isSoldOut
-                ? `<span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">Sold Out</span>`
-                : (product.isNew ? `<span class="absolute top-3 left-3 bg-brand-maroon text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">New Arrival</span>` : '')}
+              ${isSoldOut ? `<span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">Sold Out</span>` : (product.isNew ? `<span class="absolute top-3 left-3 bg-brand-maroon text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">New Arrival</span>` : '')}
               <button type="button" onclick="toggleWishlistItem('${product.id}', event)" aria-label="Save" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 dark:bg-[#3E2E33]/90 flex items-center justify-center shadow-xs ${isSaved ? 'text-[#D62976]' : 'text-brand-charcoal dark:text-white'}">${isSaved ? '❤️' : '🤍'}</button>
             </div>
             <div class="p-4 space-y-1.5">
@@ -1985,9 +1535,7 @@
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="openProductModal('${product.id}')" class="px-2.5 py-1.5 rounded-lg border border-[#DFD7C8] dark:border-[#3E2E33] text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] hover:border-brand-maroon">Details</button>
-              ${isSoldOut
-                ? `<span class="px-2.5 py-1.5 rounded-lg bg-gray-300 dark:bg-[#3E2E33] text-gray-600 dark:text-gray-400 text-[11px] font-bold cursor-not-allowed">Sold Out</span>`
-                : `<button type="button" onclick="quickBookSuit('${product.id}')" class="px-2.5 py-1.5 rounded-lg bg-brand-maroon text-white text-[11px] font-bold hover:bg-brand-maroonDark">Order</button>`}
+              ${isSoldOut ? `<span class="px-2.5 py-1.5 rounded-lg bg-gray-300 dark:bg-[#3E2E33] text-gray-600 dark:text-gray-400 text-[11px] font-bold cursor-not-allowed">Sold Out</span>` : `<button type="button" onclick="quickBookSuit('${product.id}')" class="px-2.5 py-1.5 rounded-lg bg-brand-maroon text-white text-[11px] font-bold hover:bg-brand-maroonDark">Order</button>`}
             </div>
           </div>
         </div>`;
@@ -2003,15 +1551,13 @@
 
     window.filterProducts = function(category) {
       if (category !== 'wishlist') showOnlyWishlist = false;
-      updateWishlistUI();
-      renderProducts(category);
+      updateWishlistUI(); renderProducts(category);
     };
 
     window.openProductModal = function(id) {
       const product = window.PRODUCTS.find(p => String(p.id) === String(id));
       if (!product) return;
-      activeModalProduct = product;
-      selectedModalSizeIndex = 0;
+      activeModalProduct = product; selectedModalSizeIndex = 0;
       document.getElementById('modal-img').src = product.image;
       document.getElementById('modal-category').textContent = (product.soldOut ? 'SOLD OUT • ' : (product.isNew ? 'NEW ARRIVAL • ' : '')) + product.category.toUpperCase();
       document.getElementById('modal-title').textContent = product.title;
@@ -2022,21 +1568,17 @@
       const bookBtn = document.getElementById('modal-book-btn');
       if (product.soldOut) {
         if (addBtn) { addBtn.disabled = true; addBtn.textContent = '🚫 CURRENTLY SOLD OUT'; addBtn.classList.add('opacity-50', 'cursor-not-allowed'); }
-        if (bookBtn) { bookBtn.classList.add('hidden'); }
+        if (bookBtn) bookBtn.classList.add('hidden');
       } else {
         if (addBtn) { addBtn.disabled = false; addBtn.innerHTML = '<span>🛍️ ADD TO ORDER BAG</span>'; addBtn.classList.remove('opacity-50', 'cursor-not-allowed'); }
-        if (bookBtn) { bookBtn.classList.remove('hidden'); }
+        if (bookBtn) bookBtn.classList.remove('hidden');
       }
-
       renderModalSizes();
       const modal = document.getElementById('product-modal');
       modal.classList.remove('hidden'); modal.classList.add('flex');
     };
 
-    window.closeProductModal = () => {
-      const modal = document.getElementById('product-modal');
-      modal.classList.add('hidden'); modal.classList.remove('flex');
-    };
+    window.closeProductModal = () => { const modal = document.getElementById('product-modal'); modal.classList.add('hidden'); modal.classList.remove('flex'); };
 
     function renderModalSizes() {
       if (!activeModalProduct) return;
@@ -2121,22 +1663,14 @@
 
       let chosenDressTitle = `${category} (${embroidery})`;
       let chosenDressImg = '1000827972.jpg';
-
-      if (customUploadedPhotoData) {
-        chosenDressTitle = `Custom Picture Order (${category})`;
-        chosenDressImg = customUploadedPhotoData;
-      } else if (lockedCustomDress) {
-        chosenDressTitle = `Custom: ${lockedCustomDress.title}`;
-        chosenDressImg = lockedCustomDress.image;
-      } else if (pickedProd) {
-        chosenDressTitle = `Custom: ${pickedProd.title}`;
-        chosenDressImg = pickedProd.image;
-      }
+      if (customUploadedPhotoData) { chosenDressTitle = `Custom Picture Order (${category})`; chosenDressImg = customUploadedPhotoData; }
+      else if (lockedCustomDress) { chosenDressTitle = `Custom: ${lockedCustomDress.title}`; chosenDressImg = lockedCustomDress.image; }
+      else if (pickedProd) { chosenDressTitle = `Custom: ${pickedProd.title}`; chosenDressImg = pickedProd.image; }
 
       const combinedSize = `${ageYear ? ageYear + ' (' + selectedNaapSize + ')' : selectedNaapSize} | Fabric: ${chosenFabric}`;
-
       if (password) saveCustomerProfile(name, phone, password, address);
 
+      const now = new Date();
       const payload = {
         customerName: name,
         phone: phone,
@@ -2144,14 +1678,14 @@
         address: `${address} | Fabric: ${chosenFabric} | Age/Year: ${ageYear || 'Not specified'} | Naap: ${notes} | Price Via WhatsApp`,
         items: [{ title: chosenDressTitle, image: chosenDressImg, size: combinedSize, qty: 1, price: 0 }],
         total: 0,
-        orderType: 'Custom Naap'
+        orderType: 'Custom Naap',
+        createdAtStr: now.toLocaleDateString('en-PK'),
+        timeStr: now.toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit', hour12: true })
       };
 
       e.target.reset();
       clearLockedCustomDress();
-      if (window.savePanelOrder) {
-        window.savePanelOrder(payload);
-      }
+      if (window.savePanelOrder) window.savePanelOrder(payload);
     };
 
     window.submitPanelOrder = function(e) {
@@ -2180,6 +1714,7 @@
       });
 
       const addressWithDetails = `${address} | Fabric: ${chosenFabric}${exactAge ? ' | Exact Age: ' + exactAge : ''}`;
+      const now = new Date();
 
       const payload = {
         customerName: name,
@@ -2188,7 +1723,9 @@
         address: addressWithDetails,
         items: itemsWithImagesFabricAndAge,
         total: pendingCheckoutTotal,
-        orderType: pendingCheckoutType
+        orderType: pendingCheckoutType,
+        createdAtStr: now.toLocaleDateString('en-PK'),
+        timeStr: now.toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit', hour12: true })
       };
 
       cart = [];
@@ -2196,9 +1733,7 @@
       e.target.reset();
       closeCheckoutFormModal();
 
-      if (window.savePanelOrder) {
-        window.savePanelOrder(payload);
-      }
+      if (window.savePanelOrder) window.savePanelOrder(payload);
     };
 
     window.showOrderReceipt = function(orderId, customerName, phone, address, items, total) {
@@ -2207,10 +1742,7 @@
       document.getElementById('receipt-customer-info').textContent = `${customerName} • ${phone}`;
       const m = document.getElementById('order-receipt-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
-
-      if (window.downloadCustomerOrderReceipt) {
-        window.downloadCustomerOrderReceipt(orderId, customerName, phone, address, items, total);
-      }
+      if (window.downloadCustomerOrderReceipt) window.downloadCustomerOrderReceipt(orderId, customerName, phone, address, items, total);
     };
 
     function showReview(index, animate = true) {
@@ -2236,10 +1768,7 @@
 
     window.refreshReviewsDisplay = () => showReview(0, false);
 
-    function startReviewAutoFlip() {
-      clearInterval(reviewInterval);
-      reviewInterval = setInterval(() => { if (!isReviewPaused) showReview(currentReviewIndex + 1, true); }, 5000);
-    }
+    function startReviewAutoFlip() { clearInterval(reviewInterval); reviewInterval = setInterval(() => { if (!isReviewPaused) showReview(currentReviewIndex + 1, true); }, 5000); }
     window.nextReview = () => { showReview(currentReviewIndex + 1, true); startReviewAutoFlip(); };
     window.prevReview = () => { showReview(currentReviewIndex - 1, true); startReviewAutoFlip(); };
     window.pauseReviewAutoFlip = () => { isReviewPaused = true; };
@@ -2257,7 +1786,6 @@
     startHeroAutoFlip();
   </script>
 
-  <!-- Firebase Storefront Sync -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, getDocs, getDoc, updateDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -2276,18 +1804,10 @@
     let cloudOrders = [];
     const baseCopy = [...window.PRODUCTS];
 
-    function getLocalOrders() {
-      try { return JSON.parse(localStorage.getItem('ahinoor_local_orders') || '[]'); } catch (e) { return []; }
-    }
-    function saveLocalOrders(list) {
-      try { localStorage.setItem('ahinoor_local_orders', JSON.stringify(list)); } catch (e) {}
-    }
-    function getCustomerProfiles() {
-      try { return JSON.parse(localStorage.getItem('ahinoor_customer_profiles') || '{}'); } catch (e) { return {}; }
-    }
-    function normalizePhoneKey(p) {
-      return String(p || '').replace(/\D/g, '').slice(-10);
-    }
+    function getLocalOrders() { try { return JSON.parse(localStorage.getItem('ahinoor_local_orders') || '[]'); } catch (e) { return []; } }
+    function saveLocalOrders(list) { try { localStorage.setItem('ahinoor_local_orders', JSON.stringify(list)); } catch (e) {} }
+    function getCustomerProfiles() { try { return JSON.parse(localStorage.getItem('ahinoor_customer_profiles') || '{}'); } catch (e) { return {}; } }
+    function normalizePhoneKey(p) { return String(p || '').replace(/\D/g, '').slice(-10); }
 
     function pushLocalNotification(notif) {
       try {
@@ -2300,18 +1820,15 @@
     async function pushAdminNotification(type, orderCode, customerName, phone, message) {
       pushLocalNotification({ type, orderCode, customerName, phone, message });
       try {
-        await addDoc(collection(db, "admin_notifications"), {
-          type, orderCode, customerName, phone, message, read: false, createdAt: serverTimestamp()
-        });
+        await addDoc(collection(db, "admin_notifications"), { type, orderCode, customerName, phone, message, read: false, createdAt: serverTimestamp() });
       } catch (e) {}
     }
 
-    function generateOrderCode() {
-      return `AHN-${Math.floor(1000 + Math.random() * 9000)}`;
-    }
+    function generateOrderCode() { return `AHN-${Math.floor(1000 + Math.random() * 9000)}`; }
 
     window.savePanelOrder = function(orderData, onSuccess) {
       const orderCode = generateOrderCode();
+      const now = new Date();
       const newOrderObj = {
         id: 'local-' + Date.now(),
         orderCode,
@@ -2324,7 +1841,8 @@
         orderType: orderData.orderType || 'catalog',
         status: 'Pending',
         postexTrackingId: '',
-        createdAtStr: new Date().toLocaleDateString('en-PK')
+        createdAtStr: orderData.createdAtStr || now.toLocaleDateString('en-PK'),
+        timeStr: orderData.timeStr || now.toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit', hour12: true })
       };
 
       const localList = getLocalOrders();
@@ -2334,27 +1852,12 @@
 
       const summary = (orderData.items || []).map(i => `${i.title} x${i.qty || 1}`).join(', ');
       const notifMsg = `New Order #${orderCode} by ${orderData.customerName} (${summary})`;
-      pushLocalNotification({
-        type: 'new_order',
-        orderCode,
-        customerName: orderData.customerName,
-        phone: orderData.phone,
-        message: notifMsg
-      });
+      pushLocalNotification({ type: 'new_order', orderCode, customerName: orderData.customerName, phone: orderData.phone, message: notifMsg });
 
       if (onSuccess) onSuccess();
-      window.showOrderReceipt(
-        orderCode,
-        orderData.customerName,
-        orderData.phone,
-        orderData.address,
-        orderData.items,
-        orderData.total
-      );
+      window.showOrderReceipt(orderCode, orderData.customerName, orderData.phone, orderData.address, orderData.items, orderData.total);
 
-      if (window.sendSilentAdminWhatsAppAlert) {
-        window.sendSilentAdminWhatsAppAlert(orderCode, orderData);
-      }
+      if (window.sendSilentAdminWhatsAppAlert) window.sendSilentAdminWhatsAppAlert(orderCode, orderData);
 
       Promise.allSettled([
         addDoc(collection(db, "orders"), {
@@ -2368,6 +1871,8 @@
           orderType: newOrderObj.orderType,
           status: 'Pending',
           postexTrackingId: '',
+          createdAtStr: newOrderObj.createdAtStr,
+          timeStr: newOrderObj.timeStr,
           createdAt: serverTimestamp()
         }),
         addDoc(collection(db, "admin_notifications"), {
@@ -2376,6 +1881,7 @@
           customerName: orderData.customerName,
           phone: orderData.phone,
           message: notifMsg,
+          timeStr: newOrderObj.timeStr,
           read: false,
           createdAt: serverTimestamp()
         })
@@ -2412,14 +1918,7 @@
       }
 
       const itemTitle = (matched.items && matched.items[0] && matched.items[0].title) ? matched.items[0].title : "AHINOOR Stitched Suit";
-      const newReview = {
-        name: matched.customerName || "Verified Buyer",
-        city: cityInput,
-        time: "Just now",
-        item: itemTitle,
-        text: textInput
-      };
-
+      const newReview = { name: matched.customerName || "Verified Buyer", city: cityInput, time: "Just now", item: itemTitle, text: textInput };
       window.CUSTOMER_REVIEWS.unshift(newReview);
       try {
         const existingLocal = JSON.parse(localStorage.getItem('ahinoor_verified_reviews') || '[]');
@@ -2428,7 +1927,6 @@
       } catch (_) {}
 
       addDoc(collection(db, "reviews"), { ...newReview, orderCode: matched.orderCode, createdAt: serverTimestamp() }).catch(() => {});
-
       e.target.reset();
       window.closeReviewModal();
       window.refreshReviewsDisplay();
@@ -2448,7 +1946,6 @@
       const pwInput = document.getElementById('history-password').value.trim();
       const resBox = document.getElementById('history-result');
       const key = normalizePhoneKey(phoneInput);
-
       await loadOrdersOnly();
 
       const profiles = getCustomerProfiles();
@@ -2460,10 +1957,7 @@
         return;
       }
 
-      const validPassword =
-        (savedProf && savedProf.password && savedProf.password === pwInput) ||
-        matchingOrders.some(o => o.customerPassword && o.customerPassword === pwInput);
-
+      const validPassword = (savedProf && savedProf.password && savedProf.password === pwInput) || matchingOrders.some(o => o.customerPassword && o.customerPassword === pwInput);
       if (!validPassword) {
         resBox.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 font-semibold">Phone number ya password galat hai!</div>`;
         return;
@@ -2472,15 +1966,10 @@
       resBox.innerHTML = matchingOrders.map(o => `
         <div class="p-4 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]">Order # ${o.orderCode}</span>
-              <span class="text-brand-muted dark:text-[#B5A8A3] ml-1.5">${o.createdAtStr || ''}</span>
-            </div>
+            <div><span class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]">Order # ${o.orderCode}</span><span class="text-brand-muted dark:text-[#B5A8A3] ml-1.5">${o.createdAtStr || ''}</span></div>
             ${getStatusBadge(o.status)}
           </div>
-          <div class="space-y-1">
-            ${(o.items || []).map(it => `<div>• ${it.title} (${it.size || 'Custom'}) x${it.qty || 1}</div>`).join('')}
-          </div>
+          <div class="space-y-1">${(o.items || []).map(it => `<div>• ${it.title} (${it.size || 'Custom'}) x${it.qty || 1}</div>`).join('')}</div>
           ${o.postexTrackingId ? `<p class="text-brand-teal dark:text-[#4ADE80] font-bold">PostEx Tracking ID: <span class="font-mono">${o.postexTrackingId}</span></p>` : ''}
           ${o.status === 'Pending' ? `<button type="button" onclick="customerCancelOrderByCode('${o.orderCode}', false)" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-[11px]">❌ Cancel Order</button>` : ''}
         </div>
@@ -2491,27 +1980,18 @@
       await loadOrdersOnly();
       const target = cloudOrders.find(o => o.orderCode && o.orderCode.toLowerCase() === String(orderCode).toLowerCase());
       if (!target) return window.showToast("Order nahi mila.");
-      if (target.status !== 'Pending') {
-        return window.showToast(`Order ab ${target.status} hai, cancel nahi ho sakta.`);
-      }
+      if (target.status !== 'Pending') return window.showToast(`Order ab ${target.status} hai, cancel nahi ho sakta.`);
 
       const localList = getLocalOrders().map(o => (o.orderCode === target.orderCode) ? { ...o, status: 'Cancelled' } : o);
       saveLocalOrders(localList);
-
-      if (target.isCloud) {
-        try { await updateDoc(doc(db, "orders", target.id), { status: 'Cancelled' }); } catch (e) {}
-      }
+      if (target.isCloud) { try { await updateDoc(doc(db, "orders", target.id), { status: 'Cancelled' }); } catch (e) {} }
 
       await pushAdminNotification('cancelled_order', target.orderCode, target.customerName, target.phone, `Customer ${target.customerName} (${target.phone}) cancelled Order #${target.orderCode}`);
       await loadOrdersOnly();
       window.showToast(`Order #${target.orderCode} cancel kar diya gaya hai.`);
 
-      if (fromReceipt) {
-        window.closeReceiptModal();
-        window.openTrackModal(target.orderCode);
-      } else {
-        window.lookupCustomerOrder({ preventDefault: () => {} });
-      }
+      if (fromReceipt) { window.closeReceiptModal(); window.openTrackModal(target.orderCode); }
+      else { window.lookupCustomerOrder({ preventDefault: () => {} }); }
     };
 
     window.lookupCustomerOrder = async function(e) {
@@ -2521,20 +2001,13 @@
       resBox.innerHTML = `<p class="text-brand-muted">Searching order...</p>`;
       await loadOrdersOnly();
 
-      const found = cloudOrders.find(o =>
-        (o.orderCode && o.orderCode.toLowerCase() === qVal) ||
-        (o.phone && o.phone.replace(/\s+/g, '').toLowerCase().includes(qVal.replace(/\s+/g, '')))
-      );
-
+      const found = cloudOrders.find(o => (o.orderCode && o.orderCode.toLowerCase() === qVal) || (o.phone && o.phone.replace(/\s+/g, '').toLowerCase().includes(qVal.replace(/\s+/g, ''))));
       if (!found) {
         resBox.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 font-semibold">Is Order ID ya Phone Number se koi order nahi mila.</div>`;
         return;
       }
 
-      const cancelControlHtml = found.status === 'Pending'
-        ? `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex items-center justify-between gap-2"><span class="text-[11px] text-brand-muted">Dispatch se pehle cancel kar sakte hain:</span><button type="button" onclick="customerCancelOrderByCode('${found.orderCode}', false)" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shrink-0">❌ Cancel Order</button></div>`
-        : '';
-
+      const cancelControlHtml = found.status === 'Pending' ? `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex items-center justify-between gap-2"><span class="text-[11px] text-brand-muted">Dispatch se pehle cancel kar sakte hain:</span><button type="button" onclick="customerCancelOrderByCode('${found.orderCode}', false)" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shrink-0">❌ Cancel Order</button></div>` : '';
       const postexSection = found.postexTrackingId
         ? `<div class="p-3.5 rounded-2xl bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-2"><div class="flex items-center justify-between"><span class="font-bold">PostEx Tracking ID:</span><span class="font-mono font-bold text-brand-maroon dark:text-[#E5C687]">${found.postexTrackingId}</span></div><a href="https://postex.pk/tracking?trackingNumber=${encodeURIComponent(found.postexTrackingId)}" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-lg border border-brand-teal text-brand-teal dark:text-[#4ADE80] font-bold text-[11px]">Open PostEx Website ↗</a></div>`
         : `<p class="text-brand-muted dark:text-[#B5A8A3]">PostEx Tracking ID abhi assign nahi hui (Status: <strong>${found.status}</strong>).</p>`;
@@ -2551,10 +2024,7 @@
         if (se) window.SALE_EVENT = se;
       } catch (e) {}
 
-      const merged = [
-        ...cloudDresses.map(d => ({ ...d, configKey: d.cloudId })),
-        ...baseCopy
-      ].map(p => {
+      const merged = [...cloudDresses.map(d => ({ ...d, configKey: d.cloudId })), ...baseCopy].map(p => {
         const ov = window.SUIT_OVERRIDES[p.configKey] || {};
         const isNewFinal = ov.isNew !== undefined ? ov.isNew : Boolean(p.isNew);
         const soldOutFinal = ov.soldOut !== undefined ? ov.soldOut : Boolean(p.soldOut);
