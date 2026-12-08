@@ -94,6 +94,63 @@
     }
     .btn-sheen:hover::after { left: 140%; }
 
+    .v10-desktop-pill {
+      background: rgba(46, 17, 25, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(229, 198, 135, 0.28);
+      box-shadow: 0 8px 24px rgba(24, 10, 15, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .v10-desk-tab {
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .v10-desk-tab:hover { transform: translateY(-1px) scale(1.03); }
+    .v10-desk-tab.is-active {
+      background: linear-gradient(135deg, #6A2338, #9E7B3E);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(229, 198, 135, 0.65), 0 6px 18px rgba(106, 35, 56, 0.45);
+    }
+
+    .v10-mobile-dock {
+      background: rgba(46, 17, 25, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(229, 198, 135, 0.35);
+      box-shadow: 0 12px 32px rgba(18, 8, 12, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .v10-mob-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      color: rgba(245, 242, 236, 0.8);
+      transition: all 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .v10-mob-btn .v10-mob-label {
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+      transition: max-width 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, margin-left 0.3s ease;
+    }
+    .v10-mob-btn.is-active {
+      background: linear-gradient(135deg, #6A2338, #9E7B3E);
+      color: #FFFFFF;
+      transform: translateY(-6px);
+      padding: 0 15px;
+      box-shadow: 0 0 0 2px rgba(229, 198, 135, 0.7), 0 10px 20px rgba(106, 35, 56, 0.45);
+    }
+    .v10-mob-btn.is-active .v10-mob-label {
+      max-width: 85px;
+      opacity: 1;
+      margin-left: 6px;
+    }
+
     @keyframes catPopIn {
       0% { opacity: 0; transform: translateY(14px) scale(0.92); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -111,32 +168,10 @@
     .cat-circle-item:nth-child(3) { animation-delay: 0.16s; }
     .cat-circle-item:nth-child(4) { animation-delay: 0.22s; }
     .cat-circle-item:nth-child(5) { animation-delay: 0.28s; }
-    .cat-circle-item:hover {
-      transform: translateY(-5px);
-    }
-    .cat-circle-item:hover .cat-ring {
-      transform: scale(1.07) rotate(2deg);
-    }
-    .cat-ring {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-    }
-    .new-badge-pulse {
-      animation: newPillPulse 2.1s ease-in-out infinite;
-    }
-
-    @keyframes waFloatPulse {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-        box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.55);
-      }
-      50% {
-        transform: translateY(-5px) scale(1.04);
-        box-shadow: 0 16px 32px rgba(37, 211, 102, 0.45), 0 0 0 10px rgba(37, 211, 102, 0);
-      }
-    }
-    .wa-float-pulse {
-      animation: waFloatPulse 2.4s ease-in-out infinite;
-    }
+    .cat-circle-item:hover { transform: translateY(-5px); }
+    .cat-circle-item:hover .cat-ring { transform: scale(1.07) rotate(2deg); }
+    .cat-ring { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease; }
+    .new-badge-pulse { animation: newPillPulse 2.1s ease-in-out infinite; }
 
     .ticker-wrap { overflow: hidden; white-space: nowrap; width: 100%; }
     .ticker-move { display: inline-flex; align-items: center; white-space: nowrap; animation: marquee-rtl 26s linear infinite; }
@@ -147,7 +182,7 @@
     button, a { touch-action: manipulation; }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-maroon selection:text-white">
+<body class="antialiased selection:bg-brand-maroon selection:text-white pb-24 md:pb-0">
 
   <!-- Active Sale Advertisement Strip -->
   <div id="sale-ad-strip" class="hidden bg-gradient-to-r from-[#8B1E3F] via-[#6A2338] to-[#9E7B3E] text-white py-2.5 px-4 border-b border-white/15">
@@ -205,20 +240,17 @@
         </a>
       </div>
 
-      <div class="hidden lg:flex items-center space-x-5">
+      <div class="hidden lg:flex items-center gap-4">
         <a href="#" class="shrink-0 group" title="Ahinoor Home">
-          <div class="w-[74px] h-[74px] rounded-full p-[2px] bg-gradient-to-tr from-[#B68D40] via-[#E5C687] to-[#6A2338] shadow-md group-hover:scale-105 transition-transform duration-300">
-            <img src="1000827919.jpg" onerror="this.src='https://placehold.co/148x148/6A2338/FFFFFF?text=AHINOOR'" alt="Ahinoor Logo" width="74" height="74" class="w-full h-full rounded-full object-contain bg-white p-0.5" />
+          <div class="w-[68px] h-[68px] rounded-full p-[2px] bg-gradient-to-tr from-[#B68D40] via-[#E5C687] to-[#6A2338] shadow-md group-hover:scale-105 transition-transform duration-300">
+            <img src="1000827919.jpg" onerror="this.src='https://placehold.co/148x148/6A2338/FFFFFF?text=AHINOOR'" alt="Ahinoor Logo" width="68" height="68" class="w-full h-full rounded-full object-contain bg-white p-0.5" />
           </div>
         </a>
-        <nav class="flex items-center space-x-4 text-[11px] font-bold tracking-[0.12em] uppercase text-brand-charcoal dark:text-[#EFECE4]">
-          <a href="#" class="hover:text-brand-maroon dark:hover:text-[#E5C687] transition">HOME</a>
-          <a href="#collection" onclick="filterProducts('all')" class="hover:text-brand-maroon dark:hover:text-[#E5C687] transition">PRET COLLECTION</a>
-          <button type="button" onclick="openSizeChartModal()" class="text-brand-maroon dark:text-[#E5C687] hover:underline font-bold transition">📏 SIZE CHART</button>
-          <a href="#custom-naap" class="inline-flex items-center gap-1.5 hover:text-brand-maroon dark:hover:text-[#E5C687] transition">
-            <span>CUSTOM STITCH</span>
-            <span class="bg-[#E5D7BF] dark:bg-[#3E2E33] text-brand-maroon dark:text-[#E5C687] text-[9px] px-2 py-0.5 rounded font-bold tracking-wider">ATELIER</span>
-          </a>
+        <nav aria-label="Primary Desktop Tabs" class="v10-desktop-pill flex items-center gap-1.5 px-2.5 py-2 rounded-full text-xs font-bold text-[#F5F2EC]">
+          <a href="#" onclick="setDesktopActiveTab(this)" class="v10-desk-tab is-active px-4 py-2 rounded-full">Home</a>
+          <a href="#collection" onclick="filterProducts('all'); setDesktopActiveTab(this)" class="v10-desk-tab px-4 py-2 rounded-full hover:bg-white/10">Collection</a>
+          <button type="button" onclick="openSizeChartModal(); setDesktopActiveTab(this)" class="v10-desk-tab px-4 py-2 rounded-full hover:bg-white/10">Size Chart</button>
+          <a href="#custom-naap" onclick="setDesktopActiveTab(this)" class="v10-desk-tab px-4 py-2 rounded-full hover:bg-white/10">Custom Stitch</a>
         </nav>
       </div>
 
@@ -489,7 +521,7 @@
           </h2>
 
           <p class="text-sm text-brand-muted dark:text-[#B5A8A3] leading-relaxed">
-            Apni marzi ki picture upload kar ke us jaisa dress banwayein, ya hamare kisi bhi article ko select kar ke apni age/naap ke hisab se custom banwayein. Price aapko WhatsApp par batayi jayegi.
+            Apni marzi ki picture upload kar ke us jaisa dress banwayein, ya hamare kisi bhi article ko select kar ke apni age/naap aur fabric ke hisab se custom banwayein. Price aapko WhatsApp par batayi jayegi.
           </p>
 
           <div class="space-y-4 pt-3">
@@ -504,8 +536,8 @@
             <div class="flex items-start gap-3.5">
               <span class="w-7 h-7 rounded-full bg-brand-maroon text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">2</span>
               <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">AGE / YEAR &amp; MEASUREMENTS</h4>
-                <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-relaxed">Bache ya bare ki exact age/year aur silai/embroidery ka naap likhein.</p>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#F3EFEA]">FABRIC, AGE &amp; MEASUREMENTS</h4>
+                <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-relaxed">Soft Cotton, Khaddar ya Dhanak fabric aur exact age/naap select karein.</p>
               </div>
             </div>
 
@@ -572,10 +604,19 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">FABRIC CHOICE *</label>
+                  <select id="naap-fabric" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs font-semibold bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
+                    <option value="Soft Cotton">Soft Cotton</option>
+                    <option value="Khaddar">Khaddar</option>
+                    <option value="Dhanak">Dhanak</option>
+                  </select>
+                </div>
+
                 <div>
                   <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">GARMENT CATEGORY</label>
-                  <select id="naap-category" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-sm bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
+                  <select id="naap-category" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
                     <option value="Girls Embroidered Co-ord Set">Girls Embroidered Co-ord Set</option>
                     <option value="Women Stitched Kurti & Trouser">Women Stitched Kurti &amp; Trouser</option>
                     <option value="Girls Flared Frock & Culottes">Girls Flared Frock &amp; Culottes</option>
@@ -584,8 +625,8 @@
                 </div>
 
                 <div>
-                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">EMBROIDERY PREFERENCE</label>
-                  <select id="naap-embroidery" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-sm bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">EMBROIDERY STYLE</label>
+                  <select id="naap-embroidery" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
                     <option value="Same As Selected / Uploaded Design">Same As Selected / Uploaded Design</option>
                     <option value="Neckline & Pocket Floral Embroidery">Neckline &amp; Pocket Floral Embroidery</option>
                     <option value="Heavy Daman & Sleeves Border">Heavy Daman &amp; Sleeves Border</option>
@@ -595,7 +636,7 @@
 
                 <div>
                   <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">AGE / YEAR (MANUAL)</label>
-                  <input type="text" id="naap-age-year" placeholder="e.g., 1 Year, 5 Years, 14 Years" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" />
+                  <input type="text" id="naap-age-year" placeholder="e.g., 1 Year, 5 Years, 14 Years" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs focus:outline-none focus:border-brand-maroon transition" />
                 </div>
               </div>
 
@@ -774,13 +815,29 @@
     </div>
   </footer>
 
-  <!-- Animated Bottom-Right Floating WhatsApp Support Button -->
-  <a href="https://wa.me/923154124959?text=Assalam-o-Alaikum%20Ahinoor%2C%20muje%20order%20/%20custom%20naap%20ke%20liye%20help%20chahiye." target="_blank" rel="noopener" aria-label="WhatsApp Support" title="Chat on WhatsApp" class="wa-float-pulse fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs px-4 py-3 rounded-full shadow-xl transition">
-    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
-      <path d="M20.52 3.48A11.86 11.86 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 005.76 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.4zm-8.47 18.33h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-    </svg>
-    <span class="hidden sm:inline">WhatsApp</span>
-  </a>
+  <!-- Mobile Bottom Floating Animated Tab Bar -->
+  <nav aria-label="Mobile Navigation Tabs" class="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 v10-mobile-dock rounded-full px-2 py-1.5 flex items-center gap-1">
+    <a href="#" onclick="setMobileActiveTab(this)" class="v10-mob-btn is-active" aria-label="Home">
+      <span>🏠</span>
+      <span class="v10-mob-label">Home</span>
+    </a>
+    <a href="#collection" onclick="document.getElementById('catalog-search')?.focus(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Search">
+      <span>🔍</span>
+      <span class="v10-mob-label">Search</span>
+    </a>
+    <button type="button" onclick="toggleWishlistFilter(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Saved">
+      <span>❤️</span>
+      <span class="v10-mob-label">Saved</span>
+    </button>
+    <button type="button" onclick="openTrackModal(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Track">
+      <span>📍</span>
+      <span class="v10-mob-label">Track</span>
+    </button>
+    <button type="button" onclick="openCartDrawer(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Bag">
+      <span>🛍️</span>
+      <span class="v10-mob-label">Bag</span>
+    </button>
+  </nav>
 
   <!-- Verified Buyer Review Submission Modal -->
   <div id="review-submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
@@ -887,7 +944,7 @@
     </div>
   </div>
 
-  <!-- Checkout Form Modal -->
+  <!-- Checkout Form Modal (With Fabric Choice: Soft Cotton, Khaddar, Dhanak) -->
   <div id="checkout-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
@@ -911,6 +968,16 @@
           </div>
         </div>
         <p id="ord-age-warning" class="hidden text-xs text-red-600 dark:text-red-400 font-bold bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 px-3 py-2 rounded-xl"></p>
+
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Select Stitching Fabric *</label>
+          <select id="ord-fabric" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm font-semibold focus:outline-none focus:border-brand-maroon">
+            <option value="Soft Cotton">Soft Cotton</option>
+            <option value="Khaddar">Khaddar</option>
+            <option value="Dhanak">Dhanak</option>
+          </select>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Phone Number *</label>
@@ -1094,7 +1161,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-brand-charcoal text-white text-xs font-semibold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 bg-brand-charcoal text-white text-xs font-semibold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
     Added to order bag! 🛍️
   </div>
 
@@ -1176,6 +1243,18 @@
     let isReviewPaused = false;
 
     window.formatPKR = (amount) => 'Rs. ' + Math.max(0, Math.round(Number(amount))).toLocaleString('en-PK');
+
+    window.setDesktopActiveTab = function(el) {
+      if (!el) return;
+      document.querySelectorAll('.v10-desk-tab').forEach(t => t.classList.remove('is-active'));
+      el.classList.add('is-active');
+    };
+
+    window.setMobileActiveTab = function(el) {
+      if (!el) return;
+      document.querySelectorAll('.v10-mob-btn').forEach(b => b.classList.remove('is-active'));
+      el.classList.add('is-active');
+    };
 
     window.populateCustomArticleSelect = function() {
       const sel = document.getElementById('naap-article-select');
@@ -1307,6 +1386,7 @@
       const prodMatch = window.PRODUCTS.find(p => String(p.id) === String(primaryItem.id) || p.title === primaryItem.title);
       const dressTitle = primaryItem.title || (prodMatch ? prodMatch.title : 'Selected Dress');
       const dressImg = primaryItem.image || (prodMatch ? prodMatch.image : '1000827972.jpg');
+      const chosenFabric = document.getElementById('ord-fabric')?.value || 'Soft Cotton';
 
       lockedCustomDress = {
         id: primaryItem.id || (prodMatch ? prodMatch.id : Date.now()),
@@ -1317,12 +1397,15 @@
       const sel = document.getElementById('naap-article-select');
       if (sel && prodMatch) sel.value = String(prodMatch.id);
 
+      const naapFab = document.getElementById('naap-fabric');
+      if (naapFab) naapFab.value = chosenFabric;
+
       const banner = document.getElementById('naap-selected-dress-banner');
       const bannerImg = document.getElementById('naap-selected-dress-img');
       const bannerTitle = document.getElementById('naap-selected-dress-title');
       if (banner && bannerImg && bannerTitle) {
         bannerImg.src = dressImg;
-        bannerTitle.textContent = dressTitle;
+        bannerTitle.textContent = `${dressTitle} (${chosenFabric})`;
         banner.classList.remove('hidden');
       }
 
@@ -1335,7 +1418,7 @@
       if (prefillAddr && document.getElementById('naap-address')) document.getElementById('naap-address').value = prefillAddr;
       if (document.getElementById('naap-age-year')) document.getElementById('naap-age-year').value = ageText;
       if (document.getElementById('naap-notes')) {
-        document.getElementById('naap-notes').value = `Selected Tier: ${tierObj.label} | Entered Age: ${ageText} (Needs custom size & WhatsApp price quote)`;
+        document.getElementById('naap-notes').value = `Fabric: ${chosenFabric} | Selected Tier: ${tierObj.label} | Entered Age: ${ageText} (Needs custom size & WhatsApp price quote)`;
       }
 
       const warnEl = document.getElementById('ord-age-warning');
@@ -1471,7 +1554,7 @@
         <tr>
           <th style="width:36px;">#</th>
           <th>Item</th>
-          <th>Size &amp; Exact Age</th>
+          <th>Size, Fabric &amp; Age</th>
           <th style="text-align:center;width:55px;">Qty</th>
           <th style="text-align:right;width:125px;">Amount</th>
         </tr>
@@ -2026,6 +2109,7 @@
       e.preventDefault();
       const name = document.getElementById('naap-name').value.trim();
       const phone = document.getElementById('naap-phone').value.trim();
+      const chosenFabric = document.getElementById('naap-fabric')?.value || 'Soft Cotton';
       const ageYear = document.getElementById('naap-age-year').value.trim();
       const password = document.getElementById('naap-password').value.trim();
       const address = document.getElementById('naap-address').value.trim();
@@ -2049,7 +2133,7 @@
         chosenDressImg = pickedProd.image;
       }
 
-      const combinedSize = ageYear ? `${ageYear} (${selectedNaapSize})` : selectedNaapSize;
+      const combinedSize = `${ageYear ? ageYear + ' (' + selectedNaapSize + ')' : selectedNaapSize} | Fabric: ${chosenFabric}`;
 
       if (password) saveCustomerProfile(name, phone, password, address);
 
@@ -2057,7 +2141,7 @@
         customerName: name,
         phone: phone,
         customerPassword: password,
-        address: `${address} | Age/Year: ${ageYear || 'Not specified'} | Naap: ${notes} | Price Via WhatsApp`,
+        address: `${address} | Fabric: ${chosenFabric} | Age/Year: ${ageYear || 'Not specified'} | Naap: ${notes} | Price Via WhatsApp`,
         items: [{ title: chosenDressTitle, image: chosenDressImg, size: combinedSize, qty: 1, price: 0 }],
         total: 0,
         orderType: 'Custom Naap'
@@ -2074,6 +2158,7 @@
       e.preventDefault();
       const name = document.getElementById('ord-name').value.trim();
       const exactAge = document.getElementById('ord-age').value.trim();
+      const chosenFabric = document.getElementById('ord-fabric')?.value || 'Soft Cotton';
       const phone = document.getElementById('ord-phone').value.trim();
       const password = document.getElementById('ord-password').value.trim();
       const address = document.getElementById('ord-address').value.trim();
@@ -2087,21 +2172,21 @@
 
       saveCustomerProfile(name, phone, password, address);
 
-      const itemsWithImagesAndAge = pendingCheckoutItems.map(it => {
+      const itemsWithImagesFabricAndAge = pendingCheckoutItems.map(it => {
         const foundProd = window.PRODUCTS.find(p => String(p.id) === String(it.id) || p.title === it.title);
         const img = it.image || (foundProd ? foundProd.image : '1000827972.jpg');
-        const sizeWithAge = exactAge ? `${it.size} — Exact Age: ${exactAge}` : it.size;
-        return { ...it, image: img, size: sizeWithAge };
+        const sizeWithDetails = `${it.size} • Fabric: ${chosenFabric}${exactAge ? ' • Exact Age: ' + exactAge : ''}`;
+        return { ...it, image: img, size: sizeWithDetails, fabric: chosenFabric };
       });
 
-      const addressWithAge = exactAge ? `${address} | Exact Age: ${exactAge}` : address;
+      const addressWithDetails = `${address} | Fabric: ${chosenFabric}${exactAge ? ' | Exact Age: ' + exactAge : ''}`;
 
       const payload = {
         customerName: name,
         phone: phone,
         customerPassword: password,
-        address: addressWithAge,
-        items: itemsWithImagesAndAge,
+        address: addressWithDetails,
+        items: itemsWithImagesFabricAndAge,
         total: pendingCheckoutTotal,
         orderType: pendingCheckoutType
       };
