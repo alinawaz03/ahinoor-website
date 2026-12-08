@@ -48,7 +48,6 @@
 </head>
 <body class="min-h-screen antialiased">
 
-  <!-- Top Admin Header -->
   <header class="bg-brand-maroon text-white shadow-md sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -70,7 +69,6 @@
     </div>
   </header>
 
-  <!-- Left Side Sticky New Order Pop-Up Banner -->
   <div id="sticky-order-popup" class="hidden fixed bottom-5 left-5 z-50 max-w-sm w-[calc(100%-2.5rem)] bg-[#2E1119] text-white rounded-2xl border-2 border-[#E5C687] shadow-2xl p-4 space-y-3">
     <div class="flex items-start justify-between gap-2">
       <div class="flex items-center gap-2">
@@ -89,7 +87,13 @@
     </div>
   </div>
 
-  <!-- Step 1: Login Gate -->
+  <div id="undo-redo-toast-bar" class="hidden fixed bottom-5 right-5 z-50 bg-[#242021] text-white border border-[#E5C687]/60 rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3 text-xs">
+    <span id="undo-redo-msg" class="font-semibold">Order deleted.</span>
+    <button type="button" id="toast-undo-btn" onclick="undoDeletedOrder()" class="hidden px-3 py-1.5 rounded-lg bg-amber-400 text-[#242021] font-extrabold hover:bg-amber-300 transition">↩️ Undo</button>
+    <button type="button" id="toast-redo-btn" onclick="redoDeletedOrder()" class="hidden px-3 py-1.5 rounded-lg bg-brand-teal text-white font-extrabold hover:opacity-90 transition">↪️ Redo</button>
+    <button type="button" onclick="hideUndoRedoToast()" class="text-white/60 hover:text-white font-bold px-1">✕</button>
+  </div>
+
   <main id="admin-login-view" class="max-w-md mx-auto px-4 py-16">
     <div class="bg-white dark:bg-[#241A1E] rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] p-8 shadow-xl text-center space-y-5">
       <div class="w-14 h-14 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] flex items-center justify-center mx-auto text-2xl">🔒</div>
@@ -105,33 +109,19 @@
     </div>
   </main>
 
-  <!-- Step 2: Unlocked Admin Dashboard -->
   <main id="admin-workspace-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-    
-    <!-- Navigation Tabs -->
     <div class="flex flex-wrap items-center gap-2 border-b border-[#DFD7C8] dark:border-[#3E2E33] pb-4">
       <button type="button" id="admin-tab-notifications" onclick="switchAdminTab('notifications')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-brand-maroon text-white transition inline-flex items-center gap-1.5">
         <span>🔔 Notifications</span>
         <span id="notif-unread-badge" class="bg-amber-400 text-brand-maroonDark px-2 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
       </button>
-      <button type="button" id="admin-tab-orders" onclick="switchAdminTab('orders')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">
-        📦 Orders &amp; Dispatch
-      </button>
-      <button type="button" id="admin-tab-discounts" onclick="switchAdminTab('discounts')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">
-        🏷️ Discounts &amp; Badges
-      </button>
-      <button type="button" id="admin-tab-manage" onclick="switchAdminTab('manage')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">
-        🛠️ Manage
-      </button>
-      <button type="button" id="admin-tab-dress" onclick="switchAdminTab('dress')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">
-        👗 Add New Dress
-      </button>
-      <button type="button" id="admin-tab-password" onclick="switchAdminTab('password')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">
-        🔑 Change Password
-      </button>
+      <button type="button" id="admin-tab-orders" onclick="switchAdminTab('orders')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">📦 Orders &amp; Dispatch</button>
+      <button type="button" id="admin-tab-discounts" onclick="switchAdminTab('discounts')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">🏷️ Discounts &amp; Badges</button>
+      <button type="button" id="admin-tab-manage" onclick="switchAdminTab('manage')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">🛠️ Manage</button>
+      <button type="button" id="admin-tab-dress" onclick="switchAdminTab('dress')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">👗 Add New Dress</button>
+      <button type="button" id="admin-tab-password" onclick="switchAdminTab('password')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">🔑 Change Password</button>
     </div>
 
-    <!-- Tab 1: Notifications -->
     <section id="admin-notifications-view" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -143,30 +133,22 @@
           <button type="button" onclick="markAllNotificationsRead()" class="px-3 py-1.5 rounded-xl bg-brand-maroon/10 text-brand-maroon dark:text-[#E5C687] text-xs font-bold">✓ Mark All Read</button>
         </div>
       </div>
-      <div id="admin-notifications-list" class="space-y-3 text-xs">
-        <p class="text-brand-muted">Loading notifications...</p>
-      </div>
+      <div id="admin-notifications-list" class="space-y-3 text-xs"><p class="text-brand-muted">Loading notifications...</p></div>
     </section>
 
-    <!-- Tab 2: Booked Customer Orders + Dress Pictures + Advance Badge + Excel Export -->
     <section id="admin-orders-view" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-editorial text-2xl font-bold">Booked Customer Orders</h2>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="exportOrdersToExcel()" class="px-4 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white text-xs font-bold shadow-xs transition inline-flex items-center gap-1.5">
-            <span>📊 Download Excel (.csv)</span>
-          </button>
-          <button type="button" onclick="refreshAllAdminData()" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs font-bold text-brand-teal hover:underline">
-            ↻ Refresh
-          </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="panel-undo-btn" onclick="undoDeletedOrder()" disabled class="px-3 py-2 rounded-xl bg-amber-400/20 text-amber-900 dark:text-amber-300 border border-amber-400/50 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">↩️ Undo Delete</button>
+          <button type="button" id="panel-redo-btn" onclick="redoDeletedOrder()" disabled class="px-3 py-2 rounded-xl bg-brand-teal/15 text-brand-teal dark:text-[#4ADE80] border border-brand-teal/40 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">↪️ Redo Delete</button>
+          <button type="button" onclick="exportOrdersToExcel()" class="px-4 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white text-xs font-bold shadow-xs transition inline-flex items-center gap-1.5"><span>📊 Download Excel (.csv)</span></button>
+          <button type="button" onclick="refreshAllAdminData()" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs font-bold text-brand-teal hover:underline">↻ Refresh</button>
         </div>
       </div>
-      <div id="admin-orders-list" class="space-y-3 text-xs">
-        <p class="text-brand-muted">Loading orders...</p>
-      </div>
+      <div id="admin-orders-list" class="space-y-3 text-xs"><p class="text-brand-muted">Loading orders...</p></div>
     </section>
 
-    <!-- Tab 3: Special Sales, Discounts & "New Arrival" Controls -->
     <section id="admin-discounts-view" class="hidden space-y-6">
       <div class="bg-white dark:bg-[#241A1E] p-5 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -176,7 +158,6 @@
           </div>
           <span id="sale-event-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">No Active Sale</span>
         </div>
-
         <form onsubmit="applySaleEvent(event)" class="flex flex-wrap items-center gap-2.5 pt-1">
           <input type="text" id="sale-event-name" list="sale-presets" required placeholder="Sale Name (e.g., 11.11 Sale, New Year Sale)" class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
           <datalist id="sale-presets">
@@ -185,10 +166,7 @@
             <option value="Winter Clearance Sale"></option>
             <option value="Weekend Flash Sale"></option>
           </datalist>
-          <select id="sale-disc-type" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
-            <option value="percent">% Off</option>
-            <option value="flat">Rs. Off</option>
-          </select>
+          <select id="sale-disc-type" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select>
           <input type="number" id="sale-disc-val" min="0" placeholder="Discount (optional)" class="w-36 px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
           <button type="submit" class="px-4 py-2 rounded-xl bg-brand-teal hover:bg-[#115243] text-white text-xs font-bold">Launch Sale</button>
           <button type="button" onclick="clearSaleEvent()" class="px-4 py-2 rounded-xl bg-red-600/10 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800 hover:bg-red-600 hover:text-white text-xs font-bold transition">Clear Sale</button>
@@ -203,12 +181,8 @@
           </div>
           <span id="global-discount-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">No Global Discount</span>
         </div>
-
         <form onsubmit="applyGlobalDiscount(event)" class="flex flex-wrap items-center gap-2.5 pt-1">
-          <select id="global-disc-type" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
-            <option value="percent">% Off</option>
-            <option value="flat">Rs. Off</option>
-          </select>
+          <select id="global-disc-type" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select>
           <input type="number" id="global-disc-val" min="1" required placeholder="e.g., 15 or 300" class="w-36 px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
           <button type="submit" class="px-4 py-2 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold">Apply All</button>
           <button type="button" onclick="removeGlobalDiscount()" class="px-4 py-2 rounded-xl bg-red-600/10 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800 hover:bg-red-600 hover:text-white text-xs font-bold transition">Remove Discount</button>
@@ -221,7 +195,6 @@
       </div>
     </section>
 
-    <!-- Tab 4: Dedicated Manage Dresses (Edit Category/Details, Stock Toggle, Compressed Picture Upload) -->
     <section id="admin-manage-view" class="hidden space-y-4">
       <div>
         <h2 class="font-editorial text-2xl font-bold">Manage Dresses, Stock Status, Categories &amp; Pictures</h2>
@@ -230,92 +203,42 @@
       <div id="admin-manage-dresses-list" class="space-y-4 text-xs"></div>
     </section>
 
-    <!-- Tab 5: Add New Dress (With Automatic Image Compression) -->
     <section id="admin-dress-form-wrap" class="hidden bg-white dark:bg-[#241A1E] p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33]">
       <h2 class="font-editorial text-2xl font-bold mb-4">Add New Dress to Catalog</h2>
       <form id="admin-dress-form" onsubmit="publishNewDress(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Dress Name *</label>
-            <input type="text" id="dress-title" required placeholder="e.g., Peach Floral Embroidered Suit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Price (PKR) *</label>
-            <input type="number" id="dress-price" required placeholder="2750" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" />
-          </div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Dress Name *</label><input type="text" id="dress-title" required placeholder="e.g., Peach Floral Embroidered Suit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Price (PKR) *</label><input type="number" id="dress-price" required placeholder="2750" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Category</label>
-            <select id="dress-category" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm">
-              <option value="girls">Girls Co-ords</option>
-              <option value="women">Women Kurtis &amp; Suits</option>
-              <option value="frocks">Frocks &amp; Peplums</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Type (Optional)</label>
-            <select id="dress-disc-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm">
-              <option value="percent">% Off</option>
-              <option value="flat">Rs. Off</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Value (Optional)</label>
-            <input type="number" id="dress-disc-val" min="0" placeholder="e.g., 10 or 250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" />
-          </div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Category</label><select id="dress-category" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm"><option value="girls">Girls Co-ords</option><option value="women">Women Kurtis &amp; Suits</option><option value="frocks">Frocks &amp; Peplums</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Type (Optional)</label><select id="dress-disc-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Value (Optional)</label><input type="number" id="dress-disc-val" min="0" placeholder="e.g., 10 or 250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
         </div>
-
         <div class="flex items-center">
-          <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-            <input type="checkbox" id="dress-is-new" checked class="rounded text-brand-maroon" />
-            <span>Mark as "New Arrival"</span>
-          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer"><input type="checkbox" id="dress-is-new" checked class="rounded text-brand-maroon" /><span>Mark as "New Arrival"</span></label>
         </div>
-
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Dress Photo (Auto-Compressed for Fast Loading) *</label>
-          <input type="file" id="dress-image-file" accept="image/*" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-        </div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Dress Photo (Auto-Compressed for Fast Loading) *</label><input type="file" id="dress-image-file" accept="image/*" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Fabric Details</label>
-            <input type="text" id="dress-fabric" placeholder="Soft Cotton Lawn Two-Piece" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Embroidery Details</label>
-            <input type="text" id="dress-embroidery" placeholder="Floral Neckline & Sleeves Work" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" />
-          </div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Fabric Details</label><input type="text" id="dress-fabric" placeholder="Soft Cotton Lawn Two-Piece" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Embroidery Details</label><input type="text" id="dress-embroidery" placeholder="Floral Neckline & Sleeves Work" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
         </div>
         <button type="submit" id="dress-submit-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">✨ ADD DRESS TO LIVE CATALOG</button>
       </form>
     </section>
 
-    <!-- Tab 6: Change Password -->
     <section id="admin-password-wrap" class="hidden bg-white dark:bg-[#241A1E] p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] max-w-md">
       <form id="admin-password-form" onsubmit="updateAdminPassword(event)" class="space-y-4">
         <h2 class="font-editorial text-xl font-bold">Change Admin Password</h2>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Current Password *</label>
-          <input type="password" id="pw-current" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">New Password *</label>
-          <input type="password" id="pw-new" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Confirm New Password *</label>
-          <input type="password" id="pw-confirm" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" />
-        </div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Current Password *</label><input type="password" id="pw-current" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">New Password *</label><input type="password" id="pw-new" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Confirm New Password *</label><input type="password" id="pw-confirm" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
         <button type="submit" id="pw-submit-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">🔑 UPDATE ADMIN PASSWORD</button>
       </form>
     </section>
-
   </main>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-brand-charcoal text-white text-xs font-semibold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" class="fixed bottom-5 left-5 z-50 bg-brand-charcoal text-white text-xs font-semibold px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -364,8 +287,83 @@
     let saleEvent = { name: '', type: 'percent', value: 0 };
     let knownOrderCodes = new Set();
     let sharedAudioCtx = null;
+    let deletedUndoStack = [];
+    let deletedRedoStack = [];
 
-    // Client-Side Image Compression Helper (Max 900px, JPEG 0.8 quality)
+    function formatOrderDateTime(order) {
+      if (order && order.createdAt && typeof order.createdAt.toDate === 'function') {
+        const dt = order.createdAt.toDate();
+        return dt.toLocaleString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+      }
+      if (order && order.createdAtStr) {
+        return order.timeStr ? `${order.createdAtStr}, ${order.timeStr}` : order.createdAtStr;
+      }
+      return new Date().toLocaleString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+    }
+
+    function updateUndoRedoButtons() {
+      const pUndo = document.getElementById('panel-undo-btn');
+      const pRedo = document.getElementById('panel-redo-btn');
+      const tUndo = document.getElementById('toast-undo-btn');
+      const tRedo = document.getElementById('toast-redo-btn');
+      const bar = document.getElementById('undo-redo-toast-bar');
+      const msgEl = document.getElementById('undo-redo-msg');
+
+      if (pUndo) pUndo.disabled = deletedUndoStack.length === 0;
+      if (pRedo) pRedo.disabled = deletedRedoStack.length === 0;
+      if (tUndo) tUndo.classList.toggle('hidden', deletedUndoStack.length === 0);
+      if (tRedo) tRedo.classList.toggle('hidden', deletedRedoStack.length === 0);
+
+      if (bar && msgEl) {
+        if (deletedUndoStack.length > 0) {
+          const topDel = deletedUndoStack[deletedUndoStack.length - 1];
+          msgEl.textContent = `Deleted ${topDel.order.orderCode}`;
+          bar.classList.remove('hidden');
+        } else if (deletedRedoStack.length > 0) {
+          const topRedo = deletedRedoStack[deletedRedoStack.length - 1];
+          msgEl.textContent = `Restored ${topRedo.order.orderCode}`;
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+      }
+    }
+
+    window.hideUndoRedoToast = function() { const bar = document.getElementById('undo-redo-toast-bar'); if (bar) bar.classList.add('hidden'); };
+
+    window.undoDeletedOrder = async function() {
+      if (deletedUndoStack.length === 0) return;
+      const entry = deletedUndoStack.pop();
+      deletedRedoStack.push(entry);
+      const restoredOrder = { ...entry.order };
+      cloudOrders = [restoredOrder, ...cloudOrders.filter(o => o.orderCode !== restoredOrder.orderCode)];
+      saveLocalOrders([restoredOrder, ...getLocalOrders().filter(o => o.orderCode !== restoredOrder.orderCode)]);
+      renderAdminOrders();
+      updateUndoRedoButtons();
+      window.showToast(`↩️ Restored ${restoredOrder.orderCode}`);
+      try {
+        const { id, isCloud, ...cleanData } = restoredOrder;
+        await addDoc(collection(db, "orders"), { ...cleanData, createdAt: restoredOrder.createdAt || serverTimestamp() });
+      } catch (_) {}
+    };
+
+    window.redoDeletedOrder = async function() {
+      if (deletedRedoStack.length === 0) return;
+      const entry = deletedRedoStack.pop();
+      deletedUndoStack.push(entry);
+      const target = entry.order;
+      cloudOrders = cloudOrders.filter(o => o.orderCode !== target.orderCode);
+      saveLocalOrders(getLocalOrders().filter(o => o.orderCode !== target.orderCode));
+      renderAdminOrders();
+      updateUndoRedoButtons();
+      window.showToast(`↪️ Re-deleted ${target.orderCode}`);
+      try {
+        const snap = await getDocs(collection(db, "orders"));
+        const matches = snap.docs.filter(d => d.data().orderCode === target.orderCode);
+        await Promise.all(matches.map(m => deleteDoc(doc(db, "orders", m.id))));
+      } catch (_) {}
+    };
+
     function compressImageFile(file, maxWidth = 900, quality = 0.8) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -373,16 +371,10 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
+            let w = img.width; let h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = () => resolve(ev.target.result);
@@ -397,45 +389,30 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
         if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
-        if (sharedAudioCtx.state === 'suspended') {
-          sharedAudioCtx.resume().catch(() => {});
-        }
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
         return sharedAudioCtx;
-      } catch (_) {
-        return null;
-      }
+      } catch (_) { return null; }
     }
 
     document.addEventListener('pointerdown', () => { unlockAudioContext(); }, { passive: true });
     document.addEventListener('keydown', () => { unlockAudioContext(); }, { passive: true });
 
     window.formatPKR = (amount) => 'Rs. ' + Math.max(0, Math.round(Number(amount))).toLocaleString('en-PK');
-    window.showToast = (msg) => {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.remove('opacity-0');
-      setTimeout(() => t.classList.add('opacity-0'), 1800);
-    };
-    window.toggleAdminTheme = () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('ahinoor_theme', isDark ? 'dark' : 'light'); } catch (e) {}
-    };
+    window.showToast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('opacity-0'); setTimeout(() => t.classList.add('opacity-0'), 1800); };
+    window.toggleAdminTheme = () => { const isDark = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('ahinoor_theme', isDark ? 'dark' : 'light'); } catch (e) {} };
 
     window.playNewOrderTone = function(showFeedback = false) {
       const ctx = unlockAudioContext();
       if (!ctx) return;
-      if (ctx.state === 'suspended') {
-        ctx.resume().then(() => runChime(ctx)).catch(() => {});
-      } else {
-        runChime(ctx);
-      }
+      if (ctx.state === 'suspended') ctx.resume().then(() => runChime(ctx)).catch(() => {});
+      else runChime(ctx);
       if (showFeedback) window.showToast("🔊 Notification sound played");
     };
 
     function runChime(ctx) {
       try {
         const now = ctx.currentTime;
-        const freqs = [659.25, 880.0, 1046.5];
-        freqs.forEach((f, idx) => {
+        [659.25, 880.0, 1046.5].forEach((f, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
@@ -443,10 +420,8 @@
           gain.gain.setValueAtTime(0.001, now + idx * 0.13);
           gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.13 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.13 + 0.42);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.13);
-          osc.stop(now + idx * 0.13 + 0.44);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + idx * 0.13); osc.stop(now + idx * 0.13 + 0.44);
         });
       } catch (_) {}
     }
@@ -457,23 +432,14 @@
       const titleEl = document.getElementById('popup-order-title');
       const descEl = document.getElementById('popup-order-desc');
       if (!popup || !titleEl || !descEl) return;
-
-      const itemsStr = (order.items || []).map(i => `${i.title} x${i.qty || 1}`).join(', ');
       titleEl.textContent = `New Order #${order.orderCode}`;
-      descEl.textContent = `${order.customerName} (${order.phone}) — ${itemsStr}`;
+      descEl.textContent = `${order.customerName} (${order.phone}) — ${(order.items || []).map(i => `${i.title} x${i.qty || 1}`).join(', ')}`;
       popup.classList.remove('hidden');
       window.playNewOrderTone(false);
     };
 
-    window.dismissStickyOrderPopup = function() {
-      const popup = document.getElementById('sticky-order-popup');
-      if (popup) popup.classList.add('hidden');
-    };
-
-    window.openOrdersFromPopup = function() {
-      window.dismissStickyOrderPopup();
-      switchAdminTab('orders');
-    };
+    window.dismissStickyOrderPopup = function() { const popup = document.getElementById('sticky-order-popup'); if (popup) popup.classList.add('hidden'); };
+    window.openOrdersFromPopup = function() { window.dismissStickyOrderPopup(); switchAdminTab('orders'); };
 
     function resolveItemImage(item) {
       let src = item && item.image ? String(item.image) : '';
@@ -484,9 +450,7 @@
         if (matchedCloud && matchedCloud.image) src = matchedCloud.image;
       }
       if (!src) src = '../1000827972.jpg';
-      if (!src.startsWith('data:') && !src.startsWith('http') && !src.startsWith('../')) {
-        src = '../' + src;
-      }
+      if (!src.startsWith('data:') && !src.startsWith('http') && !src.startsWith('../')) src = '../' + src;
       return src;
     }
 
@@ -496,18 +460,10 @@
       return '../' + src;
     }
 
-    function getLocalOrders() {
-      try { return JSON.parse(localStorage.getItem('ahinoor_local_orders') || '[]'); } catch (e) { return []; }
-    }
-    function saveLocalOrders(list) {
-      try { localStorage.setItem('ahinoor_local_orders', JSON.stringify(list)); } catch (e) {}
-    }
-    function getLocalNotifs() {
-      try { return JSON.parse(localStorage.getItem('ahinoor_admin_notifs') || '[]'); } catch (e) { return []; }
-    }
-    function saveLocalNotifs(list) {
-      try { localStorage.setItem('ahinoor_admin_notifs', JSON.stringify(list)); } catch (e) {}
-    }
+    function getLocalOrders() { try { return JSON.parse(localStorage.getItem('ahinoor_local_orders') || '[]'); } catch (e) { return []; } }
+    function saveLocalOrders(list) { try { localStorage.setItem('ahinoor_local_orders', JSON.stringify(list)); } catch (e) {} }
+    function getLocalNotifs() { try { return JSON.parse(localStorage.getItem('ahinoor_admin_notifs') || '[]'); } catch (e) { return []; } }
+    function saveLocalNotifs(list) { try { localStorage.setItem('ahinoor_admin_notifs', JSON.stringify(list)); } catch (e) {} }
     function loadLocalCatalogConfig() {
       try {
         suitOverrides = JSON.parse(localStorage.getItem('ahinoor_suit_overrides') || '{}');
@@ -540,42 +496,23 @@
     }
 
     window.exportOrdersToExcel = function() {
-      if (!cloudOrders || cloudOrders.length === 0) {
-        return window.showToast("Export karne ke liye koi order maujood nahi hai.");
-      }
-
-      const headers = [
-        "Order ID", "Date", "Customer Name", "Phone Number",
-        "Delivery Address / Notes", "Ordered Items", "Total Price (PKR)",
-        "PostEx Tracking ID", "Advance Status", "Status"
-      ];
-
-      const escapeCsv = (val) => {
-        const str = String(val ?? '').replace(/\r?\n|\r/g, ' ');
-        return `"${str.replace(/"/g, '""')}"`;
-      };
-
-      const rows = cloudOrders.map(o => {
-        const dateStr = o.createdAtStr || (o.createdAt?.toDate ? o.createdAt.toDate().toLocaleDateString('en-PK') : new Date().toLocaleDateString('en-PK'));
-        const itemsText = (o.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(' | ');
-        return [
-          o.orderCode || '', dateStr, o.customerName || '', o.phone || '',
-          o.address || '', itemsText, o.total || 0,
-          o.postexTrackingId || 'Not Assigned',
-          o.advanceReceived ? 'Advance Received' : (o.orderType === 'Custom Naap' ? 'Awaiting Advance' : 'COD'),
-          o.status || 'Pending'
-        ].map(escapeCsv).join(',');
-      });
+      if (!cloudOrders || cloudOrders.length === 0) return window.showToast("Export karne ke liye koi order maujood nahi hai.");
+      const headers = ["Order ID", "Date & Time", "Customer Name", "Phone Number", "Delivery Address / Notes", "Ordered Items", "Total Price (PKR)", "PostEx Tracking ID", "Advance Status", "Status"];
+      const escapeCsv = (val) => `"${String(val ?? '').replace(/\r?\n|\r/g, ' ').replace(/"/g, '""')}"`;
+      const rows = cloudOrders.map(o => [
+        o.orderCode || '', formatOrderDateTime(o), o.customerName || '', o.phone || '',
+        o.address || '', (o.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(' | '),
+        o.total || 0, o.postexTrackingId || 'Not Assigned',
+        o.advanceReceived ? 'Advance Received' : (o.orderType === 'Custom Naap' ? 'Awaiting Advance' : 'COD'),
+        o.status || 'Pending'
+      ].map(escapeCsv).join(','));
 
       const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(','), ...rows].join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = url;
-      link.download = `Ahinoor_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      link.href = url; link.download = `Ahinoor_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
       URL.revokeObjectURL(url);
       window.showToast("Excel file (.csv) downloaded! 📊");
     };
@@ -585,27 +522,18 @@
       const badgeEl = document.getElementById('notif-unread-badge');
       const unreadCount = cloudNotifications.filter(n => !n.read).length;
       if (badgeEl) badgeEl.textContent = unreadCount;
-
       if (!listEl) return;
       if (cloudNotifications.length === 0) {
         listEl.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Abhi tak koi notification nahi hai.</div>`;
         return;
       }
-
       listEl.innerHTML = cloudNotifications.map(n => {
         const isCancel = n.type === 'cancelled_order';
-        const tag = isCancel
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold text-[10px] uppercase">❌ Order Cancelled</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full bg-[#176B58] text-white font-bold text-[10px] uppercase">🛍️ New Order</span>`;
-
+        const tag = isCancel ? `<span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold text-[10px] uppercase">❌ Order Cancelled</span>` : `<span class="px-2.5 py-0.5 rounded-full bg-[#176B58] text-white font-bold text-[10px] uppercase">🛍️ New Order</span>`;
         return `
           <div class="p-4 rounded-2xl border transition flex flex-wrap items-center justify-between gap-3 ${n.read ? 'bg-white/70 dark:bg-[#241A1E]/70 border-[#DFD7C8] dark:border-[#3E2E33]' : 'bg-white dark:bg-[#241A1E] border-brand-maroon shadow-sm'}">
             <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                ${tag}
-                <span class="font-bold text-brand-maroon dark:text-[#E5C687]">${n.orderCode || ''}</span>
-                ${!n.read ? `<span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>` : ''}
-              </div>
+              <div class="flex items-center gap-2">${tag}<span class="font-bold text-brand-maroon dark:text-[#E5C687]">${n.orderCode || ''}</span>${n.timeStr ? `<span class="text-[10px] text-brand-muted dark:text-[#B5A8A3]">• ${n.timeStr}</span>` : ''}${!n.read ? `<span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>` : ''}</div>
               <p class="font-semibold text-brand-charcoal dark:text-[#F3EFEA]">${n.message}</p>
               <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Customer: ${n.customerName || ''} • ${n.phone || ''}</p>
             </div>
@@ -613,8 +541,7 @@
               <button type="button" onclick="openOrderFromNotification('${n.id}', '${n.orderCode}')" class="px-3 py-1.5 rounded-xl bg-brand-maroon text-white font-bold text-[11px]">View Order</button>
               <button type="button" onclick="deleteNotification('${n.id}')" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-brand-muted hover:text-red-600 font-bold text-[11px]">✕</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
@@ -622,44 +549,37 @@
       const localList = getLocalNotifs();
       try {
         const snap = await getDocs(query(collection(db, "admin_notifications"), orderBy("createdAt", "desc")));
-        const remoteNotifs = snap.docs.map(d => ({ id: d.id, isCloud: true, ...d.data() }));
+        const remoteNotifs = snap.docs.map(d => {
+          const data = d.data();
+          const tStr = data.createdAt && typeof data.createdAt.toDate === 'function'
+            ? data.createdAt.toDate().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true })
+            : (data.timeStr || '');
+          return { id: d.id, isCloud: true, ...data, timeStr: tStr };
+        });
         const remoteKeys = new Set(remoteNotifs.map(n => `${n.type}-${n.orderCode}`));
         cloudNotifications = [...remoteNotifs, ...localList.filter(n => !remoteKeys.has(`${n.type}-${n.orderCode}`))];
-      } catch (e) {
-        cloudNotifications = localList;
-      }
+      } catch (e) { cloudNotifications = localList; }
       renderNotifications();
     }
 
     window.openOrderFromNotification = function(notifId, orderCode) {
       const target = cloudNotifications.find(n => n.id === notifId);
       cloudNotifications = cloudNotifications.map(n => (n.id === notifId || n.orderCode === orderCode) ? { ...n, read: true } : n);
-      saveLocalNotifs(cloudNotifications);
-      renderNotifications();
-      switchAdminTab('orders');
-      if (target && target.isCloud) {
-        updateDoc(doc(db, "admin_notifications", notifId), { read: true }).catch(() => {});
-      }
+      saveLocalNotifs(cloudNotifications); renderNotifications(); switchAdminTab('orders');
+      if (target && target.isCloud) updateDoc(doc(db, "admin_notifications", notifId), { read: true }).catch(() => {});
     };
 
     window.markAllNotificationsRead = function() {
       cloudNotifications = cloudNotifications.map(n => ({ ...n, read: true }));
-      saveLocalNotifs(cloudNotifications);
-      renderNotifications();
-      window.showToast("All read ✓");
-      cloudNotifications.forEach(n => {
-        if (n.isCloud) updateDoc(doc(db, "admin_notifications", n.id), { read: true }).catch(() => {});
-      });
+      saveLocalNotifs(cloudNotifications); renderNotifications(); window.showToast("All read ✓");
+      cloudNotifications.forEach(n => { if (n.isCloud) updateDoc(doc(db, "admin_notifications", n.id), { read: true }).catch(() => {}); });
     };
 
     window.deleteNotification = function(notifId) {
       const target = cloudNotifications.find(n => n.id === notifId);
       cloudNotifications = cloudNotifications.filter(n => n.id !== notifId);
-      saveLocalNotifs(cloudNotifications);
-      renderNotifications();
-      if (target && target.isCloud) {
-        deleteDoc(doc(db, "admin_notifications", notifId)).catch(() => {});
-      }
+      saveLocalNotifs(cloudNotifications); renderNotifications();
+      if (target && target.isCloud) deleteDoc(doc(db, "admin_notifications", notifId)).catch(() => {});
     };
 
     function renderAdminOrders() {
@@ -673,64 +593,35 @@
       container.innerHTML = cloudOrders.map(o => {
         const isCancelled = o.status === 'Cancelled';
         const isCustomOrder = o.orderType === 'Custom Naap';
-        const advanceBadge = o.advanceReceived
-          ? `<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 font-bold text-[10px] uppercase">💰 Advance Received</span>`
-          : (isCustomOrder ? `<span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300 font-bold text-[10px] uppercase">Custom Naap</span>` : '');
+        const dtLabel = formatOrderDateTime(o);
+        const advanceBadge = o.advanceReceived ? `<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 font-bold text-[10px] uppercase">💰 Advance Received</span>` : (isCustomOrder ? `<span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300 font-bold text-[10px] uppercase">Custom Naap</span>` : '');
 
         const topControls = isCancelled
-          ? `
-            <button type="button" onclick="adminDeleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-wider transition">
-              🗑️ Delete
-            </button>
-            ${getStatusBadge(o.status)}
-          `
-          : `
-            ${isCustomOrder ? `
-              <button type="button" onclick="toggleOrderAdvance('${o.id}')" class="px-2.5 py-1 rounded-lg ${o.advanceReceived ? 'bg-indigo-600 text-white' : 'bg-indigo-600/15 text-indigo-800 dark:text-indigo-300'} font-bold text-[10px] uppercase tracking-wider transition">
-                ${o.advanceReceived ? '✓ Advance Paid' : '💰 Mark Advance'}
-              </button>
-            ` : ''}
-            <button type="button" onclick="printOrderSlip('${o.id}')" class="px-2.5 py-1 rounded-lg bg-[#242021] dark:bg-[#3E2E33] hover:bg-brand-maroon text-white font-bold text-[10px] uppercase tracking-wider transition">
-              🖨️ Print Slip
-            </button>
-            <button type="button" onclick="adminCancelOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600/10 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-800 hover:bg-rose-600 hover:text-white font-bold text-[10px] uppercase tracking-wider transition">
-              ❌ Cancel
-            </button>
-            <button type="button" onclick="adminDeleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-wider transition">
-              🗑️ Delete
-            </button>
-            ${advanceBadge}
-            ${getStatusBadge(o.status)}
-          `;
+          ? `<button type="button" onclick="adminDeleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-wider transition">🗑️ Delete</button>${getStatusBadge(o.status)}`
+          : `${isCustomOrder ? `<button type="button" onclick="toggleOrderAdvance('${o.id}')" class="px-2.5 py-1 rounded-lg ${o.advanceReceived ? 'bg-indigo-600 text-white' : 'bg-indigo-600/15 text-indigo-800 dark:text-indigo-300'} font-bold text-[10px] uppercase tracking-wider transition">${o.advanceReceived ? '✓ Advance Paid' : '💰 Mark Advance'}</button>` : ''}
+            <button type="button" onclick="printOrderSlip('${o.id}')" class="px-2.5 py-1 rounded-lg bg-[#242021] dark:bg-[#3E2E33] hover:bg-brand-maroon text-white font-bold text-[10px] uppercase tracking-wider transition">🖨️ Print Slip</button>
+            <button type="button" onclick="adminCancelOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600/10 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-800 hover:bg-rose-600 hover:text-white font-bold text-[10px] uppercase tracking-wider transition">❌ Cancel</button>
+            <button type="button" onclick="adminDeleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-wider transition">🗑️ Delete</button>
+            ${advanceBadge}${getStatusBadge(o.status)}`;
 
         const dispatchBar = isCancelled
           ? `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] text-red-600 dark:text-red-400 font-semibold">This order was cancelled. Dispatch, Notify, Delivered &amp; Print Slip actions are hidden.</div>`
-          : `
-            <div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          : `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <input type="text" id="postex-input-${o.id}" value="${o.postexTrackingId || ''}" placeholder="PostEx Tracking ID likhein..." class="flex-1 px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-              <button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">
-                🚚 Mark Dispatched
-              </button>
-              <button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">
-                📲 Notify Customer
-              </button>
-              <button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs transition">
-                ✓ Delivered
-              </button>
-            </div>
-          `;
+              <button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">🚚 Mark Dispatched</button>
+              <button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">📲 Notify Customer</button>
+              <button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs transition">✓ Delivered</button>
+            </div>`;
 
         const itemsWithPics = (o.items || []).map(it => {
           const imgSrc = resolveItemImage(it);
-          return `
-            <div class="flex items-center gap-3 bg-[#F5F2EC] dark:bg-[#241A1E] p-2 rounded-xl border border-[#EFECE4] dark:border-[#3E2E33]">
-              <img src="${imgSrc}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" />
-              <div class="min-w-0 flex-1">
-                <p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p>
-                <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Size: ${it.size || 'Custom'} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p>
-              </div>
+          return `<div class="flex items-center gap-3 bg-[#F5F2EC] dark:bg-[#241A1E] p-2 rounded-xl border border-[#EFECE4] dark:border-[#3E2E33]">
+            <img src="${imgSrc}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" />
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p>
+              <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Size: ${it.size || 'Custom'} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p>
             </div>
-          `;
+          </div>`;
         }).join('');
 
         return `
@@ -741,20 +632,15 @@
                 <span class="mx-1.5 text-brand-muted">•</span>
                 <span class="font-bold">${o.customerName}</span>
                 <span class="text-brand-muted dark:text-[#B5A8A3]">(${o.phone})</span>
+                <span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${topControls}
-              </div>
+              <div class="flex flex-wrap items-center gap-1.5">${topControls}</div>
             </div>
-
             <p class="text-brand-muted dark:text-[#B5A8A3]"><strong>Address / Notes:</strong> ${o.address}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${itemsWithPics}
-            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>
             ${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#E5C687]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}
             ${dispatchBar}
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
@@ -766,18 +652,13 @@
         const remoteOrders = snap.docs.map(d => ({ id: d.id, isCloud: true, ...d.data() }));
         const remoteCodes = new Set(remoteOrders.map(o => o.orderCode));
         combined = [...remoteOrders, ...localList.filter(o => !remoteCodes.has(o.orderCode))];
-      } catch (err) {
-        combined = localList;
-      }
+      } catch (err) { combined = localList; }
 
       if (knownOrderCodes.size > 0) {
         const brandNew = combined.find(o => o.orderCode && !knownOrderCodes.has(o.orderCode) && o.status === 'Pending');
-        if (brandNew) {
-          window.triggerStickyOrderPopup(brandNew);
-        }
+        if (brandNew) window.triggerStickyOrderPopup(brandNew);
       }
       combined.forEach(o => { if (o.orderCode) knownOrderCodes.add(o.orderCode); });
-
       cloudOrders = combined;
       renderAdminOrders();
     }
@@ -787,9 +668,7 @@
       cloudOrders = cloudOrders.map(o => (o.id === docId || (target && o.orderCode === target.orderCode)) ? { ...o, ...patch } : o);
       saveLocalOrders(getLocalOrders().map(o => (o.id === docId || (target && o.orderCode === target.orderCode)) ? { ...o, ...patch } : o));
       renderAdminOrders();
-      if (target && target.isCloud) {
-        updateDoc(doc(db, "orders", docId), patch).catch(() => {});
-      }
+      if (target && target.isCloud) updateDoc(doc(db, "orders", docId), patch).catch(() => {});
     }
 
     window.toggleOrderAdvance = function(docId) {
@@ -808,25 +687,20 @@
       window.showToast("Dispatched 🚚");
     };
 
-    window.markOrderDelivered = function(docId) {
-      updateOrderLocalAndCloud(docId, { status: 'Delivered' });
-      window.showToast("Delivered ✓");
-    };
-
-    window.adminCancelOrder = function(docId) {
-      updateOrderLocalAndCloud(docId, { status: 'Cancelled' });
-      window.showToast("Cancelled ❌");
-    };
+    window.markOrderDelivered = function(docId) { updateOrderLocalAndCloud(docId, { status: 'Delivered' }); window.showToast("Delivered ✓"); };
+    window.adminCancelOrder = function(docId) { updateOrderLocalAndCloud(docId, { status: 'Cancelled' }); window.showToast("Cancelled ❌"); };
 
     window.adminDeleteOrder = function(docId) {
       const target = cloudOrders.find(o => o.id === docId);
+      if (!target) return;
+      deletedUndoStack.push({ order: { ...target } });
+      deletedRedoStack = [];
+      updateUndoRedoButtons();
       cloudOrders = cloudOrders.filter(o => o.id !== docId);
-      saveLocalOrders(getLocalOrders().filter(o => o.id !== docId && (!target || o.orderCode !== target.orderCode)));
+      saveLocalOrders(getLocalOrders().filter(o => o.id !== docId && o.orderCode !== target.orderCode));
       renderAdminOrders();
-      window.showToast("Deleted 🗑️");
-      if (target && target.isCloud) {
-        deleteDoc(doc(db, "orders", docId)).catch(() => {});
-      }
+      window.showToast("Deleted (Undo available) 🗑️");
+      if (target.isCloud) deleteDoc(doc(db, "orders", docId)).catch(() => {});
     };
 
     window.notifyCustomerDispatch = function(docId) {
@@ -834,145 +708,42 @@
       if (!order) return;
       const waPhone = formatWhatsAppPhone(order.phone);
       const itemsSummary = (order.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(', ');
-      const trackingLine = order.postexTrackingId
-        ? `*PostEx Tracking ID:* ${order.postexTrackingId}\nTrack Parcel: https://postex.pk/tracking?trackingNumber=${encodeURIComponent(order.postexTrackingId)}`
-        : `*Status:* Dispatched`;
-
-      const msg = [
-        `Assalam-o-Alaikum *${order.customerName}*! 🌸`,
-        `Aapka *AHINOOR* order dispatch kar diya gaya hai! 🚚`,
-        `-------------------------`,
-        `*Order ID:* ${order.orderCode}`,
-        `*Items:* ${itemsSummary}`,
-        order.total ? `*COD Amount:* ${window.formatPKR(order.total)} (Free Delivery)` : `*Delivery:* Free Delivery`,
-        trackingLine,
-        `-------------------------`,
-        `Track on our website: https://ahinoor.online`,
-        `Shukriya! — *AHINOOR Clothing*`
-      ].join('\n');
-
-      const url = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
+      const trackingLine = order.postexTrackingId ? `*PostEx Tracking ID:* ${order.postexTrackingId}\nTrack Parcel: https://postex.pk/tracking?trackingNumber=${encodeURIComponent(order.postexTrackingId)}` : `*Status:* Dispatched`;
+      const msg = [`Assalam-o-Alaikum *${order.customerName}*! 🌸`, `Aapka *AHINOOR* order dispatch kar diya gaya hai! 🚚`, `-------------------------`, `*Order ID:* ${order.orderCode}`, `*Items:* ${itemsSummary}`, order.total ? `*COD Amount:* ${window.formatPKR(order.total)} (Free Delivery)` : `*Delivery:* Free Delivery`, trackingLine, `-------------------------`, `Track on our website: https://ahinoor.online`, `Shukriya! — *AHINOOR Clothing*`].join('\n');
+      window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
     window.printOrderSlip = function(docId) {
       const order = cloudOrders.find(o => o.id === docId);
       if (!order || order.status === 'Cancelled') return;
-      const itemsHtml = (order.items || []).map((it, idx) => {
-        const imgSrc = resolveItemImage(it);
-        return `
-          <tr>
-            <td style="padding:8px; border:1px solid #ddd;">${idx + 1}</td>
-            <td style="padding:8px; border:1px solid #ddd;"><img src="${imgSrc}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td>
-            <td style="padding:8px; border:1px solid #ddd;"><strong>${it.title}</strong></td>
-            <td style="padding:8px; border:1px solid #ddd;">${it.size || 'Custom'}</td>
-            <td style="padding:8px; border:1px solid #ddd; text-align:center;">${it.qty || 1}</td>
-            <td style="padding:8px; border:1px solid #ddd; text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td>
-          </tr>
-        `;
-      }).join('');
-
+      const dtLabel = formatOrderDateTime(order);
+      const itemsHtml = (order.items || []).map((it, idx) => `<tr><td style="padding:8px; border:1px solid #ddd;">${idx + 1}</td><td style="padding:8px; border:1px solid #ddd;"><img src="${resolveItemImage(it)}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td><td style="padding:8px; border:1px solid #ddd;"><strong>${it.title}</strong></td><td style="padding:8px; border:1px solid #ddd;">${it.size || 'Custom'}</td><td style="padding:8px; border:1px solid #ddd; text-align:center;">${it.qty || 1}</td><td style="padding:8px; border:1px solid #ddd; text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td></tr>`).join('');
       const printWin = window.open('', '_blank', 'width=800,height=700');
       if (!printWin) return window.showToast("Allow pop-ups to print.");
-      printWin.document.write(`
-        <!DOCTYPE html>
-        <html>
-        <head><title>Packing Slip - ${order.orderCode}</title></head>
-        <body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;">
-          <div style="display:flex;justify-content:space-between;border-bottom:2px solid #6A2338;padding-bottom:12px;margin-bottom:18px;">
-            <div><strong style="font-size:24px;color:#6A2338;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div>
-            <div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#6A2338;">${order.orderCode}</strong></div>
-          </div>
-          <p><strong>Ship To:</strong> ${order.customerName} (${order.phone})<br><strong>Address:</strong> ${order.address}<br><strong>PostEx Tracking ID:</strong> ${order.postexTrackingId || 'Pending'}</p>
-          <table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;">
-            <thead><tr style="background:#6A2338;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead>
-            <tbody>${itemsHtml}</tbody>
-          </table>
-          <div style="text-align:right;font-weight:bold;padding:10px;background:#f3ecee;border:1px solid #6A2338;">FREE DELIVERY | Total COD: ${order.total ? window.formatPKR(order.total) : 'Custom Quote'}</div>
-          <script>window.onload=function(){window.print();};<\/script>
-        </body></html>
-      `);
+      printWin.document.write(`<!DOCTYPE html><html><head><title>Packing Slip - ${order.orderCode}</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #6A2338;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#6A2338;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#6A2338;">${order.orderCode}</strong><br><small>${dtLabel}</small></div></div><p><strong>Ship To:</strong> ${order.customerName} (${order.phone})<br><strong>Address:</strong> ${order.address}<br><strong>PostEx Tracking ID:</strong> ${order.postexTrackingId || 'Pending'}</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#6A2338;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>${itemsHtml}</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#f3ecee;border:1px solid #6A2338;">FREE DELIVERY | Total COD: ${order.total ? window.formatPKR(order.total) : 'Custom Quote'}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
       printWin.document.close();
     };
 
     function getAllCombinedSuits() {
       return [
-        ...cloudDresses.map(d => ({
-          key: d.cloudId,
-          title: d.title,
-          price: d.price,
-          category: d.category || 'girls',
-          isNew: d.isNew,
-          soldOut: Boolean(d.soldOut),
-          image: normalizeSuitImg(d.image),
-          fabric: d.fabric || 'Soft Cotton',
-          embroidery: d.embroidery || 'Floral Work',
-          isCustom: true
-        })),
+        ...cloudDresses.map(d => ({ key: d.cloudId, title: d.title, price: d.price, category: d.category || 'girls', isNew: d.isNew, soldOut: Boolean(d.soldOut), image: normalizeSuitImg(d.image), fabric: d.fabric || 'Soft Cotton', embroidery: d.embroidery || 'Floral Work', isCustom: true })),
         ...BASE_SUITS.map(s => {
           const ov = suitOverrides[String(s.id)] || {};
-          return {
-            key: String(s.id),
-            title: ov.title || s.title,
-            price: ov.price !== undefined ? Number(ov.price) : Number(s.price),
-            category: ov.category || s.category,
-            isNew: ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew),
-            soldOut: Boolean(ov.soldOut),
-            image: normalizeSuitImg(ov.image || s.image),
-            fabric: ov.fabric || s.fabric,
-            embroidery: ov.embroidery || s.embroidery,
-            isCustom: false
-          };
+          return { key: String(s.id), title: ov.title || s.title, price: ov.price !== undefined ? Number(ov.price) : Number(s.price), category: ov.category || s.category, isNew: ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew), soldOut: Boolean(ov.soldOut), image: normalizeSuitImg(ov.image || s.image), fabric: ov.fabric || s.fabric, embroidery: ov.embroidery || s.embroidery, isCustom: false };
         })
       ];
     }
 
     function persistCatalogConfigFast(toastMsg) {
-      saveLocalCatalogConfig();
-      renderSuitControls();
-      renderManageDresses();
+      saveLocalCatalogConfig(); renderSuitControls(); renderManageDresses();
       if (toastMsg) window.showToast(toastMsg);
-      setDoc(doc(db, "settings", "catalog_config"), {
-        globalDiscount,
-        suitOverrides,
-        saleEvent,
-        updatedAt: serverTimestamp()
-      }).catch(() => {});
+      setDoc(doc(db, "settings", "catalog_config"), { globalDiscount, suitOverrides, saleEvent, updatedAt: serverTimestamp() }).catch(() => {});
     }
 
-    window.applySaleEvent = function(e) {
-      e.preventDefault();
-      saleEvent = {
-        name: document.getElementById('sale-event-name').value.trim(),
-        type: document.getElementById('sale-disc-type').value,
-        value: Math.max(0, Number(document.getElementById('sale-disc-val').value || 0))
-      };
-      persistCatalogConfigFast(`${saleEvent.name} active!`);
-    };
-
-    window.clearSaleEvent = function() {
-      saleEvent = { name: '', type: 'percent', value: 0 };
-      const inp = document.getElementById('sale-event-name');
-      if (inp) inp.value = '';
-      persistCatalogConfigFast("Sale cleared!");
-    };
-
-    window.applyGlobalDiscount = function(e) {
-      e.preventDefault();
-      globalDiscount = {
-        type: document.getElementById('global-disc-type').value,
-        value: Math.max(0, Number(document.getElementById('global-disc-val').value || 0))
-      };
-      persistCatalogConfigFast("Global discount applied! 🏷️");
-    };
-
-    window.removeGlobalDiscount = function() {
-      globalDiscount = { type: 'percent', value: 0 };
-      Object.keys(suitOverrides).forEach(k => {
-        if (suitOverrides[k]) suitOverrides[k].discount = null;
-      });
-      persistCatalogConfigFast("All discounts removed!");
-    };
+    window.applySaleEvent = function(e) { e.preventDefault(); saleEvent = { name: document.getElementById('sale-event-name').value.trim(), type: document.getElementById('sale-disc-type').value, value: Math.max(0, Number(document.getElementById('sale-disc-val').value || 0)) }; persistCatalogConfigFast(`${saleEvent.name} active!`); };
+    window.clearSaleEvent = function() { saleEvent = { name: '', type: 'percent', value: 0 }; const inp = document.getElementById('sale-event-name'); if (inp) inp.value = ''; persistCatalogConfigFast("Sale cleared!"); };
+    window.applyGlobalDiscount = function(e) { e.preventDefault(); globalDiscount = { type: document.getElementById('global-disc-type').value, value: Math.max(0, Number(document.getElementById('global-disc-val').value || 0)) }; persistCatalogConfigFast("Global discount applied! 🏷️"); };
+    window.removeGlobalDiscount = function() { globalDiscount = { type: 'percent', value: 0 }; Object.keys(suitOverrides).forEach(k => { if (suitOverrides[k]) suitOverrides[k].discount = null; }); persistCatalogConfigFast("All discounts removed!"); };
 
     window.toggleSuitNewArrival = function(suitKey, defaultIsNew) {
       const cur = suitOverrides[suitKey] || {};
@@ -981,14 +752,11 @@
       persistCatalogConfigFast(!currentNew ? "New Arrival ON" : "New Arrival removed");
     };
 
-    // Toggle In-Stock / Sold Out Status
     window.toggleSuitSoldOut = function(suitKey, isCustom, currentSoldOut) {
       const nextSoldOut = !currentSoldOut;
       if (isCustom) {
         cloudDresses = cloudDresses.map(d => d.cloudId === suitKey ? { ...d, soldOut: nextSoldOut } : d);
-        renderSuitControls();
-        renderManageDresses();
-        window.showToast(nextSoldOut ? "Marked Sold Out" : "Marked In Stock ✓");
+        renderSuitControls(); renderManageDresses(); window.showToast(nextSoldOut ? "Marked Sold Out" : "Marked In Stock ✓");
         updateDoc(doc(db, "dresses", suitKey), { soldOut: nextSoldOut }).catch(() => {});
       } else {
         const cur = suitOverrides[suitKey] || {};
@@ -1001,9 +769,7 @@
       const nextPrice = Math.max(100, Number(currentPrice) + Number(delta));
       if (isCustom) {
         cloudDresses = cloudDresses.map(d => d.cloudId === suitKey ? { ...d, price: nextPrice } : d);
-        renderSuitControls();
-        renderManageDresses();
-        window.showToast(`Price: ${window.formatPKR(nextPrice)}`);
+        renderSuitControls(); renderManageDresses(); window.showToast(`Price: ${window.formatPKR(nextPrice)}`);
         updateDoc(doc(db, "dresses", suitKey), { price: nextPrice }).catch(() => {});
       } else {
         const cur = suitOverrides[suitKey] || {};
@@ -1013,10 +779,8 @@
     };
 
     window.setSuitDiscount = function(suitKey) {
-      const typeEl = document.getElementById(`suit-disc-type-${suitKey}`);
-      const valEl = document.getElementById(`suit-disc-val-${suitKey}`);
-      const val = Number(valEl?.value || 0);
-      const type = typeEl?.value || 'percent';
+      const val = Number(document.getElementById(`suit-disc-val-${suitKey}`)?.value || 0);
+      const type = document.getElementById(`suit-disc-type-${suitKey}`)?.value || 'percent';
       const cur = suitOverrides[suitKey] || {};
       suitOverrides[suitKey] = { ...cur, discount: val > 0 ? { type, value: val } : null };
       persistCatalogConfigFast("Suit discount saved!");
@@ -1033,72 +797,38 @@
       const price = Number(document.getElementById(`edit-price-${suitKey}`)?.value || 0);
       const category = document.getElementById(`edit-cat-${suitKey}`)?.value || 'girls';
       const embroidery = document.getElementById(`edit-emb-${suitKey}`)?.value.trim() || '';
-      const fileInput = document.getElementById(`edit-pic-${suitKey}`);
-      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
-
-      let newImgData = null;
-      if (file) {
-        newImgData = await compressImageFile(file, 900, 0.8);
-      }
+      const file = document.getElementById(`edit-pic-${suitKey}`)?.files?.[0] || null;
+      const newImgData = file ? await compressImageFile(file, 900, 0.8) : null;
 
       if (isCustom) {
-        const patch = { title, price, category, embroidery };
-        if (newImgData) patch.image = newImgData;
+        const patch = { title, price, category, embroidery, ...(newImgData ? { image: newImgData } : {}) };
         cloudDresses = cloudDresses.map(d => d.cloudId === suitKey ? { ...d, ...patch } : d);
-        renderSuitControls();
-        renderManageDresses();
-        window.showToast("Dress updated ✓");
+        renderSuitControls(); renderManageDresses(); window.showToast("Dress updated ✓");
         updateDoc(doc(db, "dresses", suitKey), patch).catch(() => {});
       } else {
-        const cur = suitOverrides[suitKey] || {};
-        suitOverrides[suitKey] = {
-          ...cur,
-          title,
-          price,
-          category,
-          embroidery,
-          ...(newImgData ? { image: newImgData } : {})
-        };
+        suitOverrides[suitKey] = { ...(suitOverrides[suitKey] || {}), title, price, category, embroidery, ...(newImgData ? { image: newImgData } : {}) };
         persistCatalogConfigFast("Dress updated ✓");
       }
     };
 
     window.deleteCloudDress = function(docId) {
       cloudDresses = cloudDresses.filter(d => d.cloudId !== docId);
-      renderSuitControls();
-      renderManageDresses();
-      window.showToast("Dress deleted!");
+      renderSuitControls(); renderManageDresses(); window.showToast("Dress deleted!");
       deleteDoc(doc(db, "dresses", docId)).catch(() => {});
     };
 
     function renderSuitControls() {
       const saleEl = document.getElementById('sale-event-status');
-      if (saleEl) {
-        if (saleEvent && saleEvent.name) {
-          const discPart = saleEvent.value > 0 ? ` (${saleEvent.value}${saleEvent.type === 'percent' ? '% Off' : ' Rs. Off'})` : '';
-          saleEl.textContent = `Active: ${saleEvent.name}${discPart}`;
-        } else {
-          saleEl.textContent = 'No Active Sale';
-        }
-      }
-
+      if (saleEl) saleEl.textContent = saleEvent && saleEvent.name ? `Active: ${saleEvent.name}${saleEvent.value > 0 ? ` (${saleEvent.value}${saleEvent.type === 'percent' ? '% Off' : ' Rs. Off'})` : ''}` : 'No Active Sale';
       const statusEl = document.getElementById('global-discount-status');
-      if (statusEl) {
-        statusEl.textContent = globalDiscount && globalDiscount.value > 0
-          ? `Active: ${globalDiscount.value}${globalDiscount.type === 'percent' ? '% Off' : ' Rs. Off'} All`
-          : 'No Global Discount';
-      }
+      if (statusEl) statusEl.textContent = globalDiscount && globalDiscount.value > 0 ? `Active: ${globalDiscount.value}${globalDiscount.type === 'percent' ? '% Off' : ' Rs. Off'} All` : 'No Global Discount';
 
       const listEl = document.getElementById('admin-suit-controls-list');
       if (!listEl) return;
-
-      const allSuits = getAllCombinedSuits();
-
-      listEl.innerHTML = allSuits.map(s => {
+      listEl.innerHTML = getAllCombinedSuits().map(s => {
         const ov = suitOverrides[s.key] || {};
         const isNewNow = ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew);
         const disc = ov.discount;
-
         return `
           <div class="bg-white dark:bg-[#241A1E] p-3.5 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -1118,74 +848,39 @@
                 </div>
               </div>
             </div>
-
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] font-bold text-[11px] hover:border-brand-maroon">
-                ${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}
-              </button>
-              <select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px] font-bold">
-                <option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option>
-                <option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option>
-              </select>
+              <button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] font-bold text-[11px] hover:border-brand-maroon">${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}</button>
+              <select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px] font-bold"><option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option><option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option></select>
               <input type="number" id="suit-disc-val-${s.key}" value="${disc?.value || ''}" min="0" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" />
               <button type="button" onclick="setSuitDiscount('${s.key}')" class="px-3 py-1.5 rounded-xl bg-brand-teal text-white font-bold text-[11px]">Save</button>
               ${disc ? `<button type="button" onclick="clearSuitDiscount('${s.key}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 font-bold text-[11px]">Clear</button>` : ''}
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
     function renderManageDresses() {
       const listEl = document.getElementById('admin-manage-dresses-list');
       if (!listEl) return;
-      const allSuits = getAllCombinedSuits();
-
-      listEl.innerHTML = allSuits.map(s => `
+      listEl.innerHTML = getAllCombinedSuits().map(s => `
         <div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col md:flex-row gap-4 items-start md:items-center">
           <div class="relative shrink-0">
             <img src="${s.image}" onerror="this.src='https://placehold.co/96x120/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#F5F2EC] border border-[#DFD7C8]" />
-            <span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">
-              ${s.soldOut ? 'Sold Out' : 'In Stock'}
-            </span>
+            <span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>
           </div>
-
           <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full">
-            <div>
-              <label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label>
-              <input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label>
-              <input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label>
-              <select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs">
-                <option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option>
-                <option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option>
-                <option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Change Picture</label>
-              <input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" />
-            </div>
-            <div class="sm:col-span-2 lg:col-span-4">
-              <label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label>
-              <input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-            </div>
+            <div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
+            <div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
+            <div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div>
+            <div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Change Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div>
+            <div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
           </div>
-
           <div class="flex flex-wrap md:flex-col gap-2 shrink-0">
             <button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs">💾 Save Edit</button>
-            <button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">
-              ${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}
-            </button>
+            <button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>
             ${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
     window.publishNewDress = async function(e) {
@@ -1203,57 +898,37 @@
 
       const compressedDataUrl = await compressImageFile(file, 900, 0.8);
       const tempId = 'temp-' + Date.now();
-      const dressPayload = {
-        title, price, category,
-        isNew: isNewChecked,
-        soldOut: false,
-        badge: isNewChecked ? "New Arrival" : "Stitched",
-        image: compressedDataUrl,
-        fabric, embroidery
-      };
+      const dressPayload = { title, price, category, isNew: isNewChecked, soldOut: false, badge: isNewChecked ? "New Arrival" : "Stitched", image: compressedDataUrl, fabric, embroidery };
 
       cloudDresses.unshift({ id: tempId, cloudId: tempId, ...dressPayload });
-      if (discVal > 0) {
-        suitOverrides[tempId] = { isNew: isNewChecked, discount: { type: discType, value: discVal } };
-        saveLocalCatalogConfig();
-      }
-      renderSuitControls();
-      renderManageDresses();
-      document.getElementById('admin-dress-form').reset();
+      if (discVal > 0) { suitOverrides[tempId] = { isNew: isNewChecked, discount: { type: discType, value: discVal } }; saveLocalCatalogConfig(); }
+      renderSuitControls(); renderManageDresses(); document.getElementById('admin-dress-form').reset();
       window.showToast("Dress added (compressed)! 👗");
 
       try {
         const docRef = await addDoc(collection(db, "dresses"), { ...dressPayload, createdAt: serverTimestamp() });
         cloudDresses = cloudDresses.map(d => d.cloudId === tempId ? { ...d, id: docRef.id, cloudId: docRef.id } : d);
         if (discVal > 0) {
-          suitOverrides[docRef.id] = suitOverrides[tempId];
-          delete suitOverrides[tempId];
+          suitOverrides[docRef.id] = suitOverrides[tempId]; delete suitOverrides[tempId];
           await setDoc(doc(db, "settings", "catalog_config"), { globalDiscount, suitOverrides, saleEvent, updatedAt: serverTimestamp() });
         }
-        renderSuitControls();
-        renderManageDresses();
+        renderSuitControls(); renderManageDresses();
       } catch (err) {}
     };
 
     window.updateAdminPassword = function(e) {
       e.preventDefault();
       const next = document.getElementById('pw-new').value.trim();
-      if (document.getElementById('pw-current').value !== currentAdminPassword || next !== document.getElementById('pw-confirm').value.trim()) {
-        return window.showToast("Password mismatch!");
-      }
+      if (document.getElementById('pw-current').value !== currentAdminPassword || next !== document.getElementById('pw-confirm').value.trim()) return window.showToast("Password mismatch!");
       currentAdminPassword = next;
       try { localStorage.setItem('ahinoor_admin_pw', next); } catch (e) {}
-      document.getElementById('admin-password-form').reset();
-      window.showToast("Password updated! 🔑");
+      document.getElementById('admin-password-form').reset(); window.showToast("Password updated! 🔑");
       setDoc(doc(db, "settings", "admin"), { password: next, updatedAt: serverTimestamp() }).catch(() => {});
     };
 
     async function syncCatalogConfigFromCloud() {
       loadLocalCatalogConfig();
-      try {
-        const snap = await getDocs(query(collection(db, "dresses"), orderBy("createdAt", "desc")));
-        cloudDresses = snap.docs.map(d => ({ id: d.id, cloudId: d.id, ...d.data() }));
-      } catch (e) {}
+      try { const snap = await getDocs(query(collection(db, "dresses"), orderBy("createdAt", "desc"))); cloudDresses = snap.docs.map(d => ({ id: d.id, cloudId: d.id, ...d.data() })); } catch (e) {}
       try {
         const discDoc = await getDoc(doc(db, "settings", "catalog_config"));
         if (discDoc.exists()) {
@@ -1264,9 +939,7 @@
           saveLocalCatalogConfig();
         }
       } catch (e) {}
-      renderSuitControls();
-      renderManageDresses();
-      renderAdminOrders();
+      renderSuitControls(); renderManageDresses(); renderAdminOrders();
     }
 
     window.refreshAllAdminData = function() {
@@ -1274,18 +947,14 @@
       cloudOrders.forEach(o => { if (o.orderCode) knownOrderCodes.add(o.orderCode); });
       cloudNotifications = getLocalNotifs();
       loadLocalCatalogConfig();
-      renderNotifications();
-      renderAdminOrders();
-      renderSuitControls();
-      renderManageDresses();
+      renderNotifications(); renderAdminOrders(); renderSuitControls(); renderManageDresses(); updateUndoRedoButtons();
       Promise.all([syncNotificationsFromCloud(), syncOrdersFromCloud(), syncCatalogConfigFromCloud()]).catch(() => {});
     };
 
     window.verifyAdminPassword = function(e) {
       e.preventDefault();
       unlockAudioContext();
-      const entered = document.getElementById('admin-password-input').value;
-      if (entered === currentAdminPassword) {
+      if (document.getElementById('admin-password-input').value === currentAdminPassword) {
         try { sessionStorage.setItem('ahinoor_admin_unlocked', 'true'); } catch (err) {}
         document.getElementById('admin-login-error').classList.add('hidden');
         showAdminWorkspace();
@@ -1307,8 +976,7 @@
       window.refreshAllAdminData();
       setInterval(() => {
         if (document.getElementById('admin-workspace-view') && !document.getElementById('admin-workspace-view').classList.contains('hidden')) {
-          syncOrdersFromCloud();
-          syncNotificationsFromCloud();
+          syncOrdersFromCloud(); syncNotificationsFromCloud();
         }
       }, 10000);
     }
@@ -1324,11 +992,7 @@
       requestAnimationFrame(() => {
         ['notifications', 'orders', 'discounts', 'manage', 'dress', 'password'].forEach(t => {
           const b = document.getElementById('admin-tab-' + t);
-          if (b) {
-            b.classList.toggle('bg-brand-maroon', t === tab);
-            b.classList.toggle('text-white', t === tab);
-            b.classList.toggle('bg-white', t !== tab);
-          }
+          if (b) { b.classList.toggle('bg-brand-maroon', t === tab); b.classList.toggle('text-white', t === tab); b.classList.toggle('bg-white', t !== tab); }
         });
         document.getElementById('admin-notifications-view').classList.toggle('hidden', tab !== 'notifications');
         document.getElementById('admin-orders-view').classList.toggle('hidden', tab !== 'orders');
@@ -1339,11 +1003,7 @@
       });
     };
 
-    try {
-      if (sessionStorage.getItem('ahinoor_admin_unlocked') === 'true') {
-        showAdminWorkspace();
-      }
-    } catch (e) {}
+    try { if (sessionStorage.getItem('ahinoor_admin_unlocked') === 'true') showAdminWorkspace(); } catch (e) {}
   </script>
 </body>
 </html>
