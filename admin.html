@@ -16,28 +16,15 @@
         extend: {
           colors: {
             brand: {
-              maroon: '#6A2338',
-              maroonDark: '#2E1119',
-              cream: '#F5F2EC',
-              sand: '#EBE6DC',
-              gold: '#9E7B3E',
-              charcoal: '#242021',
-              muted: '#6B6365',
-              teal: '#176B58'
+              maroon: '#6A2338', maroonDark: '#2E1119', cream: '#F5F2EC', sand: '#EBE6DC',
+              gold: '#9E7B3E', charcoal: '#242021', muted: '#6B6365', teal: '#176B58'
             }
           },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif']
-          }
+          fontFamily: { serif: ['"Playfair Display"', 'Georgia', 'serif'], sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
         }
       }
     };
-    try {
-      if (localStorage.getItem('ahinoor_theme') === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
-    } catch (e) {}
+    try { if (localStorage.getItem('ahinoor_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
   </script>
   <style>
     body { background-color: #F5F2EC; color: #242021; font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -73,10 +60,7 @@
     <div class="flex items-start justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="text-xl animate-bounce">🔔</span>
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#E5C687] block">NEW ORDER ALERT</span>
-          <h4 id="popup-order-title" class="font-bold text-sm text-white">Order #AHN-0000</h4>
-        </div>
+        <div><span class="text-[10px] font-extrabold uppercase tracking-widest text-[#E5C687] block">NEW ORDER ALERT</span><h4 id="popup-order-title" class="font-bold text-sm text-white">Order #AHN-0000</h4></div>
       </div>
       <button type="button" onclick="dismissStickyOrderPopup()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">✓ Seen</button>
     </div>
@@ -97,10 +81,7 @@
   <main id="admin-login-view" class="max-w-md mx-auto px-4 py-16">
     <div class="bg-white dark:bg-[#241A1E] rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] p-8 shadow-xl text-center space-y-5">
       <div class="w-14 h-14 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] flex items-center justify-center mx-auto text-2xl">🔒</div>
-      <div>
-        <h2 class="font-editorial text-2xl font-bold">Admin Login</h2>
-        <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Orders, Article Ad, Seasonal Theme, Discounts aur Dress Management ke liye password enter karein.</p>
-      </div>
+      <div><h2 class="font-editorial text-2xl font-bold">Admin Login</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Orders, Article Ad, Background Colours, UI Themes aur Dress Management ke liye password enter karein.</p></div>
       <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
         <input type="password" id="admin-password-input" required placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm text-center focus:outline-none focus:border-brand-maroon" />
         <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold">Galat password hai! Dobara try karein.</p>
@@ -112,11 +93,10 @@
   <main id="admin-workspace-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
     <div class="flex flex-wrap items-center gap-2 border-b border-[#DFD7C8] dark:border-[#3E2E33] pb-4">
       <button type="button" id="admin-tab-notifications" onclick="switchAdminTab('notifications')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-brand-maroon text-white transition inline-flex items-center gap-1.5">
-        <span>🔔 Notifications</span>
-        <span id="notif-unread-badge" class="bg-amber-400 text-brand-maroonDark px-2 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
+        <span>🔔 Notifications</span><span id="notif-unread-badge" class="bg-amber-400 text-brand-maroonDark px-2 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
       </button>
       <button type="button" id="admin-tab-orders" onclick="switchAdminTab('orders')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">📦 Orders &amp; Dispatch</button>
-      <button type="button" id="admin-tab-ad" onclick="switchAdminTab('ad')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">📢 Article Ad &amp; Season</button>
+      <button type="button" id="admin-tab-ad" onclick="switchAdminTab('ad')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">📢 Article Ad &amp; Themes</button>
       <button type="button" id="admin-tab-discounts" onclick="switchAdminTab('discounts')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">🏷️ Discounts &amp; Badges</button>
       <button type="button" id="admin-tab-manage" onclick="switchAdminTab('manage')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">🛠️ Manage</button>
       <button type="button" id="admin-tab-dress" onclick="switchAdminTab('dress')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">👗 Add New Dress</button>
@@ -125,10 +105,7 @@
 
     <section id="admin-notifications-view" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="font-editorial text-2xl font-bold">Order &amp; Cancellation Notifications</h2>
-          <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Naye orders aur customer ki taraf se cancel kiye gaye orders yahan alag show hote hain.</p>
-        </div>
+        <div><h2 class="font-editorial text-2xl font-bold">Order &amp; Cancellation Notifications</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Naye orders aur customer ki taraf se cancel kiye gaye orders yahan alag show hote hain.</p></div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="refreshAllAdminData()" class="px-3 py-1.5 rounded-xl bg-brand-teal/15 text-brand-teal dark:text-[#4ADE80] text-xs font-bold">↻ Refresh</button>
           <button type="button" onclick="markAllNotificationsRead()" class="px-3 py-1.5 rounded-xl bg-brand-maroon/10 text-brand-maroon dark:text-[#E5C687] text-xs font-bold">✓ Mark All Read</button>
@@ -150,9 +127,48 @@
       <div id="admin-orders-list" class="space-y-3 text-xs"><p class="text-brand-muted">Loading orders...</p></div>
     </section>
 
-    <!-- Tab: Article Spotlight Ad & Seasonal Background Theme -->
+    <!-- Tab: Article Ad, 7 Background Colours, 7 UI Themes & Seasonal Animation -->
     <section id="admin-ad-view" class="hidden space-y-6">
-      <!-- 1. Seasonal Background Animation Control -->
+      <!-- 7 Background Colours + 7 UI Look Themes -->
+      <div class="bg-white dark:bg-[#241A1E] p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-editorial text-2xl font-bold">🎨 Background Colours &amp; Storefront Themes</h2>
+            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">7 background colours aur 7 UI themes mein se jo marzi apply karein—live site par foran change hoga.</p>
+          </div>
+          <span id="visual-theme-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">Velvet Rose • Classic Editorial</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1.5">Select Background Colour (7 Options)</label>
+            <select id="admin-bg-color-select" onchange="saveVisualThemeSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
+              <option value="velvet-rose">1. Velvet Rose Mist (#FDF2F4)</option>
+              <option value="royal-gold">2. Royal Champagne Gold (#FDF8EC)</option>
+              <option value="emerald-garden">3. Emerald Garden (#EFFAF6)</option>
+              <option value="lavender-silk">4. Lavender Silk (#F6F3FD)</option>
+              <option value="peach-blossom">5. Peach Blossom (#FFF4EE)</option>
+              <option value="ice-frost">6. Ice Frost Blue (#F0F8FF)</option>
+              <option value="ivory-sand">7. Classic Ivory Sand (#F8F5EE)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1.5">Select Storefront UI Theme (7 Options)</label>
+            <select id="admin-ui-theme-select" onchange="saveVisualThemeSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
+              <option value="classic-editorial">1. Classic Editorial</option>
+              <option value="royal-gold">2. Royal Gold Frame</option>
+              <option value="soft-pastel">3. Soft Pastel Boutique</option>
+              <option value="bold-couture">4. Bold Maroon Couture</option>
+              <option value="minimal-crisp">5. Minimalist Crisp</option>
+              <option value="festive-glamour">6. Festive Glamour</option>
+              <option value="high-contrast">7. High-Contrast Comfort</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seasonal Background Animation Control -->
       <div class="bg-white dark:bg-[#241A1E] p-5 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -168,7 +184,7 @@
         </div>
       </div>
 
-      <!-- 2. Non-Disturbing Article Ad Control -->
+      <!-- Non-Disturbing Article Ad Control -->
       <div class="bg-white dark:bg-[#241A1E] p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -198,17 +214,8 @@
               <input type="text" id="ad-title" required placeholder="e.g., New Winter Launch: Rose Pink Daisy Co-ord" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Type</label>
-                <select id="ad-disc-type" class="w-full px-2.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
-                  <option value="percent">% Off</option>
-                  <option value="flat">Rs. Off</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount</label>
-                <input type="number" id="ad-disc-val" min="0" placeholder="15" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-              </div>
+              <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Type</label><select id="ad-disc-type" class="w-full px-2.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select></div>
+              <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount</label><input type="number" id="ad-disc-val" min="0" placeholder="15" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
             </div>
           </div>
 
@@ -228,20 +235,12 @@
     <section id="admin-discounts-view" class="hidden space-y-6">
       <div class="bg-white dark:bg-[#241A1E] p-5 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="font-editorial text-xl font-bold">Special Sale Event (11.11 / New Year / Custom Sale)</h2>
-            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Koi bhi sale ka naam (e.g., 11.11 Sale, New Year Sale) aur discount set karein ya Clear Sale se khatam karein.</p>
-          </div>
+          <div><h2 class="font-editorial text-xl font-bold">Special Sale Event (11.11 / New Year / Custom Sale)</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Koi bhi sale ka naam (e.g., 11.11 Sale, New Year Sale) aur discount set karein ya Clear Sale se khatam karein.</p></div>
           <span id="sale-event-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">No Active Sale</span>
         </div>
         <form onsubmit="applySaleEvent(event)" class="flex flex-wrap items-center gap-2.5 pt-1">
           <input type="text" id="sale-event-name" list="sale-presets" required placeholder="Sale Name (e.g., 11.11 Sale, New Year Sale)" class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-          <datalist id="sale-presets">
-            <option value="11.11 Sale"></option>
-            <option value="New Year Sale"></option>
-            <option value="Winter Clearance Sale"></option>
-            <option value="Weekend Flash Sale"></option>
-          </datalist>
+          <datalist id="sale-presets"><option value="11.11 Sale"></option><option value="New Year Sale"></option><option value="Winter Clearance Sale"></option><option value="Weekend Flash Sale"></option></datalist>
           <select id="sale-disc-type" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select>
           <input type="number" id="sale-disc-val" min="0" placeholder="Discount (optional)" class="w-36 px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
           <button type="submit" class="px-4 py-2 rounded-xl bg-brand-teal hover:bg-[#115243] text-white text-xs font-bold">Launch Sale</button>
@@ -251,10 +250,7 @@
 
       <div class="bg-white dark:bg-[#241A1E] p-5 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="font-editorial text-xl font-bold">Global Store Discount</h2>
-            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Poore catalog par discount lagayein ya aik click mein khatam karein.</p>
-          </div>
+          <div><h2 class="font-editorial text-xl font-bold">Global Store Discount</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Poore catalog par discount lagayein ya aik click mein khatam karein.</p></div>
           <span id="global-discount-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">No Global Discount</span>
         </div>
         <form onsubmit="applyGlobalDiscount(event)" class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -272,10 +268,7 @@
     </section>
 
     <section id="admin-manage-view" class="hidden space-y-4">
-      <div>
-        <h2 class="font-editorial text-2xl font-bold">Manage Dresses, Stock Status, Categories &amp; Pictures</h2>
-        <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Kisi bhi dress ko In-Stock/Sold-Out karein, category ya picture badlein (auto-compressed), ya title/price edit kar ke save karein.</p>
-      </div>
+      <div><h2 class="font-editorial text-2xl font-bold">Manage Dresses, Stock Status, Categories &amp; Pictures</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Kisi bhi dress ko In-Stock/Sold-Out karein, category ya picture badlein (auto-compressed), ya title/price edit kar ke save karein.</p></div>
       <div id="admin-manage-dresses-list" class="space-y-4 text-xs"></div>
     </section>
 
@@ -355,59 +348,38 @@
     let currentAdminPassword = "ahinoor2026";
     try { currentAdminPassword = localStorage.getItem('ahinoor_admin_pw') || "ahinoor2026"; } catch (e) {}
 
-    let cloudOrders = [];
-    let cloudNotifications = [];
-    let cloudDresses = [];
-    let suitOverrides = {};
-    let globalDiscount = { type: 'percent', value: 0 };
+    let cloudOrders = []; let cloudNotifications = []; let cloudDresses = [];
+    let suitOverrides = {}; let globalDiscount = { type: 'percent', value: 0 };
     let saleEvent = { name: '', type: 'percent', value: 0 };
     let spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
     let seasonMode = 'auto';
-    let knownOrderCodes = new Set();
-    let sharedAudioCtx = null;
-    let deletedUndoStack = [];
-    let deletedRedoStack = [];
+    let bgColorKey = 'velvet-rose';
+    let uiThemeKey = 'classic-editorial';
+    let knownOrderCodes = new Set(); let sharedAudioCtx = null;
+    let deletedUndoStack = []; let deletedRedoStack = [];
 
-    function getOrderGmail(order) {
-      return (order && (order.customerEmail || order.email || '')).trim();
-    }
+    function getOrderGmail(order) { return (order && (order.customerEmail || order.email || '')).trim(); }
 
     function formatOrderDateTime(order) {
       if (order && order.createdAt && typeof order.createdAt.toDate === 'function') {
-        const dt = order.createdAt.toDate();
-        return dt.toLocaleString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+        return order.createdAt.toDate().toLocaleString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
       }
-      if (order && order.createdAtStr) {
-        return order.timeStr ? `${order.createdAtStr}, ${order.timeStr}` : order.createdAtStr;
-      }
+      if (order && order.createdAtStr) return order.timeStr ? `${order.createdAtStr}, ${order.timeStr}` : order.createdAtStr;
       return new Date().toLocaleString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
     }
 
     function updateUndoRedoButtons() {
-      const pUndo = document.getElementById('panel-undo-btn');
-      const pRedo = document.getElementById('panel-redo-btn');
-      const tUndo = document.getElementById('toast-undo-btn');
-      const tRedo = document.getElementById('toast-redo-btn');
-      const bar = document.getElementById('undo-redo-toast-bar');
-      const msgEl = document.getElementById('undo-redo-msg');
+      const pUndo = document.getElementById('panel-undo-btn'); const pRedo = document.getElementById('panel-redo-btn');
+      const tUndo = document.getElementById('toast-undo-btn'); const tRedo = document.getElementById('toast-redo-btn');
+      const bar = document.getElementById('undo-redo-toast-bar'); const msgEl = document.getElementById('undo-redo-msg');
 
-      if (pUndo) pUndo.disabled = deletedUndoStack.length === 0;
-      if (pRedo) pRedo.disabled = deletedRedoStack.length === 0;
-      if (tUndo) tUndo.classList.toggle('hidden', deletedUndoStack.length === 0);
-      if (tRedo) tRedo.classList.toggle('hidden', deletedRedoStack.length === 0);
+      if (pUndo) pUndo.disabled = deletedUndoStack.length === 0; if (pRedo) pRedo.disabled = deletedRedoStack.length === 0;
+      if (tUndo) tUndo.classList.toggle('hidden', deletedUndoStack.length === 0); if (tRedo) tRedo.classList.toggle('hidden', deletedRedoStack.length === 0);
 
       if (bar && msgEl) {
-        if (deletedUndoStack.length > 0) {
-          const topDel = deletedUndoStack[deletedUndoStack.length - 1];
-          msgEl.textContent = `Deleted ${topDel.order.orderCode}`;
-          bar.classList.remove('hidden');
-        } else if (deletedRedoStack.length > 0) {
-          const topRedo = deletedRedoStack[deletedRedoStack.length - 1];
-          msgEl.textContent = `Restored ${topRedo.order.orderCode}`;
-          bar.classList.remove('hidden');
-        } else {
-          bar.classList.add('hidden');
-        }
+        if (deletedUndoStack.length > 0) { msgEl.textContent = `Deleted ${deletedUndoStack[deletedUndoStack.length - 1].order.orderCode}`; bar.classList.remove('hidden'); }
+        else if (deletedRedoStack.length > 0) { msgEl.textContent = `Restored ${deletedRedoStack[deletedRedoStack.length - 1].order.orderCode}`; bar.classList.remove('hidden'); }
+        else bar.classList.add('hidden');
       }
     }
 
@@ -415,35 +387,19 @@
 
     window.undoDeletedOrder = async function() {
       if (deletedUndoStack.length === 0) return;
-      const entry = deletedUndoStack.pop();
-      deletedRedoStack.push(entry);
-      const restoredOrder = { ...entry.order };
+      const entry = deletedUndoStack.pop(); deletedRedoStack.push(entry); const restoredOrder = { ...entry.order };
       cloudOrders = [restoredOrder, ...cloudOrders.filter(o => o.orderCode !== restoredOrder.orderCode)];
       saveLocalOrders([restoredOrder, ...getLocalOrders().filter(o => o.orderCode !== restoredOrder.orderCode)]);
-      renderAdminOrders();
-      updateUndoRedoButtons();
-      window.showToast(`↩️ Restored ${restoredOrder.orderCode}`);
-      try {
-        const { id, isCloud, ...cleanData } = restoredOrder;
-        await addDoc(collection(db, "orders"), { ...cleanData, createdAt: restoredOrder.createdAt || serverTimestamp() });
-      } catch (_) {}
+      renderAdminOrders(); updateUndoRedoButtons(); window.showToast(`↩️ Restored ${restoredOrder.orderCode}`);
+      try { const { id, isCloud, ...cleanData } = restoredOrder; await addDoc(collection(db, "orders"), { ...cleanData, createdAt: restoredOrder.createdAt || serverTimestamp() }); } catch (_) {}
     };
 
     window.redoDeletedOrder = async function() {
       if (deletedRedoStack.length === 0) return;
-      const entry = deletedRedoStack.pop();
-      deletedUndoStack.push(entry);
-      const target = entry.order;
-      cloudOrders = cloudOrders.filter(o => o.orderCode !== target.orderCode);
-      saveLocalOrders(getLocalOrders().filter(o => o.orderCode !== target.orderCode));
-      renderAdminOrders();
-      updateUndoRedoButtons();
-      window.showToast(`↪️ Re-deleted ${target.orderCode}`);
-      try {
-        const snap = await getDocs(collection(db, "orders"));
-        const matches = snap.docs.filter(d => d.data().orderCode === target.orderCode);
-        await Promise.all(matches.map(m => deleteDoc(doc(db, "orders", m.id))));
-      } catch (_) {}
+      const entry = deletedRedoStack.pop(); deletedUndoStack.push(entry); const target = entry.order;
+      cloudOrders = cloudOrders.filter(o => o.orderCode !== target.orderCode); saveLocalOrders(getLocalOrders().filter(o => o.orderCode !== target.orderCode));
+      renderAdminOrders(); updateUndoRedoButtons(); window.showToast(`↪️ Re-deleted ${target.orderCode}`);
+      try { const snap = await getDocs(collection(db, "orders")); await Promise.all(snap.docs.filter(d => d.data().orderCode === target.orderCode).map(m => deleteDoc(doc(db, "orders", m.id)))); } catch (_) {}
     };
 
     function compressImageFile(file, maxWidth = 900, quality = 0.8) {
@@ -452,15 +408,12 @@
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const canvas = document.createElement('canvas');
-            let w = img.width; let h = img.height;
+            const canvas = document.createElement('canvas'); let w = img.width; let h = img.height;
             if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
-          img.onerror = () => resolve(ev.target.result);
-          img.src = ev.target.result;
+          img.onerror = () => resolve(ev.target.result); img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
       });
@@ -468,8 +421,7 @@
 
     function unlockAudioContext() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return null;
         if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
         if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
         return sharedAudioCtx;
@@ -484,10 +436,8 @@
     window.toggleAdminTheme = () => { const isDark = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('ahinoor_theme', isDark ? 'dark' : 'light'); } catch (e) {} };
 
     window.playNewOrderTone = function(showFeedback = false) {
-      const ctx = unlockAudioContext();
-      if (!ctx) return;
-      if (ctx.state === 'suspended') ctx.resume().then(() => runChime(ctx)).catch(() => {});
-      else runChime(ctx);
+      const ctx = unlockAudioContext(); if (!ctx) return;
+      if (ctx.state === 'suspended') ctx.resume().then(() => runChime(ctx)).catch(() => {}); else runChime(ctx);
       if (showFeedback) window.showToast("🔊 Notification sound played");
     };
 
@@ -495,41 +445,34 @@
       try {
         const now = ctx.currentTime;
         [659.25, 880.0, 1046.5].forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(f, now + idx * 0.13);
+          const osc = ctx.createOscillator(); const gain = ctx.createGain();
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(f, now + idx * 0.13);
           gain.gain.setValueAtTime(0.001, now + idx * 0.13);
           gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.13 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.13 + 0.42);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + idx * 0.13); osc.stop(now + idx * 0.13 + 0.44);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(now + idx * 0.13); osc.stop(now + idx * 0.13 + 0.44);
         });
       } catch (_) {}
     }
 
     window.triggerStickyOrderPopup = function(order) {
       if (!order) return;
-      const popup = document.getElementById('sticky-order-popup');
-      const titleEl = document.getElementById('popup-order-title');
-      const descEl = document.getElementById('popup-order-desc');
-      if (!popup || !titleEl || !descEl) return;
-      titleEl.textContent = `New Order #${order.orderCode}`;
-      descEl.textContent = `${order.customerName} (${order.phone}) — ${(order.items || []).map(i => `${i.title} x${i.qty || 1}`).join(', ')}`;
-      popup.classList.remove('hidden');
-      window.playNewOrderTone(false);
+      const popup = document.getElementById('sticky-order-popup'); if (!popup) return;
+      document.getElementById('popup-order-title').textContent = `New Order #${order.orderCode}`;
+      document.getElementById('popup-order-desc').textContent = `${order.customerName} (${order.phone}) — ${(order.items || []).map(i => `${i.title} x${i.qty || 1}`).join(', ')}`;
+      popup.classList.remove('hidden'); window.playNewOrderTone(false);
     };
 
-    window.dismissStickyOrderPopup = function() { const popup = document.getElementById('sticky-order-popup'); if (popup) popup.classList.add('hidden'); };
-    window.openOrdersFromPopup = function() { window.dismissStickyOrderPopup(); switchAdminTab('orders'); };
+    window.dismissStickyOrderPopup = () => { const popup = document.getElementById('sticky-order-popup'); if (popup) popup.classList.add('hidden'); };
+    window.openOrdersFromPopup = () => { window.dismissStickyOrderPopup(); switchAdminTab('orders'); };
 
     function resolveItemImage(item) {
       let src = item && item.image ? String(item.image) : '';
       if (!src && item && item.title) {
-        const matchedBase = BASE_SUITS.find(s => item.title.toLowerCase().includes(s.title.toLowerCase()) || s.title.toLowerCase().includes(item.title.toLowerCase()));
-        if (matchedBase) src = matchedBase.image;
-        const matchedCloud = cloudDresses.find(d => d.title === item.title);
-        if (matchedCloud && matchedCloud.image) src = matchedCloud.image;
+        const mb = BASE_SUITS.find(s => item.title.toLowerCase().includes(s.title.toLowerCase()) || s.title.toLowerCase().includes(item.title.toLowerCase()));
+        if (mb) src = mb.image;
+        const mc = cloudDresses.find(d => d.title === item.title);
+        if (mc && mc.image) src = mc.image;
       }
       if (!src) src = '../1000827972.jpg';
       if (!src.startsWith('data:') && !src.startsWith('http') && !src.startsWith('../')) src = '../' + src;
@@ -542,28 +485,24 @@
       return '../' + src;
     }
 
-    function stripAdminPrefixImg(src) {
-      if (!src) return '1000827972.jpg';
-      return src.startsWith('../') ? src.slice(3) : src;
-    }
-
+    function stripAdminPrefixImg(src) { return !src ? '1000827972.jpg' : (src.startsWith('../') ? src.slice(3) : src); }
     function getLocalOrders() { try { return JSON.parse(localStorage.getItem('ahinoor_local_orders') || '[]'); } catch (e) { return []; } }
     function saveLocalOrders(list) { try { localStorage.setItem('ahinoor_local_orders', JSON.stringify(list)); } catch (e) {} }
     function getLocalNotifs() { try { return JSON.parse(localStorage.getItem('ahinoor_admin_notifs') || '[]'); } catch (e) { return []; } }
     function saveLocalNotifs(list) { try { localStorage.setItem('ahinoor_admin_notifs', JSON.stringify(list)); } catch (e) {} }
+
     function loadLocalCatalogConfig() {
       try {
         suitOverrides = JSON.parse(localStorage.getItem('ahinoor_suit_overrides') || '{}');
-        const gd = JSON.parse(localStorage.getItem('ahinoor_global_discount') || 'null');
-        if (gd) globalDiscount = gd;
-        const se = JSON.parse(localStorage.getItem('ahinoor_sale_event') || 'null');
-        if (se) saleEvent = se;
-        const sp = JSON.parse(localStorage.getItem('ahinoor_spotlight_ad') || 'null');
-        if (sp) spotlightAd = sp;
-        const sm = localStorage.getItem('ahinoor_season_mode');
-        if (sm) seasonMode = sm;
+        const gd = JSON.parse(localStorage.getItem('ahinoor_global_discount') || 'null'); if (gd) globalDiscount = gd;
+        const se = JSON.parse(localStorage.getItem('ahinoor_sale_event') || 'null'); if (se) saleEvent = se;
+        const sp = JSON.parse(localStorage.getItem('ahinoor_spotlight_ad') || 'null'); if (sp) spotlightAd = sp;
+        const sm = localStorage.getItem('ahinoor_season_mode'); if (sm) seasonMode = sm;
+        const bgK = localStorage.getItem('ahinoor_bg_color_key'); if (bgK) bgColorKey = bgK;
+        const uiK = localStorage.getItem('ahinoor_ui_theme_key'); if (uiK) uiThemeKey = uiK;
       } catch (e) {}
     }
+
     function saveLocalCatalogConfig() {
       try {
         localStorage.setItem('ahinoor_suit_overrides', JSON.stringify(suitOverrides));
@@ -571,14 +510,16 @@
         localStorage.setItem('ahinoor_sale_event', JSON.stringify(saleEvent));
         localStorage.setItem('ahinoor_spotlight_ad', JSON.stringify(spotlightAd));
         localStorage.setItem('ahinoor_season_mode', seasonMode);
+        localStorage.setItem('ahinoor_bg_color_key', bgColorKey);
+        localStorage.setItem('ahinoor_ui_theme_key', uiThemeKey);
       } catch (e) {}
     }
 
     function formatWhatsAppPhone(rawPhone) {
-      let digits = String(rawPhone || '').replace(/\D/g, '');
-      if (digits.startsWith('03')) digits = '92' + digits.slice(1);
-      else if (digits.startsWith('3') && digits.length === 10) digits = '92' + digits;
-      return digits;
+      let d = String(rawPhone || '').replace(/\D/g, '');
+      if (d.startsWith('03')) d = '92' + d.slice(1);
+      else if (d.startsWith('3') && d.length === 10) d = '92' + d;
+      return d;
     }
 
     function getStatusBadge(status) {
@@ -591,50 +532,22 @@
     window.exportOrdersToExcel = function() {
       if (!cloudOrders || cloudOrders.length === 0) return window.showToast("Export karne ke liye koi order maujood nahi hai.");
       const headers = ["Order ID", "Date & Time", "Customer Name", "Gmail Address", "Phone Number", "Delivery Address / Notes", "Ordered Items", "Total Price (PKR)", "PostEx Tracking ID", "Advance Status", "Status"];
-      const escapeCsv = (val) => `"${String(val ?? '').replace(/\r?\n|\r/g, ' ').replace(/"/g, '""')}"`;
-      const rows = cloudOrders.map(o => [
-        o.orderCode || '', formatOrderDateTime(o), o.customerName || '', getOrderGmail(o), o.phone || '',
-        o.address || '', (o.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(' | '),
-        o.total || 0, o.postexTrackingId || 'Not Assigned',
-        o.advanceReceived ? 'Advance Received' : (o.orderType === 'Custom Naap' ? 'Awaiting Advance' : 'COD'),
-        o.status || 'Pending'
-      ].map(escapeCsv).join(','));
-
-      const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url; link.download = `Ahinoor_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(link); link.click(); document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      window.showToast("Excel file (.csv) downloaded! 📊");
+      const esc = (v) => `"${String(v ?? '').replace(/\r?\n|\r/g, ' ').replace(/"/g, '""')}"`;
+      const rows = cloudOrders.map(o => [o.orderCode || '', formatOrderDateTime(o), o.customerName || '', getOrderGmail(o), o.phone || '', o.address || '', (o.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(' | '), o.total || 0, o.postexTrackingId || 'Not Assigned', o.advanceReceived ? 'Advance Received' : (o.orderType === 'Custom Naap' ? 'Awaiting Advance' : 'COD'), o.status || 'Pending'].map(esc).join(','));
+      const blob = new Blob(["\uFEFF" + [headers.map(esc).join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Ahinoor_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); window.showToast("Excel file (.csv) downloaded! 📊");
     };
 
     function renderNotifications() {
-      const listEl = document.getElementById('admin-notifications-list');
-      const badgeEl = document.getElementById('notif-unread-badge');
-      const unreadCount = cloudNotifications.filter(n => !n.read).length;
-      if (badgeEl) badgeEl.textContent = unreadCount;
+      const listEl = document.getElementById('admin-notifications-list'); const badgeEl = document.getElementById('notif-unread-badge');
+      if (badgeEl) badgeEl.textContent = cloudNotifications.filter(n => !n.read).length;
       if (!listEl) return;
-      if (cloudNotifications.length === 0) {
-        listEl.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Abhi tak koi notification nahi hai.</div>`;
-        return;
-      }
+      if (cloudNotifications.length === 0) { listEl.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Abhi tak koi notification nahi hai.</div>`; return; }
       listEl.innerHTML = cloudNotifications.map(n => {
         const isCancel = n.type === 'cancelled_order';
         const tag = isCancel ? `<span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold text-[10px] uppercase">❌ Order Cancelled</span>` : `<span class="px-2.5 py-0.5 rounded-full bg-[#176B58] text-white font-bold text-[10px] uppercase">🛍️ New Order</span>`;
-        return `
-          <div class="p-4 rounded-2xl border transition flex flex-wrap items-center justify-between gap-3 ${n.read ? 'bg-white/70 dark:bg-[#241A1E]/70 border-[#DFD7C8] dark:border-[#3E2E33]' : 'bg-white dark:bg-[#241A1E] border-brand-maroon shadow-sm'}">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">${tag}<span class="font-bold text-brand-maroon dark:text-[#E5C687]">${n.orderCode || ''}</span>${n.timeStr ? `<span class="text-[10px] text-brand-muted dark:text-[#B5A8A3]">• ${n.timeStr}</span>` : ''}${!n.read ? `<span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>` : ''}</div>
-              <p class="font-semibold text-brand-charcoal dark:text-[#F3EFEA]">${n.message}</p>
-              <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Customer: ${n.customerName || ''} • ${n.phone || ''}</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="openOrderFromNotification('${n.id}', '${n.orderCode}')" class="px-3 py-1.5 rounded-xl bg-brand-maroon text-white font-bold text-[11px]">View Order</button>
-              <button type="button" onclick="deleteNotification('${n.id}')" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-brand-muted hover:text-red-600 font-bold text-[11px]">✕</button>
-            </div>
-          </div>`;
+        return `<div class="p-4 rounded-2xl border transition flex flex-wrap items-center justify-between gap-3 ${n.read ? 'bg-white/70 dark:bg-[#241A1E]/70 border-[#DFD7C8] dark:border-[#3E2E33]' : 'bg-white dark:bg-[#241A1E] border-brand-maroon shadow-sm'}"><div class="space-y-1"><div class="flex items-center gap-2">${tag}<span class="font-bold text-brand-maroon dark:text-[#E5C687]">${n.orderCode || ''}</span>${n.timeStr ? `<span class="text-[10px] text-brand-muted dark:text-[#B5A8A3]">• ${n.timeStr}</span>` : ''}${!n.read ? `<span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>` : ''}</div><p class="font-semibold text-brand-charcoal dark:text-[#F3EFEA]">${n.message}</p><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Customer: ${n.customerName || ''} • ${n.phone || ''}</p></div><div class="flex items-center gap-2"><button type="button" onclick="openOrderFromNotification('${n.id}', '${n.orderCode}')" class="px-3 py-1.5 rounded-xl bg-brand-maroon text-white font-bold text-[11px]">View Order</button><button type="button" onclick="deleteNotification('${n.id}')" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-brand-muted hover:text-red-600 font-bold text-[11px]">✕</button></div></div>`;
       }).join('');
     }
 
@@ -644,9 +557,7 @@
         const snap = await getDocs(query(collection(db, "admin_notifications"), orderBy("createdAt", "desc")));
         const remoteNotifs = snap.docs.map(d => {
           const data = d.data();
-          const tStr = data.createdAt && typeof data.createdAt.toDate === 'function'
-            ? data.createdAt.toDate().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true })
-            : (data.timeStr || '');
+          const tStr = data.createdAt && typeof data.createdAt.toDate === 'function' ? data.createdAt.toDate().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : (data.timeStr || '');
           return { id: d.id, isCloud: true, ...data, timeStr: tStr };
         });
         const remoteKeys = new Set(remoteNotifs.map(n => `${n.type}-${n.orderCode}`));
@@ -676,18 +587,12 @@
     };
 
     function renderAdminOrders() {
-      const container = document.getElementById('admin-orders-list');
-      if (!container) return;
-      if (cloudOrders.length === 0) {
-        container.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Abhi tak koi order book nahi hua.</div>`;
-        return;
-      }
+      const container = document.getElementById('admin-orders-list'); if (!container) return;
+      if (cloudOrders.length === 0) { container.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Abhi tak koi order book nahi hua.</div>`; return; }
 
       container.innerHTML = cloudOrders.map(o => {
-        const isCancelled = o.status === 'Cancelled';
-        const isCustomOrder = o.orderType === 'Custom Naap';
-        const dtLabel = formatOrderDateTime(o);
-        const gmailAddr = getOrderGmail(o);
+        const isCancelled = o.status === 'Cancelled'; const isCustomOrder = o.orderType === 'Custom Naap';
+        const dtLabel = formatOrderDateTime(o); const gmailAddr = getOrderGmail(o);
         const advanceBadge = o.advanceReceived ? `<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 font-bold text-[10px] uppercase">💰 Advance Received</span>` : (isCustomOrder ? `<span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300 font-bold text-[10px] uppercase">Custom Naap</span>` : '');
 
         const topControls = isCancelled
@@ -700,48 +605,16 @@
 
         const dispatchBar = isCancelled
           ? `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] text-red-600 dark:text-red-400 font-semibold">This order was cancelled. Dispatch, Notify, Delivered &amp; Print Slip actions are hidden.</div>`
-          : `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <input type="text" id="postex-input-${o.id}" value="${o.postexTrackingId || ''}" placeholder="PostEx Tracking ID likhein..." class="flex-1 px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-              <button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">🚚 Mark Dispatched</button>
-              <button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">📲 Notify Customer</button>
-              <button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs transition">✓ Delivered</button>
-            </div>`;
+          : `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex flex-col sm:flex-row items-stretch sm:items-center gap-2"><input type="text" id="postex-input-${o.id}" value="${o.postexTrackingId || ''}" placeholder="PostEx Tracking ID likhein..." class="flex-1 px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /><button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">🚚 Mark Dispatched</button><button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">📲 Notify Customer</button><button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs transition">✓ Delivered</button></div>`;
 
-        const itemsWithPics = (o.items || []).map(it => {
-          const imgSrc = resolveItemImage(it);
-          return `<div class="flex items-center gap-3 bg-[#F5F2EC] dark:bg-[#241A1E] p-2 rounded-xl border border-[#EFECE4] dark:border-[#3E2E33]">
-            <img src="${imgSrc}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" />
-            <div class="min-w-0 flex-1">
-              <p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p>
-              <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Size: ${it.size || 'Custom'} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p>
-            </div>
-          </div>`;
-        }).join('');
+        const itemsWithPics = (o.items || []).map(it => `<div class="flex items-center gap-3 bg-[#F5F2EC] dark:bg-[#241A1E] p-2 rounded-xl border border-[#EFECE4] dark:border-[#3E2E33]"><img src="${resolveItemImage(it)}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" /><div class="min-w-0 flex-1"><p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Size: ${it.size || 'Custom'} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p></div></div>`).join('');
 
-        return `
-          <div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]">${o.orderCode}</span>
-                <span class="mx-1.5 text-brand-muted">•</span>
-                <span class="font-bold">${o.customerName}</span>
-                <span class="text-brand-muted dark:text-[#B5A8A3]">(${o.phone})</span>
-                ${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}
-                <span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5">${topControls}</div>
-            </div>
-            <p class="text-brand-muted dark:text-[#B5A8A3]"><strong>Address / Notes:</strong> ${o.address}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>
-            ${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#E5C687]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}
-            ${dispatchBar}
-          </div>`;
+        return `<div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]">${o.orderCode}</span><span class="mx-1.5 text-brand-muted">•</span><span class="font-bold">${o.customerName}</span><span class="text-brand-muted dark:text-[#B5A8A3]">(${o.phone})</span>${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}<span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span></div><div class="flex flex-wrap items-center gap-1.5">${topControls}</div></div><p class="text-brand-muted dark:text-[#B5A8A3]"><strong>Address / Notes:</strong> ${o.address}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#E5C687]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}${dispatchBar}</div>`;
       }).join('');
     }
 
     async function syncOrdersFromCloud() {
-      const localList = getLocalOrders();
-      let combined = [];
+      const localList = getLocalOrders(); let combined = [];
       try {
         const snap = await getDocs(query(collection(db, "orders"), orderBy("createdAt", "desc")));
         const remoteOrders = snap.docs.map(d => ({ id: d.id, isCloud: true, ...d.data() }));
@@ -754,8 +627,7 @@
         if (brandNew) window.triggerStickyOrderPopup(brandNew);
       }
       combined.forEach(o => { if (o.orderCode) knownOrderCodes.add(o.orderCode); });
-      cloudOrders = combined;
-      renderAdminOrders();
+      cloudOrders = combined; renderAdminOrders();
     }
 
     function updateOrderLocalAndCloud(docId, patch) {
@@ -766,56 +638,32 @@
       if (target && target.isCloud) updateDoc(doc(db, "orders", docId), patch).catch(() => {});
     }
 
-    window.toggleOrderAdvance = function(docId) {
-      const target = cloudOrders.find(o => o.id === docId);
-      if (!target) return;
-      const nextVal = !target.advanceReceived;
-      updateOrderLocalAndCloud(docId, { advanceReceived: nextVal });
-      window.showToast(nextVal ? "Advance marked received 💰" : "Advance status cleared");
-    };
-
-    window.markOrderDispatched = function(docId) {
-      const trackInput = document.getElementById(`postex-input-${docId}`);
-      const trackingId = trackInput ? trackInput.value.trim() : '';
-      if (!trackingId) return window.showToast("PostEx ID likhein!");
-      updateOrderLocalAndCloud(docId, { status: 'Dispatched', postexTrackingId: trackingId });
-      window.showToast("Dispatched 🚚");
-    };
-
+    window.toggleOrderAdvance = function(docId) { const t = cloudOrders.find(o => o.id === docId); if (!t) return; const nextVal = !t.advanceReceived; updateOrderLocalAndCloud(docId, { advanceReceived: nextVal }); window.showToast(nextVal ? "Advance marked received 💰" : "Advance status cleared"); };
+    window.markOrderDispatched = function(docId) { const tid = document.getElementById(`postex-input-${docId}`)?.value.trim() || ''; if (!tid) return window.showToast("PostEx ID likhein!"); updateOrderLocalAndCloud(docId, { status: 'Dispatched', postexTrackingId: tid }); window.showToast("Dispatched 🚚"); };
     window.markOrderDelivered = function(docId) { updateOrderLocalAndCloud(docId, { status: 'Delivered' }); window.showToast("Delivered ✓"); };
     window.adminCancelOrder = function(docId) { updateOrderLocalAndCloud(docId, { status: 'Cancelled' }); window.showToast("Cancelled ❌"); };
 
     window.adminDeleteOrder = function(docId) {
-      const target = cloudOrders.find(o => o.id === docId);
-      if (!target) return;
-      deletedUndoStack.push({ order: { ...target } });
-      deletedRedoStack = [];
-      updateUndoRedoButtons();
-      cloudOrders = cloudOrders.filter(o => o.id !== docId);
-      saveLocalOrders(getLocalOrders().filter(o => o.id !== docId && o.orderCode !== target.orderCode));
-      renderAdminOrders();
-      window.showToast("Deleted (Undo available) 🗑️");
+      const target = cloudOrders.find(o => o.id === docId); if (!target) return;
+      deletedUndoStack.push({ order: { ...target } }); deletedRedoStack = []; updateUndoRedoButtons();
+      cloudOrders = cloudOrders.filter(o => o.id !== docId); saveLocalOrders(getLocalOrders().filter(o => o.id !== docId && o.orderCode !== target.orderCode));
+      renderAdminOrders(); window.showToast("Deleted (Undo available) 🗑️");
       if (target.isCloud) deleteDoc(doc(db, "orders", docId)).catch(() => {});
     };
 
     window.notifyCustomerDispatch = function(docId) {
-      const order = cloudOrders.find(o => o.id === docId);
-      if (!order) return;
-      const waPhone = formatWhatsAppPhone(order.phone);
-      const itemsSummary = (order.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(', ');
+      const order = cloudOrders.find(o => o.id === docId); if (!order) return;
+      const waPhone = formatWhatsAppPhone(order.phone); const itemsSummary = (order.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(', ');
       const trackingLine = order.postexTrackingId ? `*PostEx Tracking ID:* ${order.postexTrackingId}\nTrack Parcel: https://postex.pk/tracking?trackingNumber=${encodeURIComponent(order.postexTrackingId)}` : `*Status:* Dispatched`;
       const msg = [`Assalam-o-Alaikum *${order.customerName}*! 🌸`, `Aapka *AHINOOR* order dispatch kar diya gaya hai! 🚚`, `-------------------------`, `*Order ID:* ${order.orderCode}`, `*Items:* ${itemsSummary}`, order.total ? `*COD Amount:* ${window.formatPKR(order.total)} (Free Delivery)` : `*Delivery:* Free Delivery`, trackingLine, `-------------------------`, `Track on our website: https://ahinoor.online`, `Shukriya! — *AHINOOR Clothing*`].join('\n');
       window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
     window.printOrderSlip = function(docId) {
-      const order = cloudOrders.find(o => o.id === docId);
-      if (!order || order.status === 'Cancelled') return;
-      const dtLabel = formatOrderDateTime(order);
-      const gmailAddr = getOrderGmail(order);
-      const itemsHtml = (order.items || []).map((it, idx) => `<tr><td style="padding:8px; border:1px solid #ddd;">${idx + 1}</td><td style="padding:8px; border:1px solid #ddd;"><img src="${resolveItemImage(it)}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td><td style="padding:8px; border:1px solid #ddd;"><strong>${it.title}</strong></td><td style="padding:8px; border:1px solid #ddd;">${it.size || 'Custom'}</td><td style="padding:8px; border:1px solid #ddd; text-align:center;">${it.qty || 1}</td><td style="padding:8px; border:1px solid #ddd; text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td></tr>`).join('');
-      const printWin = window.open('', '_blank', 'width=800,height=700');
-      if (!printWin) return window.showToast("Allow pop-ups to print.");
+      const order = cloudOrders.find(o => o.id === docId); if (!order || order.status === 'Cancelled') return;
+      const dtLabel = formatOrderDateTime(order); const gmailAddr = getOrderGmail(order);
+      const itemsHtml = (order.items || []).map((it, idx) => `<tr><td style="padding:8px;border:1px solid #ddd;">${idx + 1}</td><td style="padding:8px;border:1px solid #ddd;"><img src="${resolveItemImage(it)}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td><td style="padding:8px;border:1px solid #ddd;"><strong>${it.title}</strong></td><td style="padding:8px;border:1px solid #ddd;">${it.size || 'Custom'}</td><td style="padding:8px;border:1px solid #ddd;text-align:center;">${it.qty || 1}</td><td style="padding:8px;border:1px solid #ddd;text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td></tr>`).join('');
+      const printWin = window.open('', '_blank', 'width=800,height=700'); if (!printWin) return window.showToast("Allow pop-ups to print.");
       printWin.document.write(`<!DOCTYPE html><html><head><title>Packing Slip - ${order.orderCode}</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #6A2338;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#6A2338;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#6A2338;">${order.orderCode}</strong><br><small>${dtLabel}</small></div></div><p><strong>Ship To:</strong> ${order.customerName} (${order.phone})${gmailAddr ? `<br><strong>Gmail:</strong> ${gmailAddr}` : ''}<br><strong>Address:</strong> ${order.address}<br><strong>PostEx Tracking ID:</strong> ${order.postexTrackingId || 'Pending'}</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#6A2338;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>${itemsHtml}</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#f3ecee;border:1px solid #6A2338;">FREE DELIVERY | Total COD: ${order.total ? window.formatPKR(order.total) : 'Custom Quote'}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
       printWin.document.close();
     };
@@ -831,33 +679,25 @@
     }
 
     function persistCatalogConfigFast(toastMsg) {
-      saveLocalCatalogConfig();
-      renderAdAndSeasonTab();
-      renderSuitControls();
-      renderManageDresses();
+      saveLocalCatalogConfig(); renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses();
       if (toastMsg) window.showToast(toastMsg);
       setDoc(doc(db, "settings", "catalog_config"), {
-        globalDiscount,
-        suitOverrides,
-        saleEvent,
-        spotlightAd,
-        seasonMode,
-        updatedAt: serverTimestamp()
+        globalDiscount, suitOverrides, saleEvent, spotlightAd, seasonMode, bgColorKey, uiThemeKey, updatedAt: serverTimestamp()
       }).catch(() => {});
     }
 
-    // Seasonal Mode & Spotlight Article Ad Controls
-    window.setSeasonThemeMode = function(mode) {
-      seasonMode = mode;
-      persistCatalogConfigFast(`Season background: ${mode.toUpperCase()}`);
+    window.saveVisualThemeSettings = function() {
+      bgColorKey = document.getElementById('admin-bg-color-select')?.value || 'velvet-rose';
+      uiThemeKey = document.getElementById('admin-ui-theme-select')?.value || 'classic-editorial';
+      persistCatalogConfigFast("Storefront background & theme updated ✓");
     };
+
+    window.setSeasonThemeMode = function(mode) { seasonMode = mode; persistCatalogConfigFast(`Season background: ${mode.toUpperCase()}`); };
 
     window.prefillSpotlightFromSuit = function(suitKey) {
       if (!suitKey) return;
-      const found = getAllCombinedSuits().find(s => String(s.key) === String(suitKey));
-      if (!found) return;
-      const titleEl = document.getElementById('ad-title');
-      const descEl = document.getElementById('ad-desc');
+      const found = getAllCombinedSuits().find(s => String(s.key) === String(suitKey)); if (!found) return;
+      const titleEl = document.getElementById('ad-title'); const descEl = document.getElementById('ad-desc');
       if (titleEl && !titleEl.value) titleEl.value = `Special Article: ${found.title}`;
       if (descEl && !descEl.value) descEl.value = found.embroidery || 'Limited-time offer with 100% Free Delivery across Pakistan';
     };
@@ -872,62 +712,41 @@
       const file = document.getElementById('ad-custom-pic')?.files?.[0] || null;
 
       let adImage = '';
-      if (file) {
-        adImage = await compressImageFile(file, 800, 0.8);
-      } else if (articleKey) {
-        const found = getAllCombinedSuits().find(s => String(s.key) === String(articleKey));
-        adImage = found ? stripAdminPrefixImg(found.image) : '1000827972.jpg';
-      } else {
-        adImage = spotlightAd.image || '1000827972.jpg';
-      }
+      if (file) adImage = await compressImageFile(file, 800, 0.8);
+      else if (articleKey) { const found = getAllCombinedSuits().find(s => String(s.key) === String(articleKey)); adImage = found ? stripAdminPrefixImg(found.image) : '1000827972.jpg'; }
+      else adImage = spotlightAd.image || '1000827972.jpg';
 
-      spotlightAd = {
-        active: true,
-        articleKey,
-        title,
-        desc,
-        image: adImage,
-        discType,
-        discVal
-      };
-
-      const fileInp = document.getElementById('ad-custom-pic');
-      if (fileInp) fileInp.value = '';
+      spotlightAd = { active: true, articleKey, title, desc, image: adImage, discType, discVal };
+      const fileInp = document.getElementById('ad-custom-pic'); if (fileInp) fileInp.value = '';
       persistCatalogConfigFast("Article Ad is now LIVE on Storefront! 📢");
     };
 
     window.clearSpotlightAd = function() {
       spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
-      const tEl = document.getElementById('ad-title'); if (tEl) tEl.value = '';
-      const dEl = document.getElementById('ad-desc'); if (dEl) dEl.value = '';
-      const vEl = document.getElementById('ad-disc-val'); if (vEl) vEl.value = '';
+      ['ad-title', 'ad-desc', 'ad-disc-val'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
       persistCatalogConfigFast("Article Ad stopped!");
     };
 
     function renderAdAndSeasonTab() {
-      const seasonPill = document.getElementById('season-status-pill');
-      if (seasonPill) {
-        seasonPill.textContent = `Active Mode: ${String(seasonMode || 'auto').toUpperCase()}`;
-      }
+      const bgSel = document.getElementById('admin-bg-color-select'); if (bgSel) bgSel.value = bgColorKey || 'velvet-rose';
+      const uiSel = document.getElementById('admin-ui-theme-select'); if (uiSel) uiSel.value = uiThemeKey || 'classic-editorial';
+      const vtStatus = document.getElementById('visual-theme-status');
+      if (vtStatus) vtStatus.textContent = `${bgColorKey} • ${uiThemeKey}`;
 
-      const adStatus = document.getElementById('spotlight-ad-status');
-      if (adStatus) {
-        adStatus.textContent = (spotlightAd && spotlightAd.active) ? `LIVE: ${spotlightAd.title}` : 'No Active Ad';
-      }
+      const seasonPill = document.getElementById('season-status-pill'); if (seasonPill) seasonPill.textContent = `Active Mode: ${String(seasonMode || 'auto').toUpperCase()}`;
+      const adStatus = document.getElementById('spotlight-ad-status'); if (adStatus) adStatus.textContent = (spotlightAd && spotlightAd.active) ? `LIVE: ${spotlightAd.title}` : 'No Active Ad';
 
       const sel = document.getElementById('ad-article-select');
       if (sel) {
-        const allSuits = getAllCombinedSuits();
-        sel.innerHTML = `<option value="">-- Choose Article --</option>` +
-          allSuits.map(s => `<option value="${s.key}">${s.title} (${window.formatPKR(s.price)})</option>`).join('');
+        sel.innerHTML = `<option value="">-- Choose Article --</option>` + getAllCombinedSuits().map(s => `<option value="${s.key}">${s.title} (${window.formatPKR(s.price)})</option>`).join('');
         if (spotlightAd && spotlightAd.articleKey) sel.value = spotlightAd.articleKey;
       }
 
       if (spotlightAd && spotlightAd.active) {
-        const tEl = document.getElementById('ad-title'); if (tEl && !tEl.value) tEl.value = spotlightAd.title || '';
-        const dEl = document.getElementById('ad-desc'); if (dEl && !dEl.value) dEl.value = spotlightAd.desc || '';
-        const dtEl = document.getElementById('ad-disc-type'); if (dtEl) dtEl.value = spotlightAd.discType || 'percent';
-        const dvEl = document.getElementById('ad-disc-val'); if (dvEl && !dvEl.value) dvEl.value = spotlightAd.discVal || '';
+        if (document.getElementById('ad-title') && !document.getElementById('ad-title').value) document.getElementById('ad-title').value = spotlightAd.title || '';
+        if (document.getElementById('ad-desc') && !document.getElementById('ad-desc').value) document.getElementById('ad-desc').value = spotlightAd.desc || '';
+        if (document.getElementById('ad-disc-type')) document.getElementById('ad-disc-type').value = spotlightAd.discType || 'percent';
+        if (document.getElementById('ad-disc-val') && !document.getElementById('ad-disc-val').value) document.getElementById('ad-disc-val').value = spotlightAd.discVal || '';
       }
     }
 
@@ -937,76 +756,45 @@
     window.removeGlobalDiscount = function() { globalDiscount = { type: 'percent', value: 0 }; Object.keys(suitOverrides).forEach(k => { if (suitOverrides[k]) suitOverrides[k].discount = null; }); persistCatalogConfigFast("All discounts removed!"); };
 
     window.toggleSuitNewArrival = function(suitKey, defaultIsNew) {
-      const cur = suitOverrides[suitKey] || {};
-      const currentNew = cur.isNew !== undefined ? cur.isNew : Boolean(defaultIsNew);
-      suitOverrides[suitKey] = { ...cur, isNew: !currentNew };
-      persistCatalogConfigFast(!currentNew ? "New Arrival ON" : "New Arrival removed");
+      const cur = suitOverrides[suitKey] || {}; const currentNew = cur.isNew !== undefined ? cur.isNew : Boolean(defaultIsNew);
+      suitOverrides[suitKey] = { ...cur, isNew: !currentNew }; persistCatalogConfigFast(!currentNew ? "New Arrival ON" : "New Arrival removed");
     };
 
     window.toggleSuitSoldOut = function(suitKey, isCustom, currentSoldOut) {
       const nextSoldOut = !currentSoldOut;
-      if (isCustom) {
-        cloudDresses = cloudDresses.map(d => d.cloudId === suitKey ? { ...d, soldOut: nextSoldOut } : d);
-        renderSuitControls(); renderManageDresses(); window.showToast(nextSoldOut ? "Marked Sold Out" : "Marked In Stock ✓");
-        updateDoc(doc(db, "dresses", suitKey), { soldOut: nextSoldOut }).catch(() => {});
-      } else {
-        const cur = suitOverrides[suitKey] || {};
-        suitOverrides[suitKey] = { ...cur, soldOut: nextSoldOut };
-        persistCatalogConfigFast(nextSoldOut ? "Marked Sold Out" : "Marked In Stock ✓");
-      }
+      if (isCustom) { cloudDresses = cloudDresses.map(d => d.cloudId === suitKey ? { ...d, soldOut: nextSoldOut } : d); renderSuitControls(); renderManageDresses(); window.showToast(nextSoldOut ? "Marked Sold Out" : "Marked In Stock ✓"); updateDoc(doc(db, "dresses", suitKey), { soldOut: nextSoldOut }).catch(() => {}); }
+      else { suitOverrides[suitKey] = { ...(suitOverrides[suitKey] || {}), soldOut: nextSoldOut }; persistCatalogConfigFast(nextSoldOut ? "Marked Sold Out" : "Marked In Stock ✓"); }
     };
 
     window.adjustSuitPrice = function(suitKey, currentPrice, delta, isCustom) {
       const nextPrice = Math.max(100, Number(currentPrice) + Number(delta));
-      if (isCustom) {
-        cloudDresses = cloudDresses.map(d => d.cloudId === suitKey ? { ...d, price: nextPrice } : d);
-        renderSuitControls(); renderManageDresses(); window.showToast(`Price: ${window.formatPKR(nextPrice)}`);
-        updateDoc(doc(db, "dresses", suitKey), { price: nextPrice }).catch(() => {});
-      } else {
-        const cur = suitOverrides[suitKey] || {};
-        suitOverrides[suitKey] = { ...cur, price: nextPrice };
-        persistCatalogConfigFast(`Price: ${window.formatPKR(nextPrice)}`);
-      }
+      if (isCustom) { cloudDresses = cloudDresses.map(d => d.cloudId === suitKey ? { ...d, price: nextPrice } : d); renderSuitControls(); renderManageDresses(); window.showToast(`Price: ${window.formatPKR(nextPrice)}`); updateDoc(doc(db, "dresses", suitKey), { price: nextPrice }).catch(() => {}); }
+      else { suitOverrides[suitKey] = { ...(suitOverrides[suitKey] || {}), price: nextPrice }; persistCatalogConfigFast(`Price: ${window.formatPKR(nextPrice)}`); }
     };
 
     window.setSuitDiscount = function(suitKey) {
-      const val = Number(document.getElementById(`suit-disc-val-${suitKey}`)?.value || 0);
-      const type = document.getElementById(`suit-disc-type-${suitKey}`)?.value || 'percent';
-      const cur = suitOverrides[suitKey] || {};
-      suitOverrides[suitKey] = { ...cur, discount: val > 0 ? { type, value: val } : null };
-      persistCatalogConfigFast("Suit discount saved!");
+      const val = Number(document.getElementById(`suit-disc-val-${suitKey}`)?.value || 0); const type = document.getElementById(`suit-disc-type-${suitKey}`)?.value || 'percent';
+      suitOverrides[suitKey] = { ...(suitOverrides[suitKey] || {}), discount: val > 0 ? { type, value: val } : null }; persistCatalogConfigFast("Suit discount saved!");
     };
 
-    window.clearSuitDiscount = function(suitKey) {
-      const cur = suitOverrides[suitKey] || {};
-      suitOverrides[suitKey] = { ...cur, discount: null };
-      persistCatalogConfigFast("Discount removed!");
-    };
+    window.clearSuitDiscount = function(suitKey) { suitOverrides[suitKey] = { ...(suitOverrides[suitKey] || {}), discount: null }; persistCatalogConfigFast("Discount removed!"); };
 
     window.saveEditedDress = async function(suitKey, isCustom) {
-      const title = document.getElementById(`edit-title-${suitKey}`)?.value.trim();
-      const price = Number(document.getElementById(`edit-price-${suitKey}`)?.value || 0);
-      const category = document.getElementById(`edit-cat-${suitKey}`)?.value || 'girls';
-      const embroidery = document.getElementById(`edit-emb-${suitKey}`)?.value.trim() || '';
-      const file = document.getElementById(`edit-pic-${suitKey}`)?.files?.[0] || null;
-      const newImgData = file ? await compressImageFile(file, 900, 0.8) : null;
+      const title = document.getElementById(`edit-title-${suitKey}`)?.value.trim(); const price = Number(document.getElementById(`edit-price-${suitKey}`)?.value || 0);
+      const category = document.getElementById(`edit-cat-${suitKey}`)?.value || 'girls'; const embroidery = document.getElementById(`edit-emb-${suitKey}`)?.value.trim() || '';
+      const file = document.getElementById(`edit-pic-${suitKey}`)?.files?.[0] || null; const newImgData = file ? await compressImageFile(file, 900, 0.8) : null;
 
       if (isCustom) {
         const patch = { title, price, category, embroidery, ...(newImgData ? { image: newImgData } : {}) };
         cloudDresses = cloudDresses.map(d => d.cloudId === suitKey ? { ...d, ...patch } : d);
-        renderSuitControls(); renderManageDresses(); window.showToast("Dress updated ✓");
-        updateDoc(doc(db, "dresses", suitKey), patch).catch(() => {});
+        renderSuitControls(); renderManageDresses(); window.showToast("Dress updated ✓"); updateDoc(doc(db, "dresses", suitKey), patch).catch(() => {});
       } else {
         suitOverrides[suitKey] = { ...(suitOverrides[suitKey] || {}), title, price, category, embroidery, ...(newImgData ? { image: newImgData } : {}) };
         persistCatalogConfigFast("Dress updated ✓");
       }
     };
 
-    window.deleteCloudDress = function(docId) {
-      cloudDresses = cloudDresses.filter(d => d.cloudId !== docId);
-      renderSuitControls(); renderManageDresses(); window.showToast("Dress deleted!");
-      deleteDoc(doc(db, "dresses", docId)).catch(() => {});
-    };
+    window.deleteCloudDress = function(docId) { cloudDresses = cloudDresses.filter(d => d.cloudId !== docId); renderSuitControls(); renderManageDresses(); window.showToast("Dress deleted!"); deleteDoc(doc(db, "dresses", docId)).catch(() => {}); };
 
     function renderSuitControls() {
       const saleEl = document.getElementById('sale-event-status');
@@ -1014,105 +802,44 @@
       const statusEl = document.getElementById('global-discount-status');
       if (statusEl) statusEl.textContent = globalDiscount && globalDiscount.value > 0 ? `Active: ${globalDiscount.value}${globalDiscount.type === 'percent' ? '% Off' : ' Rs. Off'} All` : 'No Global Discount';
 
-      const listEl = document.getElementById('admin-suit-controls-list');
-      if (!listEl) return;
+      const listEl = document.getElementById('admin-suit-controls-list'); if (!listEl) return;
       listEl.innerHTML = getAllCombinedSuits().map(s => {
-        const ov = suitOverrides[s.key] || {};
-        const isNewNow = ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew);
-        const disc = ov.discount;
-        return `
-          <div class="bg-white dark:bg-[#241A1E] p-3.5 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <img src="${s.image}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-14 h-18 rounded-xl object-cover shrink-0 bg-[#F5F2EC] border border-[#EFECE4]" />
-              <div class="space-y-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <strong class="text-sm truncate">${s.title}</strong>
-                  <span class="text-brand-maroon dark:text-[#E5C687] font-bold">(${window.formatPKR(s.price)})</span>
-                  <span class="px-2 py-0.5 rounded-full bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-muted text-[10px] font-bold uppercase">${s.category}</span>
-                  ${s.soldOut ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Sold Out</span>` : ''}
-                  ${isNewNow ? `<span class="px-2 py-0.5 rounded-full bg-brand-maroon text-white text-[10px] font-bold">New Arrival</span>` : ''}
-                  ${disc ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">-${disc.value}${disc.type === 'percent' ? '%' : ' Rs.'}</span>` : ''}
-                </div>
-                <div class="flex items-center gap-1.5 pt-0.5">
-                  <button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, 100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">▲ +100</button>
-                  <button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, -100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-rose-600/15 text-rose-800 dark:text-rose-300 font-bold text-[10px]">▼ -100</button>
-                </div>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] font-bold text-[11px] hover:border-brand-maroon">${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}</button>
-              <select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px] font-bold"><option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option><option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option></select>
-              <input type="number" id="suit-disc-val-${s.key}" value="${disc?.value || ''}" min="0" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" />
-              <button type="button" onclick="setSuitDiscount('${s.key}')" class="px-3 py-1.5 rounded-xl bg-brand-teal text-white font-bold text-[11px]">Save</button>
-              ${disc ? `<button type="button" onclick="clearSuitDiscount('${s.key}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 font-bold text-[11px]">Clear</button>` : ''}
-            </div>
-          </div>`;
+        const ov = suitOverrides[s.key] || {}; const isNewNow = ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew); const disc = ov.discount;
+        return `<div class="bg-white dark:bg-[#241A1E] p-3.5 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><img src="${s.image}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-14 h-18 rounded-xl object-cover shrink-0 bg-[#F5F2EC] border border-[#EFECE4]" /><div class="space-y-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5"><strong class="text-sm truncate">${s.title}</strong><span class="text-brand-maroon dark:text-[#E5C687] font-bold">(${window.formatPKR(s.price)})</span><span class="px-2 py-0.5 rounded-full bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-muted text-[10px] font-bold uppercase">${s.category}</span>${s.soldOut ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Sold Out</span>` : ''}${isNewNow ? `<span class="px-2 py-0.5 rounded-full bg-brand-maroon text-white text-[10px] font-bold">New Arrival</span>` : ''}${disc ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">-${disc.value}${disc.type === 'percent' ? '%' : ' Rs.'}</span>` : ''}</div><div class="flex items-center gap-1.5 pt-0.5"><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, 100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">▲ +100</button><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, -100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-rose-600/15 text-rose-800 dark:text-rose-300 font-bold text-[10px]">▼ -100</button></div></div></div><div class="flex flex-wrap items-center gap-2"><button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] font-bold text-[11px] hover:border-brand-maroon">${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}</button><select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px] font-bold"><option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option><option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option></select><input type="number" id="suit-disc-val-${s.key}" value="${disc?.value || ''}" min="0" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /><button type="button" onclick="setSuitDiscount('${s.key}')" class="px-3 py-1.5 rounded-xl bg-brand-teal text-white font-bold text-[11px]">Save</button>${disc ? `<button type="button" onclick="clearSuitDiscount('${s.key}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 font-bold text-[11px]">Clear</button>` : ''}</div></div>`;
       }).join('');
     }
 
     function renderManageDresses() {
-      const listEl = document.getElementById('admin-manage-dresses-list');
-      if (!listEl) return;
-      listEl.innerHTML = getAllCombinedSuits().map(s => `
-        <div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col md:flex-row gap-4 items-start md:items-center">
-          <div class="relative shrink-0">
-            <img src="${s.image}" onerror="this.src='https://placehold.co/96x120/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#F5F2EC] border border-[#DFD7C8]" />
-            <span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>
-          </div>
-          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full">
-            <div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
-            <div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
-            <div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div>
-            <div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Change Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div>
-            <div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
-          </div>
-          <div class="flex flex-wrap md:flex-col gap-2 shrink-0">
-            <button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs">💾 Save Edit</button>
-            <button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>
-            ${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}
-          </div>
-        </div>`).join('');
+      const listEl = document.getElementById('admin-manage-dresses-list'); if (!listEl) return;
+      listEl.innerHTML = getAllCombinedSuits().map(s => `<div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.src='https://placehold.co/96x120/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#F5F2EC] border border-[#DFD7C8]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span></div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Change Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
     }
 
     window.publishNewDress = async function(e) {
-      e.preventDefault();
-      const file = document.getElementById('dress-image-file').files[0];
-      if (!file) return;
-      const title = document.getElementById('dress-title').value.trim();
-      const price = Number(document.getElementById('dress-price').value);
-      const category = document.getElementById('dress-category').value;
-      const isNewChecked = document.getElementById('dress-is-new').checked;
-      const discType = document.getElementById('dress-disc-type').value;
-      const discVal = Number(document.getElementById('dress-disc-val').value || 0);
-      const fabric = document.getElementById('dress-fabric').value || "Soft Cotton";
-      const embroidery = document.getElementById('dress-embroidery').value || "Floral Work";
+      e.preventDefault(); const file = document.getElementById('dress-image-file').files[0]; if (!file) return;
+      const title = document.getElementById('dress-title').value.trim(); const price = Number(document.getElementById('dress-price').value);
+      const category = document.getElementById('dress-category').value; const isNewChecked = document.getElementById('dress-is-new').checked;
+      const discType = document.getElementById('dress-disc-type').value; const discVal = Number(document.getElementById('dress-disc-val').value || 0);
+      const fabric = document.getElementById('dress-fabric').value || "Soft Cotton"; const embroidery = document.getElementById('dress-embroidery').value || "Floral Work";
 
-      const compressedDataUrl = await compressImageFile(file, 900, 0.8);
-      const tempId = 'temp-' + Date.now();
+      const compressedDataUrl = await compressImageFile(file, 900, 0.8); const tempId = 'temp-' + Date.now();
       const dressPayload = { title, price, category, isNew: isNewChecked, soldOut: false, badge: isNewChecked ? "New Arrival" : "Stitched", image: compressedDataUrl, fabric, embroidery };
 
       cloudDresses.unshift({ id: tempId, cloudId: tempId, ...dressPayload });
       if (discVal > 0) { suitOverrides[tempId] = { isNew: isNewChecked, discount: { type: discType, value: discVal } }; saveLocalCatalogConfig(); }
-      renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses(); document.getElementById('admin-dress-form').reset();
-      window.showToast("Dress added (compressed)! 👗");
+      renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses(); document.getElementById('admin-dress-form').reset(); window.showToast("Dress added (compressed)! 👗");
 
       try {
         const docRef = await addDoc(collection(db, "dresses"), { ...dressPayload, createdAt: serverTimestamp() });
         cloudDresses = cloudDresses.map(d => d.cloudId === tempId ? { ...d, id: docRef.id, cloudId: docRef.id } : d);
-        if (discVal > 0) {
-          suitOverrides[docRef.id] = suitOverrides[tempId]; delete suitOverrides[tempId];
-          await setDoc(doc(db, "settings", "catalog_config"), { globalDiscount, suitOverrides, saleEvent, spotlightAd, seasonMode, updatedAt: serverTimestamp() });
-        }
+        if (discVal > 0) { suitOverrides[docRef.id] = suitOverrides[tempId]; delete suitOverrides[tempId]; await setDoc(doc(db, "settings", "catalog_config"), { globalDiscount, suitOverrides, saleEvent, spotlightAd, seasonMode, bgColorKey, uiThemeKey, updatedAt: serverTimestamp() }); }
         renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses();
       } catch (err) {}
     };
 
     window.updateAdminPassword = function(e) {
-      e.preventDefault();
-      const next = document.getElementById('pw-new').value.trim();
+      e.preventDefault(); const next = document.getElementById('pw-new').value.trim();
       if (document.getElementById('pw-current').value !== currentAdminPassword || next !== document.getElementById('pw-confirm').value.trim()) return window.showToast("Password mismatch!");
-      currentAdminPassword = next;
-      try { localStorage.setItem('ahinoor_admin_pw', next); } catch (e) {}
+      currentAdminPassword = next; try { localStorage.setItem('ahinoor_admin_pw', next); } catch (e) {}
       document.getElementById('admin-password-form').reset(); window.showToast("Password updated! 🔑");
       setDoc(doc(db, "settings", "admin"), { password: next, updatedAt: serverTimestamp() }).catch(() => {});
     };
@@ -1124,11 +851,10 @@
         const discDoc = await getDoc(doc(db, "settings", "catalog_config"));
         if (discDoc.exists()) {
           const data = discDoc.data();
-          if (data.globalDiscount) globalDiscount = data.globalDiscount;
-          if (data.suitOverrides) suitOverrides = data.suitOverrides;
-          if (data.saleEvent) saleEvent = data.saleEvent;
-          if (data.spotlightAd) spotlightAd = data.spotlightAd;
-          if (data.seasonMode) seasonMode = data.seasonMode;
+          if (data.globalDiscount) globalDiscount = data.globalDiscount; if (data.suitOverrides) suitOverrides = data.suitOverrides;
+          if (data.saleEvent) saleEvent = data.saleEvent; if (data.spotlightAd) spotlightAd = data.spotlightAd;
+          if (data.seasonMode) seasonMode = data.seasonMode; if (data.bgColorKey) bgColorKey = data.bgColorKey;
+          if (data.uiThemeKey) uiThemeKey = data.uiThemeKey;
           saveLocalCatalogConfig();
         }
       } catch (e) {}
@@ -1136,50 +862,33 @@
     }
 
     window.refreshAllAdminData = function() {
-      cloudOrders = getLocalOrders();
-      cloudOrders.forEach(o => { if (o.orderCode) knownOrderCodes.add(o.orderCode); });
-      cloudNotifications = getLocalNotifs();
-      loadLocalCatalogConfig();
+      cloudOrders = getLocalOrders(); cloudOrders.forEach(o => { if (o.orderCode) knownOrderCodes.add(o.orderCode); });
+      cloudNotifications = getLocalNotifs(); loadLocalCatalogConfig();
       renderNotifications(); renderAdminOrders(); renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses(); updateUndoRedoButtons();
       Promise.all([syncNotificationsFromCloud(), syncOrdersFromCloud(), syncCatalogConfigFromCloud()]).catch(() => {});
     };
 
     window.verifyAdminPassword = function(e) {
-      e.preventDefault();
-      unlockAudioContext();
+      e.preventDefault(); unlockAudioContext();
       if (document.getElementById('admin-password-input').value === currentAdminPassword) {
         try { sessionStorage.setItem('ahinoor_admin_unlocked', 'true'); } catch (err) {}
-        document.getElementById('admin-login-error').classList.add('hidden');
-        showAdminWorkspace();
-      } else {
-        document.getElementById('admin-login-error').classList.remove('hidden');
-      }
+        document.getElementById('admin-login-error').classList.add('hidden'); showAdminWorkspace();
+      } else document.getElementById('admin-login-error').classList.remove('hidden');
+
       getDoc(doc(db, "settings", "admin")).then(pwDoc => {
-        if (pwDoc.exists() && pwDoc.data().password) {
-          currentAdminPassword = pwDoc.data().password;
-          try { localStorage.setItem('ahinoor_admin_pw', currentAdminPassword); } catch (err) {}
-        }
+        if (pwDoc.exists() && pwDoc.data().password) { currentAdminPassword = pwDoc.data().password; try { localStorage.setItem('ahinoor_admin_pw', currentAdminPassword); } catch (err) {} }
       }).catch(() => {});
     };
 
     function showAdminWorkspace() {
-      document.getElementById('admin-login-view').classList.add('hidden');
-      document.getElementById('admin-workspace-view').classList.remove('hidden');
-      document.getElementById('admin-logout-btn').classList.remove('hidden');
-      window.refreshAllAdminData();
+      document.getElementById('admin-login-view').classList.add('hidden'); document.getElementById('admin-workspace-view').classList.remove('hidden');
+      document.getElementById('admin-logout-btn').classList.remove('hidden'); window.refreshAllAdminData();
       setInterval(() => {
-        if (document.getElementById('admin-workspace-view') && !document.getElementById('admin-workspace-view').classList.contains('hidden')) {
-          syncOrdersFromCloud(); syncNotificationsFromCloud();
-        }
+        if (document.getElementById('admin-workspace-view') && !document.getElementById('admin-workspace-view').classList.contains('hidden')) { syncOrdersFromCloud(); syncNotificationsFromCloud(); }
       }, 10000);
     }
 
-    window.logoutAdmin = function() {
-      try { sessionStorage.removeItem('ahinoor_admin_unlocked'); } catch (e) {}
-      document.getElementById('admin-workspace-view').classList.add('hidden');
-      document.getElementById('admin-logout-btn').classList.add('hidden');
-      document.getElementById('admin-login-view').classList.remove('hidden');
-    };
+    window.logoutAdmin = function() { try { sessionStorage.removeItem('ahinoor_admin_unlocked'); } catch (e) {} document.getElementById('admin-workspace-view').classList.add('hidden'); document.getElementById('admin-logout-btn').classList.add('hidden'); document.getElementById('admin-login-view').classList.remove('hidden'); };
 
     window.switchAdminTab = function(tab) {
       requestAnimationFrame(() => {
