@@ -58,7 +58,7 @@
     }
   </script>
   <style>
-    /* Attractive Light Mode Ambient Mesh + Smooth Heavy Theme Transition */
+    /* Attractive Light Mode Ambient Mesh + Smooth Theme Transition */
     body {
       background-color: #FAF6F0;
       background-image:
@@ -69,7 +69,7 @@
       color: #242021;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.36s cubic-bezier(0.16, 1, 0.3, 1), color 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.28s ease, color 0.24s ease;
     }
     .dark body, body.dark-mode {
       background-color: #161013 !important;
@@ -80,61 +80,53 @@
       color: #F3EFEA !important;
     }
 
-    @keyframes heavyThemeSpinZoom {
-      0% { transform: scale(0.94) rotate(-6deg); filter: brightness(0.82); }
-      55% { transform: scale(1.03) rotate(2deg); filter: brightness(1.08); }
-      100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
-    }
-    .theme-heavy-motion {
-      animation: heavyThemeSpinZoom 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
-    /* Fast Heavy Full-Page Ripple Wave */
-    #theme-ripple-overlay {
+    /* Lightweight GPU Diagonal Sweep: Top-Right Corner -> Bottom-Left Corner */
+    #theme-diagonal-sweep {
       position: fixed;
-      inset: 0;
+      top: -35%;
+      right: -35%;
+      width: 170vw;
+      height: 170vh;
       z-index: 9999;
       pointer-events: none;
       opacity: 0;
+      will-change: transform, opacity;
+      transform: translate3d(28%, -28%, 0) rotate(-35deg) scale(1.15);
     }
-    @keyframes themeRippleHeavy {
+    @keyframes diagonalTopRightToBottomLeft {
       0% {
-        opacity: 0.96;
-        clip-path: circle(0% at var(--rx, 80%) var(--ry, 40px));
-        transform: scale(0.95) rotate(0deg);
+        opacity: 0.72;
+        transform: translate3d(26%, -26%, 0) rotate(-35deg) scale(1.1);
       }
-      60% {
-        opacity: 0.78;
-        clip-path: circle(155% at var(--rx, 80%) var(--ry, 40px));
-        transform: scale(1.04) rotate(180deg);
+      50% {
+        opacity: 0.52;
+        transform: translate3d(0%, 0%, 0) rotate(-35deg) scale(1.1);
       }
       100% {
         opacity: 0;
-        clip-path: circle(175% at var(--rx, 80%) var(--ry, 40px));
-        transform: scale(1.08) rotate(360deg);
+        transform: translate3d(-32%, 32%, 0) rotate(-35deg) scale(1.1);
       }
     }
-    .theme-ripple-active {
-      animation: themeRippleHeavy 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .theme-diagonal-active {
+      animation: diagonalTopRightToBottomLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Left-Side Live Floating 360° Ad Widget */
-    @keyframes liveSpin360 {
+    /* Rectangle Left-Side Live 360° Ad Widget */
+    @keyframes rect360Spin {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
-    @keyframes leftFloatBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+    @keyframes rectFloatGentle {
+      0%, 100% { transform: translate3d(0, -6px, 0); }
+      50% { transform: translate3d(0, 6px, 0); }
     }
-    .left-360-float {
-      animation: leftFloatBob 3.4s ease-in-out infinite;
+    .left-rect-360-wrap {
+      will-change: transform;
+      animation: rectFloatGentle 3.6s ease-in-out infinite;
     }
-    .ad-360-ring {
-      animation: liveSpin360 7s linear infinite;
-    }
-    .ad-360-card-spin {
-      animation: liveSpin360 12s linear infinite;
+    .rect-ad-360-box {
+      will-change: transform;
+      animation: rect360Spin 10s linear infinite;
     }
 
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
@@ -199,7 +191,7 @@
       animation: summerPetalDrift linear infinite;
     }
     @media (prefers-reduced-motion: reduce) {
-      #seasonal-bg-layer, .left-360-float, .ad-360-ring, .ad-360-card-spin { animation: none !important; }
+      #seasonal-bg-layer, .left-rect-360-wrap, .rect-ad-360-box, #theme-diagonal-sweep { animation: none !important; }
     }
 
     .v10-desktop-pill {
@@ -286,28 +278,23 @@
 </head>
 <body class="antialiased selection:bg-brand-maroon selection:text-white pb-24 md:pb-0 relative">
 
-  <!-- Fast Heavy Full-Page Ripple Overlay -->
-  <div id="theme-ripple-overlay" aria-hidden="true"></div>
+  <!-- Top-Right to Bottom-Left Diagonal Sweep Layer -->
+  <div id="theme-diagonal-sweep" aria-hidden="true"></div>
 
   <!-- Seasonal Animated Background Layer -->
   <div id="seasonal-bg-layer" aria-hidden="true"></div>
 
-  <!-- Live Left-Side Floating 360° Moving Spotlight Ad Widget -->
-  <aside id="left-live-360-ad" class="hidden fixed left-3 sm:left-4 top-1/2 -translate-y-1/2 z-30 left-360-float select-none">
-    <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
-      <!-- Rotating 360° Halo Ring -->
-      <div class="ad-360-ring absolute inset-0 rounded-full border-2 border-dashed border-brand-maroon dark:border-[#E5C687] shadow-md"></div>
-
-      <!-- 360° Rotating Spotlight Medallion -->
-      <button type="button" onclick="openSpotlightAdSuit()" title="Live Ad • Click to View" class="ad-360-card-spin relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#E5C687] shadow-xl bg-white dark:bg-[#241A1E] flex items-center justify-center">
+  <!-- Left-Side Live Floating Rectangle 360° Ad Widget -->
+  <aside id="left-live-360-ad" class="hidden fixed left-3 sm:left-4 top-1/2 -translate-y-1/2 z-30 left-rect-360-wrap select-none">
+    <div class="relative p-2">
+      <button type="button" onclick="openSpotlightAdSuit()" title="Live Ad • Click to View" class="rect-ad-360-box relative w-20 h-24 sm:w-24 sm:h-28 rounded-2xl overflow-hidden border-2 border-[#E5C687] shadow-xl bg-white dark:bg-[#241A1E] block">
         <img id="left-360-ad-img" src="1000827972.jpg" alt="Live Ad" class="w-full h-full object-cover" />
       </button>
 
-      <!-- Live Discount & Close Controls -->
-      <span id="left-360-ad-badge" class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-brand-maroon text-white text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-full shadow whitespace-nowrap">
+      <span id="left-360-ad-badge" class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-brand-maroon text-white text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-full shadow whitespace-nowrap">
         LIVE AD
       </span>
-      <button type="button" onclick="dismissSpotlightAd()" aria-label="Hide Ad" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#242021] text-white text-[10px] font-bold flex items-center justify-center shadow hover:bg-red-600 transition">
+      <button type="button" onclick="dismissSpotlightAd()" aria-label="Hide Ad" class="absolute top-0 right-0 w-5 h-5 rounded-full bg-[#242021] text-white text-[10px] font-bold flex items-center justify-center shadow hover:bg-red-600 transition">
         ✕
       </button>
     </div>
@@ -390,8 +377,14 @@
           <span class="hidden sm:inline">History</span>
         </button>
 
-        <button type="button" onclick="toggleTheme(event)" class="p-2 rounded-full bg-white/90 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs active:scale-90" title="Toggle Dark/Light Mode">
-          <span id="theme-icon" class="text-sm">🌙</span>
+        <!-- Professional SVG Theme Toggle Icon -->
+        <button type="button" onclick="toggleTheme()" class="p-2 rounded-full bg-white/90 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs active:scale-90" title="Switch Light / Dark Mode" aria-label="Switch Light or Dark Mode">
+          <svg id="theme-icon-moon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
         </button>
 
         <button type="button" onclick="toggleWishlistFilter()" id="wishlist-header-btn" class="relative p-2 rounded-full bg-white/90 dark:bg-[#2A2225] hover:bg-white text-brand-maroon border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" title="Saved Favorites">
@@ -1991,35 +1984,29 @@
     function syncThemeIcon() {
       const isDark = document.documentElement.classList.contains('dark');
       document.body.classList.toggle('dark-mode', isDark);
-      const icon = document.getElementById('theme-icon');
-      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+      const moonIcon = document.getElementById('theme-icon-moon');
+      const sunIcon = document.getElementById('theme-icon-sun');
+      if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
+      if (sunIcon) sunIcon.classList.toggle('hidden', !isDark);
     }
     syncThemeIcon();
 
-    // Fast & Heavy Full-Page Motion When Toggling Light <-> Dark Mode
-    window.toggleTheme = function(ev) {
+    // Fast Top-Right to Bottom-Left Diagonal Motion Without Page Freeze
+    window.toggleTheme = function() {
       const willBeDark = !document.documentElement.classList.contains('dark');
-      const ripple = document.getElementById('theme-ripple-overlay');
+      const sweep = document.getElementById('theme-diagonal-sweep');
 
-      if (ripple) {
-        const x = ev && typeof ev.clientX === 'number' ? `${ev.clientX}px` : '82%';
-        const y = ev && typeof ev.clientY === 'number' ? `${ev.clientY}px` : '42px';
-        ripple.style.setProperty('--rx', x);
-        ripple.style.setProperty('--ry', y);
-        ripple.style.background = willBeDark
-          ? 'conic-gradient(from 0deg, #161013, #6A2338, #2E1119, #161013)'
-          : 'conic-gradient(from 0deg, #FAF6F0, #E5C687, #F5E6E8, #FAF6F0)';
-        ripple.classList.remove('theme-ripple-active');
-        void ripple.offsetWidth;
-        ripple.classList.add('theme-ripple-active');
+      if (sweep) {
+        sweep.style.background = willBeDark
+          ? 'linear-gradient(135deg, rgba(46,17,25,0.92) 0%, rgba(106,35,56,0.78) 55%, transparent 100%)'
+          : 'linear-gradient(135deg, rgba(229,198,135,0.88) 0%, rgba(250,246,240,0.92) 55%, transparent 100%)';
+        sweep.classList.remove('theme-diagonal-active');
+        void sweep.offsetWidth;
+        sweep.classList.add('theme-diagonal-active');
       }
 
-      document.body.classList.remove('theme-heavy-motion');
-      void document.body.offsetWidth;
-      document.body.classList.add('theme-heavy-motion');
-
-      const isDark = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('ahinoor_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      document.documentElement.classList.toggle('dark', willBeDark);
+      try { localStorage.setItem('ahinoor_theme', willBeDark ? 'dark' : 'light'); } catch (e) {}
       syncThemeIcon();
     };
 
