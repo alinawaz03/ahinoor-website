@@ -61,6 +61,8 @@
     body {
       --bg-light: #FDF2F4;
       --bg-dark: #1A0E12;
+      --card-radius: 24px;
+      --accent-border: rgba(223, 215, 200, 0.9);
       background-color: var(--bg-light);
       color: #242021;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -71,6 +73,8 @@
       background-color: var(--bg-dark) !important;
       color: #F3EFEA !important;
     }
+
+    /* Dynamic UI Look Presets Controlled From Admin */
     body[data-ui-theme="royal-gold"] .product-card,
     body[data-ui-theme="royal-gold"] #hero-showcase-card {
       border-color: rgba(182, 141, 64, 0.55) !important;
@@ -81,6 +85,10 @@
     body[data-ui-theme="soft-pastel"] #review-card {
       border-radius: 30px !important;
       box-shadow: 0 8px 24px rgba(106, 35, 56, 0.06);
+    }
+    body[data-ui-theme="bold-couture"] #collection-heading,
+    body[data-ui-theme="bold-couture"] h1 {
+      letter-spacing: -0.02em;
     }
     body[data-ui-theme="minimal-crisp"] .product-card,
     body[data-ui-theme="minimal-crisp"] #hero-showcase-card,
@@ -99,6 +107,7 @@
       font-weight: 600;
     }
 
+    /* Fast Top-Right to Bottom-Left Diagonal Sweep */
     #theme-diagonal-sweep {
       position: fixed; top: -35%; right: -35%; width: 170vw; height: 170vh;
       z-index: 9999; pointer-events: none; opacity: 0; will-change: transform, opacity;
@@ -299,7 +308,6 @@
       <button type="button" onclick="toggleMobileMenu(); openHistoryModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">🕒 HISTORY</button>
       <button type="button" onclick="toggleMobileMenu(); openSizeChartModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">📏 OFFICIAL SIZE CHART</button>
       <a href="#custom-naap" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">CUSTOM STITCH &amp; EMBROIDERY</a>
-      <a href="#faq-section" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">FAQ &amp; EXCHANGE POLICY</a>
       <a href="#reviews-section" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">CUSTOMER REVIEWS (20)</a>
       <button type="button" onclick="toggleMobileMenu(); openAuthModal(null)" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">👤 LOGIN / ACCOUNT</button>
     </div>
@@ -369,7 +377,9 @@
     <div class="max-w-5xl mx-auto px-4">
       <div class="flex items-center justify-start sm:justify-center gap-5 sm:gap-9 overflow-x-auto no-scrollbar py-2">
         <a href="#collection" onclick="filterProducts('all')" class="cat-circle-item group flex flex-col items-center gap-2 shrink-0">
-          <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-brand-maroon to-[#C7A15A] shadow-sm group-hover:shadow-md"><img id="cat-img-all" src="1000827954.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=All'" alt="All Suits" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" /></div>
+          <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-brand-maroon to-[#C7A15A] shadow-sm group-hover:shadow-md">
+            <img id="cat-img-all" src="1000827954.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=All'" alt="All Suits" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" />
+          </div>
           <span class="text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] group-hover:text-brand-maroon transition">All Suits</span>
         </a>
         <a id="cat-item-new" href="#collection" onclick="filterProducts('new')" class="cat-circle-item group flex flex-col items-center gap-2 shrink-0">
@@ -380,15 +390,21 @@
           <span class="text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] group-hover:text-brand-maroon transition">New Arrivals</span>
         </a>
         <a href="#collection" onclick="filterProducts('girls')" class="cat-circle-item group flex flex-col items-center gap-2 shrink-0">
-          <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-brand-gold to-brand-maroon shadow-sm group-hover:shadow-md"><img id="cat-img-girls" src="1000827976.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=Girls'" alt="Girls Co-ords" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" /></div>
+          <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-brand-gold to-brand-maroon shadow-sm group-hover:shadow-md">
+            <img id="cat-img-girls" src="1000827976.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=Girls'" alt="Girls Co-ords" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" />
+          </div>
           <span class="text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] group-hover:text-brand-maroon transition">Girls Co-ords</span>
         </a>
         <a href="#collection" onclick="filterProducts('women')" class="cat-circle-item group flex flex-col items-center gap-2 shrink-0">
-          <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-brand-maroon to-brand-gold shadow-sm group-hover:shadow-md"><img id="cat-img-women" src="1000827956.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=Women'" alt="Women Kurtis" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" /></div>
+          <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-brand-maroon to-brand-gold shadow-sm group-hover:shadow-md">
+            <img id="cat-img-women" src="1000827956.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=Women'" alt="Women Kurtis" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" />
+          </div>
           <span class="text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] group-hover:text-brand-maroon transition">Women Kurtis</span>
         </a>
         <a href="#collection" onclick="filterProducts('frocks')" class="cat-circle-item group flex flex-col items-center gap-2 shrink-0">
-          <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-[#176B58] to-brand-gold shadow-sm group-hover:shadow-md"><img id="cat-img-frocks" src="1000827975.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=Frocks'" alt="Frocks & Peplums" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" /></div>
+          <div class="cat-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-[#176B58] to-brand-gold shadow-sm group-hover:shadow-md">
+            <img id="cat-img-frocks" src="1000827975.jpg" onerror="this.src='https://placehold.co/100x100/EBE6DC/6A2338?text=Frocks'" alt="Frocks & Peplums" loading="lazy" width="80" height="80" class="w-full h-full rounded-full object-cover bg-white" />
+          </div>
           <span class="text-[11px] font-bold text-brand-charcoal dark:text-[#EFECE4] group-hover:text-brand-maroon transition">Frocks &amp; Peplums</span>
         </a>
       </div>
@@ -512,15 +528,47 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div><label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">CUSTOMER NAME *</label><input type="text" id="naap-name" required placeholder="Aapka Naam" class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" /></div>
-                <div><label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">MOBILE NUMBER *</label><input type="tel" id="naap-phone" required placeholder="03xx xxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" /></div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">CUSTOMER NAME *</label>
+                  <input type="text" id="naap-name" required placeholder="Aapka Naam" class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">MOBILE NUMBER *</label>
+                  <input type="tel" id="naap-phone" required placeholder="03xx xxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" />
+                </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div><label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">FABRIC CHOICE *</label><select id="naap-fabric" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs font-semibold bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition"><option value="Soft Cotton">Soft Cotton</option><option value="Khaddar">Khaddar</option><option value="Dhanak">Dhanak</option></select></div>
-                <div><label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">GARMENT CATEGORY</label><select id="naap-category" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition"><option value="Girls Embroidered Co-ord Set">Girls Embroidered Co-ord Set</option><option value="Women Stitched Kurti & Trouser">Women Stitched Kurti &amp; Trouser</option><option value="Girls Flared Frock & Culottes">Girls Flared Frock &amp; Culottes</option><option value="Custom Embroidered Peplum Suit">Custom Embroidered Peplum Suit</option></select></div>
-                <div><label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">EMBROIDERY STYLE</label><select id="naap-embroidery" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition"><option value="Same As Selected / Uploaded Design">Same As Selected / Uploaded Design</option><option value="Neckline & Pocket Floral Embroidery">Neckline &amp; Pocket Floral Embroidery</option><option value="Heavy Daman & Sleeves Border">Heavy Daman &amp; Sleeves Border</option><option value="Minimalist Scattered Booti Work">Minimalist Scattered Booti Work</option></select></div>
-                <div><label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">AGE / YEAR (MANUAL)</label><input type="text" id="naap-age-year" placeholder="e.g., 1 Year, 5 Years, 14 Years" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs focus:outline-none focus:border-brand-maroon transition" /></div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">FABRIC CHOICE *</label>
+                  <select id="naap-fabric" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs font-semibold bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
+                    <option value="Soft Cotton">Soft Cotton</option>
+                    <option value="Khaddar">Khaddar</option>
+                    <option value="Dhanak">Dhanak</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">GARMENT CATEGORY</label>
+                  <select id="naap-category" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
+                    <option value="Girls Embroidered Co-ord Set">Girls Embroidered Co-ord Set</option>
+                    <option value="Women Stitched Kurti & Trouser">Women Stitched Kurti &amp; Trouser</option>
+                    <option value="Girls Flared Frock & Culottes">Girls Flared Frock &amp; Culottes</option>
+                    <option value="Custom Embroidered Peplum Suit">Custom Embroidered Peplum Suit</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">EMBROIDERY STYLE</label>
+                  <select id="naap-embroidery" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] focus:outline-none focus:border-brand-maroon transition">
+                    <option value="Same As Selected / Uploaded Design">Same As Selected / Uploaded Design</option>
+                    <option value="Neckline & Pocket Floral Embroidery">Neckline &amp; Pocket Floral Embroidery</option>
+                    <option value="Heavy Daman & Sleeves Border">Heavy Daman &amp; Sleeves Border</option>
+                    <option value="Minimalist Scattered Booti Work">Minimalist Scattered Booti Work</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">AGE / YEAR (MANUAL)</label>
+                  <input type="text" id="naap-age-year" placeholder="e.g., 1 Year, 5 Years, 14 Years" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs focus:outline-none focus:border-brand-maroon transition" />
+                </div>
               </div>
 
               <div>
@@ -533,12 +581,21 @@
                 </div>
               </div>
 
-              <div><label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">DELIVERY ADDRESS *</label><input type="text" id="naap-address" required placeholder="House/Street, Area, City..." class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" /></div>
-              <div><label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">MEASUREMENTS &amp; NOTES (INCHES) *</label><textarea id="naap-notes" rows="2" required placeholder="Age / Chest / Shirt Length / Sleeve details..." class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition"></textarea></div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">DELIVERY ADDRESS *</label>
+                <input type="text" id="naap-address" required placeholder="House/Street, Area, City..." class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition" />
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#EFECE4] mb-1.5">MEASUREMENTS &amp; NOTES (INCHES) *</label>
+                <textarea id="naap-notes" rows="2" required placeholder="Age / Chest / Shirt Length / Sleeve details..." class="w-full px-4 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-[#F3EFEA] text-sm focus:outline-none focus:border-brand-maroon transition"></textarea>
+              </div>
 
               <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3] bg-white/80 dark:bg-[#1A1215] px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33]">ℹ️ Note: Custom stitching &amp; uploaded-picture orders are quoted and confirmed via WhatsApp before stitching.</p>
 
-              <button type="submit" class="btn-sheen w-full py-3.5 px-5 bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs tracking-wider uppercase rounded-full transition flex items-center justify-center gap-2.5 shadow-sm"><span>📦 BOOK CUSTOM ORDER (PRICE VIA WHATSAPP)</span></button>
+              <button type="submit" class="btn-sheen w-full py-3.5 px-5 bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs tracking-wider uppercase rounded-full transition flex items-center justify-center gap-2.5 shadow-sm">
+                <span>📦 BOOK CUSTOM ORDER (PRICE VIA WHATSAPP)</span>
+              </button>
             </form>
           </div>
         </div>
@@ -546,14 +603,15 @@
     </div>
   </section>
 
-  <!-- Customer Reviews Section -->
   <section id="reviews-section" class="relative z-10 py-16 sm:py-24 border-b border-[#E2DBD0] dark:border-[#3E2E33] px-4">
     <div class="max-w-4xl mx-auto">
       <div class="text-center space-y-2.5 mb-10 sm:mb-12">
         <span class="inline-block bg-white/85 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] border border-[#E2D8C8] dark:border-transparent text-[10px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full">VERIFIED CLIENT LOVE • 4.9/5 RATING</span>
         <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">What Our Happy Customers Say</h2>
         <p class="text-xs sm:text-sm text-brand-muted dark:text-[#B5A8A3] max-w-md mx-auto">Pakistan bhar se mothers aur khawateen ke aetmaad aur silai ki tareef — har 5 second baad naya review dekhein.</p>
-        <div class="pt-1"><button type="button" onclick="openReviewModal()" class="px-4 py-2 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] hover:bg-brand-maroon hover:text-white text-xs font-bold transition">✍️ Write a Verified Review</button></div>
+        <div class="pt-1">
+          <button type="button" onclick="openReviewModal()" class="px-4 py-2 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] hover:bg-brand-maroon hover:text-white text-xs font-bold transition">✍️ Write a Verified Review</button>
+        </div>
       </div>
 
       <div class="review-stage relative max-w-2xl mx-auto" onmouseenter="pauseReviewAutoFlip()" onmouseleave="resumeReviewAutoFlip()">
@@ -567,7 +625,10 @@
           <div class="mt-6 pt-5 border-t border-[#EFEAE0] dark:border-[#3E2E33] flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
               <div id="review-avatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-brand-maroon to-[#9E7B3E] text-white font-editorial text-lg font-bold flex items-center justify-center shadow-xs shrink-0">A</div>
-              <div><h4 id="review-author" class="text-sm font-bold text-brand-charcoal dark:text-[#F3EFEA]"></h4><p id="review-city" class="text-xs text-brand-muted dark:text-[#B5A8A3]"></p></div>
+              <div>
+                <h4 id="review-author" class="text-sm font-bold text-brand-charcoal dark:text-[#F3EFEA]"></h4>
+                <p id="review-city" class="text-xs text-brand-muted dark:text-[#B5A8A3]"></p>
+              </div>
             </div>
             <div class="flex items-center gap-2">
               <span id="review-counter" class="text-xs font-bold text-brand-muted dark:text-[#B5A8A3] mr-1">1 / 5</span>
@@ -575,52 +636,10 @@
               <button type="button" onclick="nextReview()" aria-label="Next Review" class="w-9 h-9 rounded-full border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#FAF7F2] dark:bg-[#1A1215] hover:bg-brand-maroon hover:text-white hover:border-brand-maroon text-brand-charcoal dark:text-[#EFECE4] flex items-center justify-center transition">›</button>
             </div>
           </div>
-          <div class="absolute bottom-0 left-0 right-0 h-1 bg-[#EFEAE0] dark:bg-[#3E2E33]"><div id="review-progress" class="h-full bg-gradient-to-r from-brand-maroon via-[#B68D40] to-[#176B58] review-timer-bar"></div></div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-[#EFEAE0] dark:bg-[#3E2E33]">
+            <div id="review-progress" class="h-full bg-gradient-to-r from-brand-maroon via-[#B68D40] to-[#176B58] review-timer-bar"></div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ & Return / Exchange Policy Accordion -->
-  <section id="faq-section" class="relative z-10 py-14 sm:py-20 border-b border-[#E2DBD0] dark:border-[#3E2E33] px-4">
-    <div class="max-w-3xl mx-auto space-y-6">
-      <div class="text-center space-y-1.5">
-        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold">HELP CENTER</span>
-        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">FAQ &amp; Return / Exchange Policy</h2>
-      </div>
-
-      <div class="space-y-3 text-xs sm:text-sm">
-        <details class="group bg-white/90 dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-4">
-          <summary class="font-bold cursor-pointer list-none flex items-center justify-between text-brand-charcoal dark:text-[#F3EFEA]">
-            <span>🚚 Delivery charges aur time kitna hota hai?</span>
-            <span class="text-brand-maroon dark:text-[#E5C687] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
-          </summary>
-          <p class="mt-2.5 text-brand-muted dark:text-[#B5A8A3] leading-relaxed">Poore Pakistan mein 100% Free Delivery hai. Ready pret orders aam taur par 3 se 5 working days mein aur custom naap orders stitching ke baad dispatch kiye jate hain.</p>
-        </details>
-
-        <details class="group bg-white/90 dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-4">
-          <summary class="font-bold cursor-pointer list-none flex items-center justify-between text-brand-charcoal dark:text-[#F3EFEA]">
-            <span>🔄 Size ya design exchange/return ki kya policy hai?</span>
-            <span class="text-brand-maroon dark:text-[#E5C687] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
-          </summary>
-          <p class="mt-2.5 text-brand-muted dark:text-[#B5A8A3] leading-relaxed">Agar standard ready size mein exchange zaroori ho ya parcel mein koi defect/mistake ho, toh parcel milne ke 48 ghanton ke andar tag aur original packing ke sath WhatsApp par rabta karein. Custom naap aur customized orders final stitching ke baad return nahi hote.</p>
-        </details>
-
-        <details class="group bg-white/90 dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-4">
-          <summary class="font-bold cursor-pointer list-none flex items-center justify-between text-brand-charcoal dark:text-[#F3EFEA]">
-            <span>✂️ Women category mein sab sizes ka rate same hota hai?</span>
-            <span class="text-brand-maroon dark:text-[#E5C687] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
-          </summary>
-          <p class="mt-2.5 text-brand-muted dark:text-[#B5A8A3] leading-relaxed">Ji haan! Women category ke standard sizes (S, M, L, XL) ki base price bilkul same rehti hai. Sirf agar aap extra lace, dupatta finish ya custom length/embroidery add karwayein toh uska thora sa add-on price mein shamil hota hai.</p>
-        </details>
-
-        <details class="group bg-white/90 dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-4">
-          <summary class="font-bold cursor-pointer list-none flex items-center justify-between text-brand-charcoal dark:text-[#F3EFEA]">
-            <span>❌ Order book karne ke baad cancel kaise kar sakte hain?</span>
-            <span class="text-brand-maroon dark:text-[#E5C687] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
-          </summary>
-          <p class="mt-2.5 text-brand-muted dark:text-[#B5A8A3] leading-relaxed">Jab tak aapka order "Pending" status mein ho (dispatch na hua ho), aap Track Order ya History se khud cancel kar sakte hain.</p>
-        </details>
       </div>
     </div>
   </section>
@@ -630,7 +649,9 @@
       <div class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-[0.18em] uppercase text-brand-maroon dark:text-[#E5C687]"><span>FOLLOW ON INSTAGRAM</span></div>
       <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">@ahinoor_clothing_</h2>
       <p class="text-sm text-brand-muted dark:text-[#B5A8A3] max-w-md mx-auto leading-relaxed">Rozana ke naye designs, client videos aur stitching updates dekhne ke liye hamara official Instagram zaroor follow karein.</p>
-      <div class="pt-3"><a href="https://instagram.com/ahinoor_clothing_" target="_blank" rel="noopener" class="btn-sheen inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white text-xs font-bold tracking-[0.14em] uppercase bg-gradient-to-r from-[#D62976] via-[#962FBF] to-[#4F5BD5] hover:opacity-95 transition shadow-md"><span>VISIT @AHINOOR_CLOTHING_</span></a></div>
+      <div class="pt-3">
+        <a href="https://instagram.com/ahinoor_clothing_" target="_blank" rel="noopener" class="btn-sheen inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white text-xs font-bold tracking-[0.14em] uppercase bg-gradient-to-r from-[#D62976] via-[#962FBF] to-[#4F5BD5] hover:opacity-95 transition shadow-md"><span>VISIT @AHINOOR_CLOTHING_</span></a>
+      </div>
     </div>
   </section>
 
@@ -638,8 +659,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-[#DCD4C6] dark:border-[#3E2E33]">
         <div class="flex items-start gap-3.5">
-          <div class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-[#B68D40] to-[#6A2338] shrink-0"><img src="1000827919.jpg" onerror="this.src='https://placehold.co/112x112/6A2338/FFFFFF?text=A'" alt="Ahinoor Logo" loading="lazy" width="56" height="56" class="w-full h-full rounded-full object-contain bg-white p-0.5" /></div>
-          <div><span class="font-editorial text-2xl font-bold tracking-[0.2em] text-brand-maroon dark:text-[#E5C687]">AHINOOR</span><p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-2 leading-relaxed max-w-xs">Exclusively stitched &amp; embroidered women and girls wear. Free delivery all over Pakistan.</p></div>
+          <div class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-[#B68D40] to-[#6A2338] shrink-0">
+            <img src="1000827919.jpg" onerror="this.src='https://placehold.co/112x112/6A2338/FFFFFF?text=A'" alt="Ahinoor Logo" loading="lazy" width="56" height="56" class="w-full h-full rounded-full object-contain bg-white p-0.5" />
+          </div>
+          <div>
+            <span class="font-editorial text-2xl font-bold tracking-[0.2em] text-brand-maroon dark:text-[#E5C687]">AHINOOR</span>
+            <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-2 leading-relaxed max-w-xs">Exclusively stitched &amp; embroidered women and girls wear. Free delivery all over Pakistan.</p>
+          </div>
         </div>
         <div>
           <h4 class="text-xs font-bold uppercase tracking-[0.16em] text-brand-charcoal dark:text-[#F3EFEA] mb-3">OFFICIAL CONTACT</h4>
@@ -658,7 +684,9 @@
           </ul>
         </div>
       </div>
-      <div class="pt-6 text-center text-xs text-brand-muted dark:text-[#B5A8A3]"><span>© 2026 AHINOOR (ahinoor.online) • All Rights Reserved.</span></div>
+      <div class="pt-6 text-center text-xs text-brand-muted dark:text-[#B5A8A3]">
+        <span>© 2026 AHINOOR (ahinoor.online) • All Rights Reserved.</span>
+      </div>
     </div>
   </footer>
 
@@ -674,17 +702,25 @@
   <div id="customer-auth-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F9F6F0] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
-        <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">AHINOOR CUSTOMER</span><h3 id="auth-modal-heading" class="font-editorial text-xl sm:text-2xl font-bold">Account Login / Sign Up</h3></div>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">AHINOOR CUSTOMER</span>
+          <h3 id="auth-modal-heading" class="font-editorial text-xl sm:text-2xl font-bold">Account Login / Sign Up</h3>
+        </div>
         <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
       </div>
+
       <div class="p-6 space-y-4">
         <div id="auth-logged-in-panel" class="hidden space-y-4">
           <div class="p-3.5 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-1">
-            <div class="flex items-center justify-between"><p id="profile-display-name" class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]"></p><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 text-[10px] font-bold">Active</span></div>
+            <div class="flex items-center justify-between">
+              <p id="profile-display-name" class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]"></p>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 text-[10px] font-bold">Active</span>
+            </div>
             <p id="profile-display-email" class="text-xs text-brand-muted dark:text-[#B5A8A3]"></p>
             <p id="profile-display-phone" class="text-xs text-brand-muted dark:text-[#B5A8A3]"></p>
             <p id="profile-display-address" class="text-xs text-brand-muted dark:text-[#B5A8A3]"></p>
           </div>
+
           <form onsubmit="saveProfileChanges(event)" class="space-y-3">
             <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Update Name *</label><input type="text" id="prof-edit-name" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs" /></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -694,25 +730,35 @@
             <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Update Delivery Address *</label><textarea id="prof-edit-address" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-xs"></textarea></div>
             <button type="submit" class="btn-sheen w-full py-2.5 bg-[#176B58] hover:bg-[#115243] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">💾 SAVE ACCOUNT CHANGES</button>
           </form>
+
           <button type="button" onclick="logoutCustomerAccount()" class="w-full py-2.5 bg-red-600/10 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800 hover:bg-red-600 hover:text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">🚪 LOG OUT</button>
         </div>
 
         <div id="auth-guest-panel" class="space-y-4">
           <button type="button" onclick="loginWithGoogleAccount()" class="w-full py-3 px-4 rounded-xl bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-white border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon font-bold text-xs flex items-center justify-center gap-2.5 shadow-2xs transition">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.76-2.4 3.6v3h3.88c2.27-2.09 3.54-5.17 3.54-8.84z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.27v3.09C3.24 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.27C.46 8.23 0 10.06 0 12s.46 3.77 1.27 5.38l4.01-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.27 6.62l4.01 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.76-2.4 3.6v3h3.88c2.27-2.09 3.54-5.17 3.54-8.84z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.27v3.09C3.24 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.27C.46 8.23 0 10.06 0 12s.46 3.77 1.27 5.38l4.01-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.7 1.27 6.62l4.01 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
             <span>Continue with Google</span>
           </button>
+
           <p id="auth-google-hint" class="hidden text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 px-3 py-2 rounded-xl"></p>
+
           <div class="grid grid-cols-2 gap-2 bg-[#EBE6DC] dark:bg-[#1A1215] p-1 rounded-xl">
             <button type="button" id="auth-mode-existing-btn" onclick="setAuthModalMode('existing')" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-[#241A1E] text-brand-maroon dark:text-[#E5C687] shadow-2xs transition">Already Have Account</button>
             <button type="button" id="auth-mode-create-btn" onclick="setAuthModalMode('create')" class="py-2 rounded-lg text-xs font-bold text-brand-muted dark:text-[#B5A8A3] transition">Create Account</button>
           </div>
+
           <form id="auth-existing-form" onsubmit="submitExistingAccountLogin(event)" class="space-y-3">
             <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Gmail Or Mobile Number *</label><input type="text" id="login-identifier" required placeholder="name@gmail.com ya 03xx xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
             <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Password *</label><input type="password" id="login-password" required placeholder="Apna Password likhein" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
             <p id="auth-login-error" class="hidden text-xs text-red-600 font-semibold"></p>
             <button type="submit" class="btn-sheen w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">✓ LOGIN TO ACCOUNT</button>
           </form>
+
           <form id="auth-create-form" onsubmit="submitManualCustomerAccount(event)" class="hidden space-y-3">
             <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Full Name *</label><input type="text" id="auth-name" required placeholder="Aapka Naam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -766,7 +812,9 @@
         <div><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C687]">AHINOOR ORDERS</span><h3 class="font-editorial text-xl sm:text-2xl font-bold">History</h3></div>
         <button type="button" onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">✕</button>
       </div>
-      <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto"><div id="history-result" class="space-y-3 text-xs"><p class="text-brand-muted dark:text-[#B5A8A3]">Loading order history...</p></div></div>
+      <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div id="history-result" class="space-y-3 text-xs"><p class="text-brand-muted dark:text-[#B5A8A3]">Loading order history...</p></div>
+      </div>
     </div>
   </div>
 
@@ -825,16 +873,14 @@
     </div>
   </div>
 
-  <!-- Quick View Product Modal (With Multi-Photo Gallery & Complete The Look Suggestions) -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
-    <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
+    <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/95 dark:bg-[#3E2E33] text-brand-charcoal dark:text-white hover:bg-brand-maroon hover:text-white flex items-center justify-center transition shadow-xs">✕</button>
       <div class="grid grid-cols-1 md:grid-cols-12">
-        <div class="md:col-span-6 bg-white dark:bg-[#1A1215] flex flex-col items-center justify-center p-4 sm:p-6 space-y-3">
+        <div class="md:col-span-6 bg-white dark:bg-[#1A1215] flex items-center justify-center p-4 sm:p-6">
           <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[#F5F2EC] dark:bg-[#120B0E]"><img id="modal-img" src="" alt="Dress Preview" class="w-full h-full object-cover" /></div>
-          <div id="modal-gallery-thumbs" class="flex items-center gap-2 overflow-x-auto max-w-full py-1"></div>
         </div>
-        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-4 max-h-[85vh] overflow-y-auto">
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <span id="modal-category" class="text-[11px] font-bold uppercase tracking-widest text-brand-gold">CATEGORY</span>
             <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-bold leading-snug">Product Name</h3>
@@ -855,14 +901,7 @@
                 <option value="450|Custom Length / Heavy Embroidery (+Rs. 450)">Custom Length / Heavy Embroidery (+Rs. 450)</option>
               </select>
             </div>
-
-            <!-- Complete The Look / Related Suggestions -->
-            <div class="pt-3 border-t border-[#DFD7C8] dark:border-[#3E2E33] space-y-2">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-brand-charcoal dark:text-[#E5C687]">Complete The Look</p>
-              <div id="modal-related-list" class="grid grid-cols-3 gap-2"></div>
-            </div>
           </div>
-
           <div id="modal-action-wrap" class="space-y-2.5 pt-2">
             <button type="button" id="modal-add-btn" onclick="addModalProductToCart()" class="w-full py-3.5 px-4 bg-brand-charcoal dark:bg-[#3E2E33] hover:bg-brand-maroon text-white text-xs font-bold uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2"><span>🛍️ ADD TO ORDER BAG</span></button>
             <button type="button" id="modal-book-btn" onclick="openDirectModalCheckout()" class="btn-sheen w-full py-3.5 px-4 bg-[#176B58] hover:bg-[#115243] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2"><span>📦 BOOK ORDER DIRECTLY</span></button>
@@ -966,24 +1005,24 @@
     };
 
     const BASE_PRODUCTS = [
-      { id: 101, title: "Rose Pink Daisy Embroidered Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, urgencyTag: "", badge: "New Arrival", image: "1000827972.jpg", gallery: [], fabric: "Soft Breathable Cotton Lawn Two-Piece (Shirt & Wide-Leg Trouser)", embroidery: "Delicate White & Olive Daisy Floral Embroidery on Neckline, Sleeves & Daman" },
-      { id: 102, title: "Deep Maroon Floral Neckline Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, urgencyTag: "", badge: "New Arrival", image: "1000827973.jpg", gallery: [], fabric: "Rich Maroon Premium Linen-Cotton Stitched Two-Piece Set", embroidery: "Ivory & Sage Botanical Motif Work on Round Neckline, Cuffs & Hem" },
-      { id: 103, title: "Midnight Black Daisy Trim Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, urgencyTag: "", badge: "New Arrival", image: "1000827974.jpg", gallery: [], fabric: "Jet Black Soft Stitched Shirt & Flared Culottes", embroidery: "Keyhole Neckline & Sleeve Border White Floral Thread Embroidery" },
-      { id: 104, title: "Pastel Pink Blossom Embroidered Frock", price: 2799, category: "frocks", isNew: true, soldOut: false, urgencyTag: "", badge: "New Arrival", image: "1000827975.jpg", gallery: [], fabric: "Pure Pastel Pink Cotton Cambric Full-Sleeve Pleated Frock", embroidery: "Hand-Finished Multi-Tone Marigold & Rose Floral Stems Across Bodice & Skirt" },
-      { id: 105, title: "Olive Green Pleated Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, urgencyTag: "", badge: "New Arrival", image: "1000827976.jpg", gallery: [], fabric: "Earthy Olive Cotton-Linen Button-Down Shirt & Wide Palazzo", embroidery: "Yoke White Blossom Vine Embroidery with Gather Pleats & Side Pockets" },
-      { id: 106, title: "Royal Plum Gathered Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, urgencyTag: "", badge: "New Arrival", image: "1000827977.jpg", gallery: [], fabric: "Deep Aubergine Plum Soft Slub Cotton Co-ord Set", embroidery: "Shoulder Floral Vine Embroidery with Pearl-White Front Buttons" },
-      { id: 107, title: "Mustard Yellow Meadow Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, urgencyTag: "", badge: "New Arrival", image: "1000827978.jpg", gallery: [], fabric: "Warm Mustard Gold Breathable Cotton Shirt & Wide-Leg Trouser", embroidery: "Delicate White Daisy Sprigs on Yoke with Matching Bow Detail" },
-      { id: 108, title: "Charcoal Black Buttoned Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, urgencyTag: "", badge: "New Arrival", image: "1000827979.jpg", gallery: [], fabric: "Classic Black Cotton-Linen Collared Tunic & Wide Trouser", embroidery: "Crisp White & Sage Shoulder Floral Embroidery with Contrast Buttons" },
-      { id: 1, title: "Sage Olive Floral Pocket Co-ord Set", price: 3699, category: "girls", isNew: false, soldOut: false, urgencyTag: "", badge: "Bestseller", image: "1000827954.jpg", gallery: [], fabric: "Soft Breathable Cotton Linen Two-Piece Co-ord", embroidery: "Botanical Wildflower Vine on Neckline & Front Pockets" },
-      { id: 2, title: "Blossom Pink Pintucked Flare Frock & Culottes", price: 2650, category: "frocks", isNew: false, soldOut: false, urgencyTag: "", badge: "Festive Pick", image: "1000827955.jpg", gallery: [], fabric: "Pure Pastel Pink Lawn with Matching Trouser", embroidery: "Multi-Color Floral Border on Daman & Neckline Motif" },
-      { id: 3, title: "Lavender Mist V-Neck Embroidered Kurti Set", price: 2650, category: "women", isNew: false, soldOut: false, urgencyTag: "", badge: "Women's Edit", image: "1000827956.jpg", gallery: [], fabric: "Premium Lilac Cambric Kurti & Straight Trousers", embroidery: "Intricate Resham Floral Neckline & Sleeve Border" },
-      { id: 4, title: "Emerald Checkered Bow-Sleeve Peplum Suit", price: 2799, category: "frocks", isNew: false, soldOut: false, urgencyTag: "", badge: "Signature", image: "1000827957.jpg", gallery: [], fabric: "Woven Slub Linen Peplum with Ivory Flared Trouser", embroidery: "Double-Tiered Tie Sleeves & Pleated Front Yoke" },
-      { id: 5, title: "Ivory Cream Garden Motif Tunic & Palazzo", price: 2799, category: "women", isNew: false, soldOut: false, urgencyTag: "", badge: "Elegant", image: "1000827958.jpg", gallery: [], fabric: "Off-White Textured Cotton Tunic & Wide Palazzo", embroidery: "Pastel Meadow Floral Embroidery on Bodice & Hem" },
-      { id: 6, title: "Sky Blue Daisy Embroidered A-Line Set", price: 2799, category: "girls", isNew: false, soldOut: false, urgencyTag: "", badge: "Summer Favorite", image: "1000827959.jpg", gallery: [], fabric: "Soft Powder Blue Cotton Cambric Two-Piece", embroidery: "White & Yellow Daisy Clusters on Sleeves & Daman" },
-      { id: 7, title: "Deep Maroon Festive Threadwork Kurti", price: 3050, category: "women", isNew: false, soldOut: false, urgencyTag: "", badge: "Festive", image: "1000827960.jpg", gallery: [], fabric: "Rich Maroon Karandi-Cotton Straight Shirt & Trouser", embroidery: "Antique Gold & Ivory Floral Gala Embroidery" },
-      { id: 8, title: "Mint Green Ruffle Collar Frock Set", price: 2799, category: "frocks", isNew: false, soldOut: false, urgencyTag: "", badge: "Girls Special", image: "1000827961.jpg", gallery: [], fabric: "Pastel Mint Soft Lawn Tiered Frock & Pajama", embroidery: "Delicate Rosebud Embroidery on Peter Pan Collar" },
-      { id: 9, title: "Beige Sand Heritage Chikankari Co-ord", price: 2750, category: "women", isNew: false, soldOut: false, urgencyTag: "", badge: "Luxury Pret", image: "1000827962.jpg", gallery: [], fabric: "Warm Beige Cotton Net & Cambric Stitched Suit", embroidery: "All-Over Schiffli & Threadwork Daman Border" },
-      { id: 10, title: "Peach Coral Pleated Tunic & Culottes", price: 2650, category: "girls", isNew: false, soldOut: false, urgencyTag: "", badge: "Trending", image: "1000827963.jpg", gallery: [], fabric: "Soft Coral Peach Breathable Cotton Co-ord", embroidery: "Floral Pocket & Cuff Threadwork Detailing" }
+      { id: 101, title: "Rose Pink Daisy Embroidered Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827972.jpg", fabric: "Soft Breathable Cotton Lawn Two-Piece (Shirt & Wide-Leg Trouser)", embroidery: "Delicate White & Olive Daisy Floral Embroidery on Neckline, Sleeves & Daman" },
+      { id: 102, title: "Deep Maroon Floral Neckline Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827973.jpg", fabric: "Rich Maroon Premium Linen-Cotton Stitched Two-Piece Set", embroidery: "Ivory & Sage Botanical Motif Work on Round Neckline, Cuffs & Hem" },
+      { id: 103, title: "Midnight Black Daisy Trim Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827974.jpg", fabric: "Jet Black Soft Stitched Shirt & Flared Culottes", embroidery: "Keyhole Neckline & Sleeve Border White Floral Thread Embroidery" },
+      { id: 104, title: "Pastel Pink Blossom Embroidered Frock", price: 2799, category: "frocks", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827975.jpg", fabric: "Pure Pastel Pink Cotton Cambric Full-Sleeve Pleated Frock", embroidery: "Hand-Finished Multi-Tone Marigold & Rose Floral Stems Across Bodice & Skirt" },
+      { id: 105, title: "Olive Green Pleated Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827976.jpg", fabric: "Earthy Olive Cotton-Linen Button-Down Shirt & Wide Palazzo", embroidery: "Yoke White Blossom Vine Embroidery with Gather Pleats & Side Pockets" },
+      { id: 106, title: "Royal Plum Gathered Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827977.jpg", fabric: "Deep Aubergine Plum Soft Slub Cotton Co-ord Set", embroidery: "Shoulder Floral Vine Embroidery with Pearl-White Front Buttons" },
+      { id: 107, title: "Mustard Yellow Meadow Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827978.jpg", fabric: "Warm Mustard Gold Breathable Cotton Shirt & Wide-Leg Trouser", embroidery: "Delicate White Daisy Sprigs on Yoke with Matching Bow Detail" },
+      { id: 108, title: "Charcoal Black Buttoned Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827979.jpg", fabric: "Classic Black Cotton-Linen Collared Tunic & Wide Trouser", embroidery: "Crisp White & Sage Shoulder Floral Embroidery with Contrast Buttons" },
+      { id: 1, title: "Sage Olive Floral Pocket Co-ord Set", price: 3699, category: "girls", isNew: false, soldOut: false, badge: "Bestseller", image: "1000827954.jpg", fabric: "Soft Breathable Cotton Linen Two-Piece Co-ord", embroidery: "Botanical Wildflower Vine on Neckline & Front Pockets" },
+      { id: 2, title: "Blossom Pink Pintucked Flare Frock & Culottes", price: 2650, category: "frocks", isNew: false, soldOut: false, badge: "Festive Pick", image: "1000827955.jpg", fabric: "Pure Pastel Pink Lawn with Matching Trouser", embroidery: "Multi-Color Floral Border on Daman & Neckline Motif" },
+      { id: 3, title: "Lavender Mist V-Neck Embroidered Kurti Set", price: 2650, category: "women", isNew: false, soldOut: false, badge: "Women's Edit", image: "1000827956.jpg", fabric: "Premium Lilac Cambric Kurti & Straight Trousers", embroidery: "Intricate Resham Floral Neckline & Sleeve Border" },
+      { id: 4, title: "Emerald Checkered Bow-Sleeve Peplum Suit", price: 2799, category: "frocks", isNew: false, soldOut: false, badge: "Signature", image: "1000827957.jpg", fabric: "Woven Slub Linen Peplum with Ivory Flared Trouser", embroidery: "Double-Tiered Tie Sleeves & Pleated Front Yoke" },
+      { id: 5, title: "Ivory Cream Garden Motif Tunic & Palazzo", price: 2799, category: "women", isNew: false, soldOut: false, badge: "Elegant", image: "1000827958.jpg", fabric: "Off-White Textured Cotton Tunic & Wide Palazzo", embroidery: "Pastel Meadow Floral Embroidery on Bodice & Hem" },
+      { id: 6, title: "Sky Blue Daisy Embroidered A-Line Set", price: 2799, category: "girls", isNew: false, soldOut: false, badge: "Summer Favorite", image: "1000827959.jpg", fabric: "Soft Powder Blue Cotton Cambric Two-Piece", embroidery: "White & Yellow Daisy Clusters on Sleeves & Daman" },
+      { id: 7, title: "Deep Maroon Festive Threadwork Kurti", price: 3050, category: "women", isNew: false, soldOut: false, badge: "Festive", image: "1000827960.jpg", fabric: "Rich Maroon Karandi-Cotton Straight Shirt & Trouser", embroidery: "Antique Gold & Ivory Floral Gala Embroidery" },
+      { id: 8, title: "Mint Green Ruffle Collar Frock Set", price: 2799, category: "frocks", isNew: false, soldOut: false, badge: "Girls Special", image: "1000827961.jpg", fabric: "Pastel Mint Soft Lawn Tiered Frock & Pajama", embroidery: "Delicate Rosebud Embroidery on Peter Pan Collar" },
+      { id: 9, title: "Beige Sand Heritage Chikankari Co-ord", price: 2750, category: "women", isNew: false, soldOut: false, badge: "Luxury Pret", image: "1000827962.jpg", fabric: "Warm Beige Cotton Net & Cambric Stitched Suit", embroidery: "All-Over Schiffli & Threadwork Daman Border" },
+      { id: 10, title: "Peach Coral Pleated Tunic & Culottes", price: 2650, category: "girls", isNew: false, soldOut: false, badge: "Trending", image: "1000827963.jpg", fabric: "Soft Coral Peach Breathable Cotton Co-ord", embroidery: "Floral Pocket & Cuff Threadwork Detailing" }
     ];
 
     window.PRODUCTS = [...BASE_PRODUCTS].map(p => ({ ...p, configKey: String(p.id) }));
@@ -1062,11 +1101,18 @@
     window.formatPKR = (amount) => 'Rs. ' + Math.max(0, Math.round(Number(amount))).toLocaleString('en-PK');
 
     window.applySeasonalAnimation = function(modeOverride = null) {
-      const layer = document.getElementById('seasonal-bg-layer'); const badge = document.getElementById('season-badge-pill'); if (!layer) return;
+      const layer = document.getElementById('seasonal-bg-layer');
+      const badge = document.getElementById('season-badge-pill');
+      if (!layer) return;
+
       const mode = modeOverride || window.SEASON_MODE || 'auto';
       let activeSeason = 'winter';
       if (mode === 'winter' || mode === 'summer') activeSeason = mode;
-      else { const m = new Date().getMonth(); activeSeason = (m === 10 || m === 11 || m === 0 || m === 1) ? 'winter' : 'summer'; }
+      else {
+        const m = new Date().getMonth();
+        activeSeason = (m === 10 || m === 11 || m === 0 || m === 1) ? 'winter' : 'summer';
+      }
+
       if (badge) badge.textContent = activeSeason === 'winter' ? '❄️ Winter Collection' : '☀️ Summer Breeze';
 
       layer.innerHTML = '';
@@ -1074,7 +1120,9 @@
         const p = document.createElement('span');
         p.className = activeSeason === 'winter' ? 'season-particle-winter' : 'season-particle-summer';
         const size = activeSeason === 'winter' ? (5 + (i % 5) * 2) : (7 + (i % 4) * 2);
-        const left = ((i * 6.2) % 98) + 1; const duration = 12 + (i % 6) * 2.4; const delay = -(i * 1.4);
+        const left = ((i * 6.2) % 98) + 1;
+        const duration = 12 + (i % 6) * 2.4;
+        const delay = -(i * 1.4);
         p.style.width = `${size}px`; p.style.height = `${size}px`; p.style.left = `${left}%`;
         p.style.animationDuration = `${duration}s`; p.style.animationDelay = `${delay}s`;
         layer.appendChild(p);
@@ -1082,8 +1130,11 @@
     };
 
     window.renderSpotlightArticleAd = function() {
-      const ad = window.SPOTLIGHT_AD; const box = document.getElementById('spotlight-article-ad'); if (!box) return;
+      const ad = window.SPOTLIGHT_AD;
+      const box = document.getElementById('spotlight-article-ad');
+      if (!box) return;
       if (!ad || !ad.active || (!ad.title && !ad.articleKey)) { box.classList.add('hidden'); return; }
+
       const linkedProd = ad.articleKey ? window.PRODUCTS.find(p => String(p.configKey) === String(ad.articleKey) || String(p.id) === String(ad.articleKey)) : null;
       const img = ad.image || (linkedProd ? linkedProd.image : '1000827972.jpg');
       const title = ad.title || (linkedProd ? linkedProd.title : 'Special Article');
@@ -1091,15 +1142,18 @@
       const discVal = Number(ad.discVal || 0);
       const discText = discVal > 0 ? (ad.discType === 'percent' ? `${discVal}% OFF` : `RS. ${discVal} OFF`) : 'SPECIAL OFFER';
 
-      document.getElementById('spot-ad-img').src = img; document.getElementById('spot-ad-title').textContent = title;
-      document.getElementById('spot-ad-desc').textContent = desc; document.getElementById('spot-ad-discount-badge').textContent = discText;
+      document.getElementById('spot-ad-img').src = img;
+      document.getElementById('spot-ad-title').textContent = title;
+      document.getElementById('spot-ad-desc').textContent = desc;
+      document.getElementById('spot-ad-discount-badge').textContent = discText;
       box.classList.remove('hidden');
     };
 
     window.dismissSpotlightAd = function() { const box = document.getElementById('spotlight-article-ad'); if (box) box.classList.add('hidden'); };
 
     window.openSpotlightAdSuit = function() {
-      const ad = window.SPOTLIGHT_AD; if (!ad) return;
+      const ad = window.SPOTLIGHT_AD;
+      if (!ad) return;
       const linkedProd = ad.articleKey ? window.PRODUCTS.find(p => String(p.configKey) === String(ad.articleKey) || String(p.id) === String(ad.articleKey)) : null;
       if (linkedProd) openProductModal(linkedProd.id);
       else document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
@@ -1121,13 +1175,16 @@
       };
       try { localStorage.setItem('ahinoor_active_customer', JSON.stringify(cleanAcc)); } catch (e) {}
 
-      const list = getCustomerAccounts(); const pKey = normalizePhoneKey(cleanAcc.phone); const eKey = normalizeEmailKey(cleanAcc.email);
+      const list = getCustomerAccounts();
+      const pKey = normalizePhoneKey(cleanAcc.phone);
+      const eKey = normalizeEmailKey(cleanAcc.email);
       const idx = list.findIndex(item => (eKey && normalizeEmailKey(item.email) === eKey) || (pKey.length >= 10 && normalizePhoneKey(item.phone) === pKey));
       if (idx > -1) list[idx] = { ...list[idx], ...cleanAcc, password: cleanAcc.password || list[idx].password || '' };
       else list.unshift(cleanAcc);
       saveCustomerAccounts(list);
 
-      syncCustomerFieldsToForms(cleanAcc); updateHeaderAccountUI(cleanAcc);
+      syncCustomerFieldsToForms(cleanAcc);
+      updateHeaderAccountUI(cleanAcc);
       return cleanAcc;
     };
 
@@ -1139,74 +1196,121 @@
       if (acc.address) { if (document.getElementById('ord-address')) document.getElementById('ord-address').value = acc.address; if (document.getElementById('naap-address')) document.getElementById('naap-address').value = acc.address; }
     }
 
-    function updateHeaderAccountUI(acc) { const dot = document.getElementById('auth-status-dot'); if (dot) dot.classList.toggle('hidden', !(acc && (acc.email || acc.phone))); }
+    function updateHeaderAccountUI(acc) {
+      const dot = document.getElementById('auth-status-dot');
+      if (dot) dot.classList.toggle('hidden', !(acc && (acc.email || acc.phone)));
+    }
 
     function refreshAuthModalPanels() {
-      const acc = window.getActiveCustomerSession(); const loggedPanel = document.getElementById('auth-logged-in-panel'); const guestPanel = document.getElementById('auth-guest-panel'); const heading = document.getElementById('auth-modal-heading');
+      const acc = window.getActiveCustomerSession();
+      const loggedPanel = document.getElementById('auth-logged-in-panel');
+      const guestPanel = document.getElementById('auth-guest-panel');
+      const heading = document.getElementById('auth-modal-heading');
+
       if (acc && (acc.email || acc.phone) && acc.name) {
-        if (heading) heading.textContent = 'My Account'; if (loggedPanel) loggedPanel.classList.remove('hidden'); if (guestPanel) guestPanel.classList.add('hidden');
-        document.getElementById('profile-display-name').textContent = acc.name; document.getElementById('profile-display-email').textContent = `Gmail: ${acc.email || 'Not set'}`;
-        document.getElementById('profile-display-phone').textContent = `Phone: ${acc.phone || 'Not set'}`; document.getElementById('profile-display-address').textContent = `Address: ${acc.address || 'Not set'}`;
-        document.getElementById('prof-edit-name').value = acc.name || ''; document.getElementById('prof-edit-phone').value = acc.phone || '';
-        document.getElementById('prof-edit-password').value = ''; document.getElementById('prof-edit-address').value = acc.address || '';
+        if (heading) heading.textContent = 'My Account';
+        if (loggedPanel) loggedPanel.classList.remove('hidden');
+        if (guestPanel) guestPanel.classList.add('hidden');
+        document.getElementById('profile-display-name').textContent = acc.name;
+        document.getElementById('profile-display-email').textContent = `Gmail: ${acc.email || 'Not set'}`;
+        document.getElementById('profile-display-phone').textContent = `Phone: ${acc.phone || 'Not set'}`;
+        document.getElementById('profile-display-address').textContent = `Address: ${acc.address || 'Not set'}`;
+        document.getElementById('prof-edit-name').value = acc.name || '';
+        document.getElementById('prof-edit-phone').value = acc.phone || '';
+        document.getElementById('prof-edit-password').value = '';
+        document.getElementById('prof-edit-address').value = acc.address || '';
       } else {
-        if (heading) heading.textContent = 'Account Login / Sign Up'; if (loggedPanel) loggedPanel.classList.add('hidden'); if (guestPanel) guestPanel.classList.remove('hidden');
+        if (heading) heading.textContent = 'Account Login / Sign Up';
+        if (loggedPanel) loggedPanel.classList.add('hidden');
+        if (guestPanel) guestPanel.classList.remove('hidden');
       }
     }
 
     window.saveProfileChanges = function(e) {
-      e.preventDefault(); const acc = window.getActiveCustomerSession(); if (!acc) return;
+      e.preventDefault();
+      const acc = window.getActiveCustomerSession();
+      if (!acc) return;
       const updated = window.setActiveCustomerSession({
-        ...acc, name: document.getElementById('prof-edit-name').value.trim() || acc.name,
+        ...acc,
+        name: document.getElementById('prof-edit-name').value.trim() || acc.name,
         phone: document.getElementById('prof-edit-phone').value.trim() || acc.phone,
         password: document.getElementById('prof-edit-password').value.trim() || acc.password || '',
         address: document.getElementById('prof-edit-address').value.trim() || acc.address
       });
       if (window.persistCustomerAccountCloud) window.persistCustomerAccountCloud(updated);
-      refreshAuthModalPanels(); window.showToast("Account details updated ✓");
+      refreshAuthModalPanels();
+      window.showToast("Account details updated ✓");
     };
 
-    window.logoutCustomerAccount = function() { try { localStorage.removeItem('ahinoor_active_customer'); } catch (e) {} updateHeaderAccountUI(null); refreshAuthModalPanels(); window.showToast("Logged out"); };
+    window.logoutCustomerAccount = function() {
+      try { localStorage.removeItem('ahinoor_active_customer'); } catch (e) {}
+      updateHeaderAccountUI(null); refreshAuthModalPanels(); window.showToast("Logged out");
+    };
 
     window.setAuthModalMode = function(mode) {
-      const exBtn = document.getElementById('auth-mode-existing-btn'); const crBtn = document.getElementById('auth-mode-create-btn');
-      const exForm = document.getElementById('auth-existing-form'); const crForm = document.getElementById('auth-create-form');
-      const errEl = document.getElementById('auth-login-error'); if (errEl) errEl.classList.add('hidden');
+      const exBtn = document.getElementById('auth-mode-existing-btn');
+      const crBtn = document.getElementById('auth-mode-create-btn');
+      const exForm = document.getElementById('auth-existing-form');
+      const crForm = document.getElementById('auth-create-form');
+      const errEl = document.getElementById('auth-login-error');
+      if (errEl) errEl.classList.add('hidden');
+
       if (mode === 'create') {
-        crBtn.classList.add('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs'); crBtn.classList.remove('text-brand-muted', 'dark:text-[#B5A8A3]');
-        exBtn.classList.remove('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs'); exBtn.classList.add('text-brand-muted', 'dark:text-[#B5A8A3]');
+        crBtn.classList.add('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs');
+        crBtn.classList.remove('text-brand-muted', 'dark:text-[#B5A8A3]');
+        exBtn.classList.remove('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs');
+        exBtn.classList.add('text-brand-muted', 'dark:text-[#B5A8A3]');
         crForm.classList.remove('hidden'); exForm.classList.add('hidden');
       } else {
-        exBtn.classList.add('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs'); exBtn.classList.remove('text-brand-muted', 'dark:text-[#B5A8A3]');
-        crBtn.classList.remove('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs'); crBtn.classList.add('text-brand-muted', 'dark:text-[#B5A8A3]');
+        exBtn.classList.add('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs');
+        exBtn.classList.remove('text-brand-muted', 'dark:text-[#B5A8A3]');
+        crBtn.classList.remove('bg-white', 'dark:bg-[#241A1E]', 'text-brand-maroon', 'dark:text-[#E5C687]', 'shadow-2xs');
+        crBtn.classList.add('text-brand-muted', 'dark:text-[#B5A8A3]');
         exForm.classList.remove('hidden'); crForm.classList.add('hidden');
       }
     };
 
     window.openAuthModal = function(afterAction = null) {
-      pendingAfterAuthAction = afterAction; const hintEl = document.getElementById('auth-google-hint'); if (hintEl) hintEl.classList.add('hidden');
-      const list = getCustomerAccounts(); const seed = list[0] || {};
+      pendingAfterAuthAction = afterAction;
+      const hintEl = document.getElementById('auth-google-hint');
+      if (hintEl) hintEl.classList.add('hidden');
+      const list = getCustomerAccounts();
+      const seed = list[0] || {};
       if (document.getElementById('login-identifier')) document.getElementById('login-identifier').value = seed.email || seed.phone || '';
       if (document.getElementById('login-password')) document.getElementById('login-password').value = '';
-      ['auth-name', 'auth-email', 'auth-phone', 'auth-password', 'auth-address'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-      refreshAuthModalPanels(); window.setAuthModalMode(list.length > 0 ? 'existing' : 'create');
-      const m = document.getElementById('customer-auth-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      if (document.getElementById('auth-name')) document.getElementById('auth-name').value = '';
+      if (document.getElementById('auth-email')) document.getElementById('auth-email').value = '';
+      if (document.getElementById('auth-phone')) document.getElementById('auth-phone').value = '';
+      if (document.getElementById('auth-password')) document.getElementById('auth-password').value = '';
+      if (document.getElementById('auth-address')) document.getElementById('auth-address').value = '';
+      refreshAuthModalPanels();
+      window.setAuthModalMode(list.length > 0 ? 'existing' : 'create');
+      const m = document.getElementById('customer-auth-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
     };
 
     window.closeAuthModal = () => { const m = document.getElementById('customer-auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
 
     window.submitExistingAccountLogin = async function(e) {
-      e.preventDefault(); const rawId = document.getElementById('login-identifier').value.trim(); const pwVal = document.getElementById('login-password').value.trim();
-      const errEl = document.getElementById('auth-login-error'); errEl.classList.add('hidden');
-      const eKey = normalizeEmailKey(rawId); const pKey = normalizePhoneKey(rawId); let list = getCustomerAccounts();
+      e.preventDefault();
+      const rawId = document.getElementById('login-identifier').value.trim();
+      const pwVal = document.getElementById('login-password').value.trim();
+      const errEl = document.getElementById('auth-login-error');
+      errEl.classList.add('hidden');
+
+      const eKey = normalizeEmailKey(rawId);
+      const pKey = normalizePhoneKey(rawId);
+      let list = getCustomerAccounts();
 
       if (window.fetchCloudCustomerAccounts) {
         const cloudAccs = await window.fetchCloudCustomerAccounts();
         if (cloudAccs && cloudAccs.length > 0) {
           cloudAccs.forEach(ca => {
-            const cpKey = normalizePhoneKey(ca.phone); const ceKey = normalizeEmailKey(ca.email);
+            const cpKey = normalizePhoneKey(ca.phone);
+            const ceKey = normalizeEmailKey(ca.email);
             const i = list.findIndex(x => (ceKey && normalizeEmailKey(x.email) === ceKey) || (cpKey.length >= 10 && normalizePhoneKey(x.phone) === cpKey));
-            if (i > -1) list[i] = { ...list[i], ...ca }; else list.push(ca);
+            if (i > -1) list[i] = { ...list[i], ...ca };
+            else list.push(ca);
           });
           saveCustomerAccounts(list);
         }
@@ -1217,26 +1321,36 @@
       if (matched.password && matched.password !== pwVal) { errEl.textContent = "Password galat hai! Dobara try karein."; errEl.classList.remove('hidden'); return; }
 
       const savedAcc = window.setActiveCustomerSession({ ...matched, password: matched.password || pwVal });
-      window.closeAuthModal(); window.showToast(`Welcome back, ${savedAcc.name}! ✓`);
+      window.closeAuthModal();
+      window.showToast(`Welcome back, ${savedAcc.name}! ✓`);
       if (typeof pendingAfterAuthAction === 'function') { const cb = pendingAfterAuthAction; pendingAfterAuthAction = null; cb(); }
     };
 
     window.submitManualCustomerAccount = function(e) {
       e.preventDefault();
       const savedAcc = window.setActiveCustomerSession({
-        name: document.getElementById('auth-name').value.trim(), email: document.getElementById('auth-email').value.trim().toLowerCase(),
-        phone: document.getElementById('auth-phone').value.trim(), password: document.getElementById('auth-password').value.trim(),
-        address: document.getElementById('auth-address').value.trim(), provider: 'manual'
+        name: document.getElementById('auth-name').value.trim(),
+        email: document.getElementById('auth-email').value.trim().toLowerCase(),
+        phone: document.getElementById('auth-phone').value.trim(),
+        password: document.getElementById('auth-password').value.trim(),
+        address: document.getElementById('auth-address').value.trim(),
+        provider: 'manual'
       });
-      window.closeAuthModal(); window.showToast(`Account created for ${savedAcc.name}! ✓`);
+      window.closeAuthModal();
+      window.showToast(`Account created for ${savedAcc.name}! ✓`);
       if (window.persistCustomerAccountCloud) window.persistCustomerAccountCloud(savedAcc);
       if (typeof pendingAfterAuthAction === 'function') { const cb = pendingAfterAuthAction; pendingAfterAuthAction = null; cb(); }
     };
 
     window.completeGoogleSignInSession = function(googleUser) {
-      const email = (googleUser.email || '').trim().toLowerCase(); const existing = getCustomerAccounts().find(a => email && normalizeEmailKey(a.email) === email);
-      const savedAcc = window.setActiveCustomerSession({ name: googleUser.displayName || existing?.name || 'Ahinoor Customer', email, phone: existing?.phone || '', password: existing?.password || '', address: existing?.address || '', provider: 'google' });
-      window.closeAuthModal(); window.showToast(`Logged in with Google (${savedAcc.email}) ✓`);
+      const email = (googleUser.email || '').trim().toLowerCase();
+      const existing = getCustomerAccounts().find(a => email && normalizeEmailKey(a.email) === email);
+      const savedAcc = window.setActiveCustomerSession({
+        name: googleUser.displayName || existing?.name || 'Ahinoor Customer',
+        email, phone: existing?.phone || '', password: existing?.password || '', address: existing?.address || '', provider: 'google'
+      });
+      window.closeAuthModal();
+      window.showToast(`Logged in with Google (${savedAcc.email}) ✓`);
       if (window.persistCustomerAccountCloud) window.persistCustomerAccountCloud(savedAcc);
       if (typeof pendingAfterAuthAction === 'function') { const cb = pendingAfterAuthAction; pendingAfterAuthAction = null; cb(); }
     };
@@ -1251,15 +1365,19 @@
     window.setMobileActiveTab = (el) => { if (!el) return; document.querySelectorAll('.v10-mob-btn').forEach(b => b.classList.remove('is-active')); el.classList.add('is-active'); };
 
     window.populateCustomArticleSelect = function() {
-      const sel = document.getElementById('naap-article-select'); if (!sel) return;
+      const sel = document.getElementById('naap-article-select');
+      if (!sel) return;
       const curVal = sel.value;
       sel.innerHTML = `<option value="">-- Optional: Pick An Article --</option>` + window.PRODUCTS.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
       if (curVal) sel.value = curVal;
     };
 
     window.handleCustomArticlePick = function(prodId) {
-      if (!prodId) return; const prod = window.PRODUCTS.find(p => String(p.id) === String(prodId)); if (!prod) return;
-      customUploadedPhotoData = ''; const fileInp = document.getElementById('naap-custom-image'); if (fileInp) fileInp.value = '';
+      if (!prodId) return;
+      const prod = window.PRODUCTS.find(p => String(p.id) === String(prodId));
+      if (!prod) return;
+      customUploadedPhotoData = '';
+      const fileInp = document.getElementById('naap-custom-image'); if (fileInp) fileInp.value = '';
       lockedCustomDress = { id: prod.id, title: prod.title, image: prod.image };
       const banner = document.getElementById('naap-selected-dress-banner');
       if (banner) { document.getElementById('naap-selected-dress-img').src = prod.image; document.getElementById('naap-selected-dress-title').textContent = prod.title; banner.classList.remove('hidden'); }
@@ -1271,9 +1389,11 @@
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const canvas = document.createElement('canvas'); let w = img.width; let h = img.height;
+            const canvas = document.createElement('canvas');
+            let w = img.width; let h = img.height;
             if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-            canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = () => resolve(ev.target.result); img.src = ev.target.result;
@@ -1283,8 +1403,10 @@
     }
 
     window.handleCustomUploadedPic = async function(inputEl) {
-      const file = inputEl && inputEl.files ? inputEl.files[0] : null; if (!file) return;
-      const compressed = await compressCustomUpload(file, 800, 0.78); customUploadedPhotoData = compressed;
+      const file = inputEl && inputEl.files ? inputEl.files[0] : null;
+      if (!file) return;
+      const compressed = await compressCustomUpload(file, 800, 0.78);
+      customUploadedPhotoData = compressed;
       const sel = document.getElementById('naap-article-select'); if (sel) sel.value = '';
       lockedCustomDress = { id: 'custom-pic-' + Date.now(), title: `Custom Picture Design (${file.name})`, image: compressed };
       const banner = document.getElementById('naap-selected-dress-banner');
@@ -1292,15 +1414,26 @@
     };
 
     window.syncCategoryCircleImages = function() {
-      const allFirst = window.PRODUCTS[0]; const newItems = window.PRODUCTS.filter(p => p.isNew);
-      const newCatItem = document.getElementById('cat-item-new'); const newBadge = document.getElementById('cat-badge-new'); const mobileNewLink = document.getElementById('mobile-new-link');
+      const allFirst = window.PRODUCTS[0];
+      const newItems = window.PRODUCTS.filter(p => p.isNew);
+      const newCatItem = document.getElementById('cat-item-new');
+      const newBadge = document.getElementById('cat-badge-new');
+      const mobileNewLink = document.getElementById('mobile-new-link');
+
       if (newItems.length === 0) {
         if (newCatItem) newCatItem.classList.add('hidden'); if (newBadge) newBadge.classList.add('hidden'); if (mobileNewLink) mobileNewLink.classList.add('hidden');
         if (window.currentFilter === 'new') window.currentFilter = 'all';
       } else {
         if (newCatItem) newCatItem.classList.remove('hidden'); if (newBadge) newBadge.classList.remove('hidden'); if (mobileNewLink) mobileNewLink.classList.remove('hidden');
       }
-      const map = [['cat-img-all', allFirst], ['cat-img-new', newItems[0]], ['cat-img-girls', window.PRODUCTS.find(p => p.category === 'girls') || allFirst], ['cat-img-women', window.PRODUCTS.find(p => p.category === 'women') || allFirst], ['cat-img-frocks', window.PRODUCTS.find(p => p.category === 'frocks') || allFirst]];
+
+      const map = [
+        ['cat-img-all', allFirst],
+        ['cat-img-new', newItems[0]],
+        ['cat-img-girls', window.PRODUCTS.find(p => p.category === 'girls') || allFirst],
+        ['cat-img-women', window.PRODUCTS.find(p => p.category === 'women') || allFirst],
+        ['cat-img-frocks', window.PRODUCTS.find(p => p.category === 'frocks') || allFirst]
+      ];
       map.forEach(([elId, prod]) => { const imgEl = document.getElementById(elId); if (imgEl && prod && prod.image) imgEl.src = prod.image; });
     };
 
@@ -1308,8 +1441,10 @@
     function findTierRangeForItems(items) { if (!Array.isArray(items) || items.length === 0) return null; return KIDS_SIZE_TIERS.find(t => String(items[0].size || '').includes(t.label)) || null; }
 
     function redirectMismatchToCustomNaap(ageText, tierObj) {
-      const primaryItem = pendingCheckoutItems[0] || {}; const prodMatch = window.PRODUCTS.find(p => String(p.id) === String(primaryItem.id) || p.title === primaryItem.title);
-      const dressTitle = primaryItem.title || (prodMatch ? prodMatch.title : 'Selected Dress'); const dressImg = primaryItem.image || (prodMatch ? prodMatch.image : '1000827972.jpg');
+      const primaryItem = pendingCheckoutItems[0] || {};
+      const prodMatch = window.PRODUCTS.find(p => String(p.id) === String(primaryItem.id) || p.title === primaryItem.title);
+      const dressTitle = primaryItem.title || (prodMatch ? prodMatch.title : 'Selected Dress');
+      const dressImg = primaryItem.image || (prodMatch ? prodMatch.image : '1000827972.jpg');
       const chosenFabric = document.getElementById('ord-fabric')?.value || 'Soft Cotton';
 
       lockedCustomDress = { id: primaryItem.id || (prodMatch ? prodMatch.id : Date.now()), title: dressTitle, image: dressImg };
@@ -1326,7 +1461,8 @@
       if (document.getElementById('naap-notes')) document.getElementById('naap-notes').value = `Fabric: ${chosenFabric} | Selected Tier: ${tierObj.label} | Entered Age: ${ageText} (Needs custom size & WhatsApp price quote)`;
 
       const warnEl = document.getElementById('ord-age-warning'); if (warnEl) warnEl.classList.add('hidden');
-      closeCheckoutFormModal(); window.showToast(`Wrong age for ${tierObj.label}! Redirecting to Custom Naap for WhatsApp price quote.`);
+      closeCheckoutFormModal();
+      window.showToast(`Wrong age for ${tierObj.label}! Redirecting to Custom Naap for WhatsApp price quote.`);
       document.getElementById('custom-naap')?.scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1334,8 +1470,10 @@
       const warnEl = document.getElementById('ord-age-warning'); if (!warnEl) return;
       const tierObj = findTierRangeForItems(pendingCheckoutItems); const ageNum = parseAgeNumber(val);
       if (!tierObj || Number.isNaN(ageNum)) { warnEl.classList.add('hidden'); return; }
-      if (ageNum < tierObj.minAge || ageNum > tierObj.maxAge) { warnEl.textContent = `Wrong age (${ageNum} yrs) for ${tierObj.label}. Submitting will send "${pendingCheckoutItems[0]?.title}" to Custom Naap where price will be shared on WhatsApp.`; warnEl.classList.remove('hidden'); }
-      else warnEl.classList.add('hidden');
+      if (ageNum < tierObj.minAge || ageNum > tierObj.maxAge) {
+        warnEl.textContent = `Wrong age (${ageNum} yrs) for ${tierObj.label}. Submitting will send "${pendingCheckoutItems[0]?.title}" to Custom Naap where price will be shared on WhatsApp.`;
+        warnEl.classList.remove('hidden');
+      } else warnEl.classList.add('hidden');
     };
 
     window.clearLockedCustomDress = function() {
@@ -1366,10 +1504,12 @@
       const receiptHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><title>AHINOOR Receipt - ${safeOrderId}</title><style>body{font-family:Arial,sans-serif;background:#F5F2EC;color:#242021;padding:24px;margin:0}.card{max-width:680px;margin:0 auto;background:#FFF;border:1px solid #DFD7C8;border-radius:20px;padding:28px}.top{display:flex;justify-content:space-between;border-bottom:2px solid #6A2338;padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap}.brand{font-size:26px;font-weight:700;color:#6A2338;letter-spacing:3px}.meta{background:#FAF7F2;border:1px solid #E5DEC9;border-radius:12px;padding:14px;font-size:13px;line-height:1.6;margin-bottom:18px}table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px}th{background:#6A2338;color:#FFF;padding:9px 8px;text-align:left;border:1px solid #6A2338}.total{background:#F7EFE6;border:1px solid #6A2338;color:#6A2338;font-weight:700;font-size:15px;padding:12px;border-radius:10px;text-align:right}.foot{margin-top:18px;font-size:12px;color:#6B6365;text-align:center}</style></head><body><div class="card"><div class="top"><div><div class="brand">AHINOOR</div><small>Stitched &amp; Embroidered Women &amp; Girls Wear</small></div><div style="text-align:right;"><div style="font-size:12px;font-weight:700;color:#176B58;">ORDER RECEIPT</div><div style="font-size:18px;font-weight:700;color:#6A2338;">${safeOrderId}</div><small>${dateStr}</small></div></div><div class="meta"><div><strong>Customer Name:</strong> ${safeName}</div><div><strong>Phone Number:</strong> ${safePhone}</div><div><strong>Delivery Address / Notes:</strong> ${safeAddress}</div></div><table><thead><tr><th>#</th><th>Item</th><th>Size, Fabric &amp; Age</th><th>Qty</th><th>Amount</th></tr></thead><tbody>${rowsHtml}</tbody></table><div class="total">Shipping: FREE DELIVERY | Total: ${safeTotal ? formatPKR(safeTotal) : 'Price Will Be Shared On WhatsApp'}</div><div class="foot">AHINOOR (ahinoor.online) • WhatsApp: +92 315 4124959</div></div></body></html>`;
 
       try {
-        const blob = new Blob([receiptHtml], { type: 'text/html;charset=utf-8' }); const url = URL.createObjectURL(blob);
+        const blob = new Blob([receiptHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
         const link = document.createElement('a'); link.href = url; link.download = `Ahinoor_Receipt_${safeOrderId}.html`;
         document.body.appendChild(link); link.click(); document.body.removeChild(link);
-        window.open(url, '_blank', 'noopener'); setTimeout(() => URL.revokeObjectURL(url), 15000);
+        window.open(url, '_blank', 'noopener');
+        setTimeout(() => URL.revokeObjectURL(url), 15000);
       } catch (_) {}
     };
 
@@ -1388,7 +1528,8 @@
         return;
       }
 
-      const saleName = se.name.trim(); const offLabel = Number(se.value) > 0 ? (se.type === 'percent' ? `${se.value}% OFF` : `RS. ${se.value} OFF`) : 'SPECIAL OFFER';
+      const saleName = se.name.trim();
+      const offLabel = Number(se.value) > 0 ? (se.type === 'percent' ? `${se.value}% OFF` : `RS. ${se.value} OFF`) : 'SPECIAL OFFER';
       if (strip) { strip.classList.remove('hidden'); if (stripBadge) stripBadge.textContent = `🎉 ${saleName.toUpperCase()}`; if (stripText) stripText.textContent = `${saleName} is LIVE — ${offLabel} + 100% Free Delivery All Over Pakistan!`; }
       if (heroPill) heroPill.textContent = `🎉 ${saleName} (${offLabel}) • Free Delivery All Over Pakistan`;
       if (catCard) { catCard.classList.remove('hidden'); if (catTag) catTag.textContent = `🎉 ${saleName.toUpperCase()} ADVERTISEMENT`; if (catTitle) catTitle.textContent = `${saleName} — ${offLabel} on Ahinoor Collection!`; if (catSub) catSub.textContent = `Hurry & book your favorite stitched or embroidered suit with free delivery across Pakistan.`; }
@@ -1400,7 +1541,9 @@
     function resolveDiscountRule(product) {
       const ov = product && product.configKey && window.SUIT_OVERRIDES ? window.SUIT_OVERRIDES[product.configKey] : null;
       if (ov && ov.discount && Number(ov.discount.value) > 0) return { type: ov.discount.type, value: Number(ov.discount.value), labelPrefix: '' };
-      if (window.SPOTLIGHT_AD && window.SPOTLIGHT_AD.active && String(window.SPOTLIGHT_AD.articleKey) === String(product?.configKey) && Number(window.SPOTLIGHT_AD.discVal) > 0) return { type: window.SPOTLIGHT_AD.discType || 'percent', value: Number(window.SPOTLIGHT_AD.discVal), labelPrefix: 'SPECIAL AD • ' };
+      if (window.SPOTLIGHT_AD && window.SPOTLIGHT_AD.active && String(window.SPOTLIGHT_AD.articleKey) === String(product?.configKey) && Number(window.SPOTLIGHT_AD.discVal) > 0) {
+        return { type: window.SPOTLIGHT_AD.discType || 'percent', value: Number(window.SPOTLIGHT_AD.discVal), labelPrefix: 'SPECIAL AD • ' };
+      }
       if (window.SALE_EVENT && window.SALE_EVENT.name && Number(window.SALE_EVENT.value) > 0) return { type: window.SALE_EVENT.type, value: Number(window.SALE_EVENT.value), labelPrefix: window.SALE_EVENT.name + ' • ' };
       if (window.GLOBAL_DISCOUNT && Number(window.GLOBAL_DISCOUNT.value) > 0) return { type: window.GLOBAL_DISCOUNT.type, value: Number(window.GLOBAL_DISCOUNT.value), labelPrefix: '' };
       return null;
@@ -1409,12 +1552,14 @@
     window.getEffectivePrice = function(basePrice, product) {
       let price = Number(basePrice); const rule = resolveDiscountRule(product);
       if (!rule) return Math.max(0, Math.round(price));
-      if (rule.type === 'percent') price = price - (price * rule.value / 100); else price = price - rule.value;
+      if (rule.type === 'percent') price = price - (price * rule.value / 100);
+      else price = price - rule.value;
       return Math.max(0, Math.round(price));
     };
 
     window.getTopDiscountBanner = function(product) {
-      const rule = resolveDiscountRule(product); const eff = window.getEffectivePrice(product.price, product); const saved = Math.max(0, Math.round(Number(product.price) - eff));
+      const rule = resolveDiscountRule(product); const eff = window.getEffectivePrice(product.price, product);
+      const saved = Math.max(0, Math.round(Number(product.price) - eff));
       if (rule && saved > 0) { const offText = rule.type === 'percent' ? `${rule.value}% OFF` : `RS. ${rule.value} OFF`; return `${rule.labelPrefix}${offText} • SAVE ${formatPKR(saved)}`; }
       if (window.SALE_EVENT && window.SALE_EVENT.name) return `🔥 ${window.SALE_EVENT.name.toUpperCase()} SPECIAL`;
       return '';
@@ -1424,7 +1569,8 @@
       const isDark = document.documentElement.classList.contains('dark');
       document.body.classList.toggle('dark-mode', isDark);
       const moonIcon = document.getElementById('theme-icon-moon'); const sunIcon = document.getElementById('theme-icon-sun');
-      if (moonIcon) moonIcon.classList.toggle('hidden', isDark); if (sunIcon) sunIcon.classList.toggle('hidden', !isDark);
+      if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
+      if (sunIcon) sunIcon.classList.toggle('hidden', !isDark);
     }
     syncThemeIcon();
 
@@ -1563,18 +1709,13 @@
         const fallbackImg = `https://placehold.co/400x533/EBE6DC/6A2338?text=${encodeURIComponent(product.title.slice(0, 18))}`;
         const effPrice = window.getEffectivePrice(product.price, product); const topBanner = window.getTopDiscountBanner(product); const isSoldOut = Boolean(product.soldOut);
 
-        let badgeHtml = '';
-        if (isSoldOut) badgeHtml = `<span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">Sold Out</span>`;
-        else if (product.urgencyTag) badgeHtml = `<span class="absolute top-3 left-3 bg-amber-500 text-brand-maroonDark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">🔥 ${product.urgencyTag}</span>`;
-        else if (product.isNew) badgeHtml = `<span class="absolute top-3 left-3 bg-brand-maroon text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">New Arrival</span>`;
-
         return `
         <div class="product-card group bg-white dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-gold/70 overflow-hidden shadow-xs hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between ${isSoldOut ? 'opacity-90' : ''}">
           <div>
             ${topBanner ? `<div class="bg-gradient-to-r from-red-600 via-brand-maroon to-red-700 text-white text-[10px] font-extrabold tracking-wider uppercase px-3 py-1.5 text-center shadow-2xs">🔥 ${topBanner}</div>` : ''}
             <div onclick="openProductModal('${product.id}')" class="relative aspect-[3/4] overflow-hidden bg-[#EBE6DC] dark:bg-[#1A1215] cursor-pointer">
               <img src="${product.image}" onerror="this.src='${fallbackImg}'" alt="${product.title}" loading="lazy" decoding="async" width="400" height="533" class="w-full h-full object-cover card-img-zoom ${isSoldOut ? 'grayscale-[40%]' : ''}" />
-              ${badgeHtml}
+              ${isSoldOut ? `<span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">Sold Out</span>` : (product.isNew ? `<span class="absolute top-3 left-3 bg-brand-maroon text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">New Arrival</span>` : '')}
               <button type="button" onclick="toggleWishlistItem('${product.id}', event)" aria-label="Save" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 dark:bg-[#3E2E33]/90 flex items-center justify-center shadow-xs ${isSaved ? 'text-[#D62976]' : 'text-brand-charcoal dark:text-white'}">${isSaved ? '❤️' : '🤍'}</button>
             </div>
             <div class="p-4 space-y-1.5">
@@ -1602,31 +1743,6 @@
       const parts = sel.value.split('|'); selectedWomenCustomExtra = Number(parts[0] || 0); selectedWomenCustomLabel = parts[1] || 'Standard Stitching'; renderModalSizes();
     };
 
-    window.switchModalGalleryPhoto = function(src) {
-      const mainImg = document.getElementById('modal-img');
-      if (mainImg && src) mainImg.src = src;
-    };
-
-    function renderModalGalleryAndRelated(product) {
-      const thumbs = document.getElementById('modal-gallery-thumbs');
-      const allPhotos = [product.image, ...(Array.isArray(product.gallery) ? product.gallery : [])].filter(Boolean);
-      if (thumbs) {
-        if (allPhotos.length > 1) {
-          thumbs.innerHTML = allPhotos.map((src, i) => `<button type="button" onclick="switchModalGalleryPhoto('${src}')" class="w-12 h-14 rounded-lg overflow-hidden border border-[#DFD7C8] dark:border-[#3E2E33] shrink-0 bg-white"><img src="${src}" alt="Angle ${i + 1}" class="w-full h-full object-cover" /></button>`).join('');
-        } else {
-          thumbs.innerHTML = '';
-        }
-      }
-
-      const relBox = document.getElementById('modal-related-list');
-      if (relBox) {
-        const others = window.PRODUCTS.filter(p => String(p.id) !== String(product.id) && p.category === product.category);
-        const fallbackPool = others.length >= 3 ? others : window.PRODUCTS.filter(p => String(p.id) !== String(product.id));
-        const picks = fallbackPool.slice(0, 3);
-        relBox.innerHTML = picks.map(rp => `<button type="button" onclick="openProductModal('${rp.id}')" class="text-left bg-white dark:bg-[#1A1215] p-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon transition"><img src="${rp.image}" alt="${rp.title}" class="w-full aspect-[3/4] rounded-lg object-cover bg-[#F5F2EC]" /><p class="text-[10px] font-bold truncate mt-1">${rp.title}</p><p class="text-[10px] font-bold text-brand-maroon dark:text-[#E5C687]">${formatPKR(window.getEffectivePrice(rp.price, rp))}</p></button>`).join('');
-      }
-    }
-
     window.openProductModal = function(id) {
       const product = window.PRODUCTS.find(p => String(p.id) === String(id)); if (!product) return;
       activeModalProduct = product; selectedModalSizeIndex = 0; selectedWomenCustomExtra = 0; selectedWomenCustomLabel = 'Standard Stitching';
@@ -1636,8 +1752,6 @@
 
       const womenCustomWrap = document.getElementById('modal-women-custom-wrap'); const womenCustomSel = document.getElementById('modal-women-custom-select');
       if (womenCustomWrap && womenCustomSel) { if (product.category === 'women') { womenCustomWrap.classList.remove('hidden'); womenCustomSel.value = '0|Standard Stitching'; } else womenCustomWrap.classList.add('hidden'); }
-
-      renderModalGalleryAndRelated(product);
 
       const addBtn = document.getElementById('modal-add-btn'); const bookBtn = document.getElementById('modal-book-btn');
       if (product.soldOut) {
@@ -2003,10 +2117,7 @@
         const ov = window.SUIT_OVERRIDES[p.configKey] || {};
         return {
           ...p, title: ov.title || p.title, price: ov.price !== undefined ? Number(ov.price) : Number(p.price),
-          category: ov.category || p.category, image: ov.image || p.image,
-          gallery: Array.isArray(ov.gallery) && ov.gallery.length > 0 ? ov.gallery : (Array.isArray(p.gallery) ? p.gallery : []),
-          urgencyTag: ov.urgencyTag !== undefined ? ov.urgencyTag : (p.urgencyTag || ''),
-          embroidery: ov.embroidery || p.embroidery,
+          category: ov.category || p.category, image: ov.image || p.image, embroidery: ov.embroidery || p.embroidery,
           isNew: ov.isNew !== undefined ? ov.isNew : Boolean(p.isNew), soldOut: ov.soldOut !== undefined ? ov.soldOut : Boolean(p.soldOut)
         };
       });
@@ -2027,9 +2138,12 @@
         const discDoc = await getDoc(doc(db, "settings", "catalog_config"));
         if (discDoc.exists()) {
           const data = discDoc.data();
-          if (data.globalDiscount) window.GLOBAL_DISCOUNT = data.globalDiscount; if (data.suitOverrides) window.SUIT_OVERRIDES = data.suitOverrides;
-          if (data.saleEvent) window.SALE_EVENT = data.saleEvent; if (data.spotlightAd) window.SPOTLIGHT_AD = data.spotlightAd;
-          if (data.seasonMode) window.SEASON_MODE = data.seasonMode; if (data.bgColorKey) window.BG_COLOR_KEY = data.bgColorKey;
+          if (data.globalDiscount) window.GLOBAL_DISCOUNT = data.globalDiscount;
+          if (data.suitOverrides) window.SUIT_OVERRIDES = data.suitOverrides;
+          if (data.saleEvent) window.SALE_EVENT = data.saleEvent;
+          if (data.spotlightAd) window.SPOTLIGHT_AD = data.spotlightAd;
+          if (data.seasonMode) window.SEASON_MODE = data.seasonMode;
+          if (data.bgColorKey) window.BG_COLOR_KEY = data.bgColorKey;
           if (data.uiThemeKey) window.UI_THEME_KEY = data.uiThemeKey;
 
           localStorage.setItem('ahinoor_suit_overrides', JSON.stringify(window.SUIT_OVERRIDES));
