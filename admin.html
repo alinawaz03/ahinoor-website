@@ -81,7 +81,7 @@
   <main id="admin-login-view" class="max-w-md mx-auto px-4 py-16">
     <div class="bg-white dark:bg-[#241A1E] rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] p-8 shadow-xl text-center space-y-5">
       <div class="w-14 h-14 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] flex items-center justify-center mx-auto text-2xl">🔒</div>
-      <div><h2 class="font-editorial text-2xl font-bold">Admin Login</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Orders, Article Ad, Background Colours, UI Themes aur Dress Management ke liye password enter karein.</p></div>
+      <div><h2 class="font-editorial text-2xl font-bold">Admin Login</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Orders, Revenue Summary, Multi-Photo Gallery, Themes aur Dress Management ke liye password enter karein.</p></div>
       <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
         <input type="password" id="admin-password-input" required placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm text-center focus:outline-none focus:border-brand-maroon" />
         <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold">Galat password hai! Dobara try karein.</p>
@@ -114,7 +114,26 @@
       <div id="admin-notifications-list" class="space-y-3 text-xs"><p class="text-brand-muted">Loading notifications...</p></div>
     </section>
 
-    <section id="admin-orders-view" class="hidden space-y-4">
+    <section id="admin-orders-view" class="hidden space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#B5A8A3]">Today's Orders</span>
+          <p id="stat-today-orders" class="font-editorial text-2xl font-bold text-brand-maroon dark:text-[#E5C687] mt-1">0</p>
+        </div>
+        <div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#B5A8A3]">Pending Dispatch</span>
+          <p id="stat-pending-orders" class="font-editorial text-2xl font-bold text-amber-600 mt-1">0</p>
+        </div>
+        <div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#B5A8A3]">Active / Total Orders</span>
+          <p id="stat-total-orders" class="font-editorial text-2xl font-bold text-brand-charcoal dark:text-[#F3EFEA] mt-1">0</p>
+        </div>
+        <div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#B5A8A3]">Delivered Revenue</span>
+          <p id="stat-delivered-revenue" class="font-editorial text-2xl font-bold text-brand-teal dark:text-[#4ADE80] mt-1">Rs. 0</p>
+        </div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-editorial text-2xl font-bold">Booked Customer Orders</h2>
         <div class="flex flex-wrap items-center gap-2">
@@ -127,9 +146,7 @@
       <div id="admin-orders-list" class="space-y-3 text-xs"><p class="text-brand-muted">Loading orders...</p></div>
     </section>
 
-    <!-- Tab: Article Ad, 7 Background Colours, 7 UI Themes & Seasonal Animation -->
     <section id="admin-ad-view" class="hidden space-y-6">
-      <!-- 7 Background Colours + 7 UI Look Themes -->
       <div class="bg-white dark:bg-[#241A1E] p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -168,7 +185,6 @@
         </div>
       </div>
 
-      <!-- Seasonal Background Animation Control -->
       <div class="bg-white dark:bg-[#241A1E] p-5 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -184,7 +200,6 @@
         </div>
       </div>
 
-      <!-- Non-Disturbing Article Ad Control -->
       <div class="bg-white dark:bg-[#241A1E] p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -268,7 +283,7 @@
     </section>
 
     <section id="admin-manage-view" class="hidden space-y-4">
-      <div><h2 class="font-editorial text-2xl font-bold">Manage Dresses, Stock Status, Categories &amp; Pictures</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Kisi bhi dress ko In-Stock/Sold-Out karein, category ya picture badlein (auto-compressed), ya title/price edit kar ke save karein.</p></div>
+      <div><h2 class="font-editorial text-2xl font-bold">Manage Dresses, Urgency Badges &amp; Extra Gallery Photos</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Stock status, Limited Stock urgency badge (`Only 2 Left`), aur extra close-up gallery photos add/edit karein.</p></div>
       <div id="admin-manage-dresses-list" class="space-y-4 text-xs"></div>
     </section>
 
@@ -279,15 +294,19 @@
           <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Dress Name *</label><input type="text" id="dress-title" required placeholder="e.g., Peach Floral Embroidered Suit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
           <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Price (PKR) *</label><input type="number" id="dress-price" required placeholder="2750" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Category</label><select id="dress-category" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm"><option value="girls">Girls Co-ords</option><option value="women">Women Kurtis &amp; Suits</option><option value="frocks">Frocks &amp; Peplums</option></select></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Type (Optional)</label><select id="dress-disc-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Value (Optional)</label><input type="number" id="dress-disc-val" min="0" placeholder="e.g., 10 or 250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Urgency Badge</label><select id="dress-urgency" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm"><option value="">None</option><option value="Only 2 Left">Only 2 Left</option><option value="Only 3 Left">Only 3 Left</option><option value="Fast Selling">Fast Selling</option><option value="Limited Edition">Limited Edition</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Type</label><select id="dress-disc-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Value</label><input type="number" id="dress-disc-val" min="0" placeholder="e.g., 10 or 250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
         </div>
         <div class="flex items-center">
           <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer"><input type="checkbox" id="dress-is-new" checked class="rounded text-brand-maroon" /><span>Mark as "New Arrival"</span></label>
         </div>
-        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Dress Photo (Auto-Compressed for Fast Loading) *</label><input type="file" id="dress-image-file" accept="image/*" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Main Front Photo *</label><input type="file" id="dress-image-file" accept="image/*" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Extra Close-Up Photos (Multiple Allowed)</label><input type="file" id="dress-gallery-files" accept="image/*" multiple class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Fabric Details</label><input type="text" id="dress-fabric" placeholder="Soft Cotton Lawn Two-Piece" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
           <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Embroidery Details</label><input type="text" id="dress-embroidery" placeholder="Floral Neckline & Sleeves Work" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
@@ -323,24 +342,24 @@
     };
 
     const BASE_SUITS = [
-      { id: 101, title: "Rose Pink Daisy Embroidered Co-ord", price: 2650, category: "girls", isNew: true, image: "../1000827972.jpg", fabric: "Soft Breathable Cotton Lawn Two-Piece (Shirt & Wide-Leg Trouser)", embroidery: "Delicate White & Olive Daisy Floral Embroidery on Neckline, Sleeves & Daman" },
-      { id: 102, title: "Deep Maroon Floral Neckline Co-ord", price: 2650, category: "girls", isNew: true, image: "../1000827973.jpg", fabric: "Rich Maroon Premium Linen-Cotton Stitched Two-Piece Set", embroidery: "Ivory & Sage Botanical Motif Work on Round Neckline, Cuffs & Hem" },
-      { id: 103, title: "Midnight Black Daisy Trim Co-ord", price: 2650, category: "girls", isNew: true, image: "../1000827974.jpg", fabric: "Jet Black Soft Stitched Shirt & Flared Culottes", embroidery: "Keyhole Neckline & Sleeve Border White Floral Thread Embroidery" },
-      { id: 104, title: "Pastel Pink Blossom Embroidered Frock", price: 2799, category: "frocks", isNew: true, image: "../1000827975.jpg", fabric: "Pure Pastel Pink Cotton Cambric Full-Sleeve Pleated Frock", embroidery: "Hand-Finished Multi-Tone Marigold & Rose Floral Stems Across Bodice & Skirt" },
-      { id: 105, title: "Olive Green Pleated Collar Co-ord", price: 2750, category: "girls", isNew: true, image: "../1000827976.jpg", fabric: "Earthy Olive Cotton-Linen Button-Down Shirt & Wide Palazzo", embroidery: "Yoke White Blossom Vine Embroidery with Gather Pleats & Side Pockets" },
-      { id: 106, title: "Royal Plum Gathered Collar Co-ord", price: 2750, category: "girls", isNew: true, image: "../1000827977.jpg", fabric: "Deep Aubergine Plum Soft Slub Cotton Co-ord Set", embroidery: "Shoulder Floral Vine Embroidery with Pearl-White Front Buttons" },
-      { id: 107, title: "Mustard Yellow Meadow Co-ord", price: 2750, category: "girls", isNew: true, image: "../1000827978.jpg", fabric: "Warm Mustard Gold Breathable Cotton Shirt & Wide-Leg Trouser", embroidery: "Delicate White Daisy Sprigs on Yoke with Matching Bow Detail" },
-      { id: 108, title: "Charcoal Black Buttoned Collar Co-ord", price: 2750, category: "girls", isNew: true, image: "../1000827979.jpg", fabric: "Classic Black Cotton-Linen Collared Tunic & Wide Trouser", embroidery: "Crisp White & Sage Shoulder Floral Embroidery with Contrast Buttons" },
-      { id: 1, title: "Sage Olive Floral Pocket Co-ord Set", price: 3699, category: "girls", isNew: false, image: "../1000827954.jpg", fabric: "Soft Breathable Cotton Linen Two-Piece Co-ord", embroidery: "Botanical Wildflower Vine on Neckline & Front Pockets" },
-      { id: 2, title: "Blossom Pink Pintucked Flare Frock & Culottes", price: 2650, category: "frocks", isNew: false, image: "../1000827955.jpg", fabric: "Pure Pastel Pink Lawn with Matching Trouser", embroidery: "Multi-Color Floral Border on Daman & Neckline Motif" },
-      { id: 3, title: "Lavender Mist V-Neck Embroidered Kurti Set", price: 2650, category: "women", isNew: false, image: "../1000827956.jpg", fabric: "Premium Lilac Cambric Kurti & Straight Trousers", embroidery: "Intricate Resham Floral Neckline & Sleeve Border" },
-      { id: 4, title: "Emerald Checkered Bow-Sleeve Peplum Suit", price: 2799, category: "frocks", isNew: false, image: "../1000827957.jpg", fabric: "Woven Slub Linen Peplum with Ivory Flared Trouser", embroidery: "Double-Tiered Tie Sleeves & Pleated Front Yoke" },
-      { id: 5, title: "Ivory Cream Garden Motif Tunic & Palazzo", price: 2799, category: "women", isNew: false, image: "../1000827958.jpg", fabric: "Off-White Textured Cotton Tunic & Wide Palazzo", embroidery: "Pastel Meadow Floral Embroidery on Bodice & Hem" },
-      { id: 6, title: "Sky Blue Daisy Embroidered A-Line Set", price: 2799, category: "girls", isNew: false, image: "../1000827959.jpg", fabric: "Soft Powder Blue Cotton Cambric Two-Piece", embroidery: "White & Yellow Daisy Clusters on Sleeves & Daman" },
-      { id: 7, title: "Deep Maroon Festive Threadwork Kurti", price: 3050, category: "women", isNew: false, image: "../1000827960.jpg", fabric: "Rich Maroon Karandi-Cotton Straight Shirt & Trouser", embroidery: "Antique Gold & Ivory Floral Gala Embroidery" },
-      { id: 8, title: "Mint Green Ruffle Collar Frock Set", price: 2799, category: "frocks", isNew: false, image: "../1000827961.jpg", fabric: "Pastel Mint Soft Lawn Tiered Frock & Pajama", embroidery: "Delicate Rosebud Embroidery on Peter Pan Collar" },
-      { id: 9, title: "Beige Sand Heritage Chikankari Co-ord", price: 2750, category: "women", isNew: false, image: "../1000827962.jpg", fabric: "Warm Beige Cotton Net & Cambric Stitched Suit", embroidery: "All-Over Schiffli & Threadwork Daman Border" },
-      { id: 10, title: "Peach Coral Pleated Tunic & Culottes", price: 2650, category: "girls", isNew: false, image: "../1000827963.jpg", fabric: "Soft Coral Peach Breathable Cotton Co-ord", embroidery: "Floral Pocket & Cuff Threadwork Detailing" }
+      { id: 101, title: "Rose Pink Daisy Embroidered Co-ord", price: 2650, category: "girls", isNew: true, urgencyTag: "", image: "../1000827972.jpg", gallery: [], fabric: "Soft Breathable Cotton Lawn Two-Piece (Shirt & Wide-Leg Trouser)", embroidery: "Delicate White & Olive Daisy Floral Embroidery on Neckline, Sleeves & Daman" },
+      { id: 102, title: "Deep Maroon Floral Neckline Co-ord", price: 2650, category: "girls", isNew: true, urgencyTag: "", image: "../1000827973.jpg", gallery: [], fabric: "Rich Maroon Premium Linen-Cotton Stitched Two-Piece Set", embroidery: "Ivory & Sage Botanical Motif Work on Round Neckline, Cuffs & Hem" },
+      { id: 103, title: "Midnight Black Daisy Trim Co-ord", price: 2650, category: "girls", isNew: true, urgencyTag: "", image: "../1000827974.jpg", gallery: [], fabric: "Jet Black Soft Stitched Shirt & Flared Culottes", embroidery: "Keyhole Neckline & Sleeve Border White Floral Thread Embroidery" },
+      { id: 104, title: "Pastel Pink Blossom Embroidered Frock", price: 2799, category: "frocks", isNew: true, urgencyTag: "", image: "../1000827975.jpg", gallery: [], fabric: "Pure Pastel Pink Cotton Cambric Full-Sleeve Pleated Frock", embroidery: "Hand-Finished Multi-Tone Marigold & Rose Floral Stems Across Bodice & Skirt" },
+      { id: 105, title: "Olive Green Pleated Collar Co-ord", price: 2750, category: "girls", isNew: true, urgencyTag: "", image: "../1000827976.jpg", gallery: [], fabric: "Earthy Olive Cotton-Linen Button-Down Shirt & Wide Palazzo", embroidery: "Yoke White Blossom Vine Embroidery with Gather Pleats & Side Pockets" },
+      { id: 106, title: "Royal Plum Gathered Collar Co-ord", price: 2750, category: "girls", isNew: true, urgencyTag: "", image: "../1000827977.jpg", gallery: [], fabric: "Deep Aubergine Plum Soft Slub Cotton Co-ord Set", embroidery: "Shoulder Floral Vine Embroidery with Pearl-White Front Buttons" },
+      { id: 107, title: "Mustard Yellow Meadow Co-ord", price: 2750, category: "girls", isNew: true, urgencyTag: "", image: "../1000827978.jpg", gallery: [], fabric: "Warm Mustard Gold Breathable Cotton Shirt & Wide-Leg Trouser", embroidery: "Delicate White Daisy Sprigs on Yoke with Matching Bow Detail" },
+      { id: 108, title: "Charcoal Black Buttoned Collar Co-ord", price: 2750, category: "girls", isNew: true, urgencyTag: "", image: "../1000827979.jpg", gallery: [], fabric: "Classic Black Cotton-Linen Collared Tunic & Wide Trouser", embroidery: "Crisp White & Sage Shoulder Floral Embroidery with Contrast Buttons" },
+      { id: 1, title: "Sage Olive Floral Pocket Co-ord Set", price: 3699, category: "girls", isNew: false, urgencyTag: "", image: "../1000827954.jpg", gallery: [], fabric: "Soft Breathable Cotton Linen Two-Piece Co-ord", embroidery: "Botanical Wildflower Vine on Neckline & Front Pockets" },
+      { id: 2, title: "Blossom Pink Pintucked Flare Frock & Culottes", price: 2650, category: "frocks", isNew: false, urgencyTag: "", image: "../1000827955.jpg", gallery: [], fabric: "Pure Pastel Pink Lawn with Matching Trouser", embroidery: "Multi-Color Floral Border on Daman & Neckline Motif" },
+      { id: 3, title: "Lavender Mist V-Neck Embroidered Kurti Set", price: 2650, category: "women", isNew: false, urgencyTag: "", image: "../1000827956.jpg", gallery: [], fabric: "Premium Lilac Cambric Kurti & Straight Trousers", embroidery: "Intricate Resham Floral Neckline & Sleeve Border" },
+      { id: 4, title: "Emerald Checkered Bow-Sleeve Peplum Suit", price: 2799, category: "frocks", isNew: false, urgencyTag: "", image: "../1000827957.jpg", gallery: [], fabric: "Woven Slub Linen Peplum with Ivory Flared Trouser", embroidery: "Double-Tiered Tie Sleeves & Pleated Front Yoke" },
+      { id: 5, title: "Ivory Cream Garden Motif Tunic & Palazzo", price: 2799, category: "women", isNew: false, urgencyTag: "", image: "../1000827958.jpg", gallery: [], fabric: "Off-White Textured Cotton Tunic & Wide Palazzo", embroidery: "Pastel Meadow Floral Embroidery on Bodice & Hem" },
+      { id: 6, title: "Sky Blue Daisy Embroidered A-Line Set", price: 2799, category: "girls", isNew: false, urgencyTag: "", image: "../1000827959.jpg", gallery: [], fabric: "Soft Powder Blue Cotton Cambric Two-Piece", embroidery: "White & Yellow Daisy Clusters on Sleeves & Daman" },
+      { id: 7, title: "Deep Maroon Festive Threadwork Kurti", price: 3050, category: "women", isNew: false, urgencyTag: "", image: "../1000827960.jpg", gallery: [], fabric: "Rich Maroon Karandi-Cotton Straight Shirt & Trouser", embroidery: "Antique Gold & Ivory Floral Gala Embroidery" },
+      { id: 8, title: "Mint Green Ruffle Collar Frock Set", price: 2799, category: "frocks", isNew: false, urgencyTag: "", image: "../1000827961.jpg", gallery: [], fabric: "Pastel Mint Soft Lawn Tiered Frock & Pajama", embroidery: "Delicate Rosebud Embroidery on Peter Pan Collar" },
+      { id: 9, title: "Beige Sand Heritage Chikankari Co-ord", price: 2750, category: "women", isNew: false, urgencyTag: "", image: "../1000827962.jpg", gallery: [], fabric: "Warm Beige Cotton Net & Cambric Stitched Suit", embroidery: "All-Over Schiffli & Threadwork Daman Border" },
+      { id: 10, title: "Peach Coral Pleated Tunic & Culottes", price: 2650, category: "girls", isNew: false, urgencyTag: "", image: "../1000827963.jpg", gallery: [], fabric: "Soft Coral Peach Breathable Cotton Co-ord", embroidery: "Floral Pocket & Cuff Threadwork Detailing" }
     ];
 
     const app = initializeApp(firebaseConfig);
@@ -352,9 +371,7 @@
     let suitOverrides = {}; let globalDiscount = { type: 'percent', value: 0 };
     let saleEvent = { name: '', type: 'percent', value: 0 };
     let spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
-    let seasonMode = 'auto';
-    let bgColorKey = 'velvet-rose';
-    let uiThemeKey = 'classic-editorial';
+    let seasonMode = 'auto'; let bgColorKey = 'velvet-rose'; let uiThemeKey = 'classic-editorial';
     let knownOrderCodes = new Set(); let sharedAudioCtx = null;
     let deletedUndoStack = []; let deletedRedoStack = [];
 
@@ -366,6 +383,19 @@
       }
       if (order && order.createdAtStr) return order.timeStr ? `${order.createdAtStr}, ${order.timeStr}` : order.createdAtStr;
       return new Date().toLocaleString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+    }
+
+    function updateOrdersRevenueSummary() {
+      const todayStr = new Date().toLocaleDateString('en-PK');
+      const todayCount = cloudOrders.filter(o => o.status !== 'Cancelled' && (o.createdAtStr === todayStr)).length;
+      const pendingCount = cloudOrders.filter(o => o.status === 'Pending').length;
+      const activeTotalCount = cloudOrders.filter(o => o.status !== 'Cancelled').length;
+      const deliveredRev = cloudOrders.filter(o => o.status === 'Delivered').reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+      if (document.getElementById('stat-today-orders')) document.getElementById('stat-today-orders').textContent = todayCount;
+      if (document.getElementById('stat-pending-orders')) document.getElementById('stat-pending-orders').textContent = pendingCount;
+      if (document.getElementById('stat-total-orders')) document.getElementById('stat-total-orders').textContent = activeTotalCount;
+      if (document.getElementById('stat-delivered-revenue')) document.getElementById('stat-delivered-revenue').textContent = window.formatPKR(deliveredRev);
     }
 
     function updateUndoRedoButtons() {
@@ -402,7 +432,7 @@
       try { const snap = await getDocs(collection(db, "orders")); await Promise.all(snap.docs.filter(d => d.data().orderCode === target.orderCode).map(m => deleteDoc(doc(db, "orders", m.id)))); } catch (_) {}
     };
 
-    function compressImageFile(file, maxWidth = 900, quality = 0.8) {
+    function compressImageFile(file, maxWidth = 850, quality = 0.78) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -417,6 +447,16 @@
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    async function compressMultipleFiles(fileList, limit = 3) {
+      const files = Array.from(fileList || []).slice(0, limit);
+      const out = [];
+      for (const f of files) {
+        const c = await compressImageFile(f, 750, 0.75);
+        if (c) out.push(c);
+      }
+      return out;
     }
 
     function unlockAudioContext() {
@@ -532,9 +572,13 @@
     window.exportOrdersToExcel = function() {
       if (!cloudOrders || cloudOrders.length === 0) return window.showToast("Export karne ke liye koi order maujood nahi hai.");
       const headers = ["Order ID", "Date & Time", "Customer Name", "Gmail Address", "Phone Number", "Delivery Address / Notes", "Ordered Items", "Total Price (PKR)", "PostEx Tracking ID", "Advance Status", "Status"];
-      const esc = (v) => `"${String(v ?? '').replace(/\r?\n|\r/g, ' ').replace(/"/g, '""')}"`;
+      const esc = (v) => `"${String(v ?? '').replace(/
+?
+|
+/g, ' ').replace(/"/g, '""')}"`;
       const rows = cloudOrders.map(o => [o.orderCode || '', formatOrderDateTime(o), o.customerName || '', getOrderGmail(o), o.phone || '', o.address || '', (o.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(' | '), o.total || 0, o.postexTrackingId || 'Not Assigned', o.advanceReceived ? 'Advance Received' : (o.orderType === 'Custom Naap' ? 'Awaiting Advance' : 'COD'), o.status || 'Pending'].map(esc).join(','));
-      const blob = new Blob(["\uFEFF" + [headers.map(esc).join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(["﻿" + [headers.map(esc).join(','), ...rows].join('
+')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Ahinoor_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); window.showToast("Excel file (.csv) downloaded! 📊");
     };
@@ -587,6 +631,7 @@
     };
 
     function renderAdminOrders() {
+      updateOrdersRevenueSummary();
       const container = document.getElementById('admin-orders-list'); if (!container) return;
       if (cloudOrders.length === 0) { container.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Abhi tak koi order book nahi hua.</div>`; return; }
 
@@ -597,7 +642,8 @@
 
         const topControls = isCancelled
           ? `<button type="button" onclick="adminDeleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-wider transition">🗑️ Delete</button>${getStatusBadge(o.status)}`
-          : `${isCustomOrder ? `<button type="button" onclick="toggleOrderAdvance('${o.id}')" class="px-2.5 py-1 rounded-lg ${o.advanceReceived ? 'bg-indigo-600 text-white' : 'bg-indigo-600/15 text-indigo-800 dark:text-indigo-300'} font-bold text-[10px] uppercase tracking-wider transition">${o.advanceReceived ? '✓ Advance Paid' : '💰 Mark Advance'}</button>` : ''}
+          : `<button type="button" onclick="confirmOrderOnWhatsApp('${o.id}')" class="px-2.5 py-1 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-[10px] uppercase tracking-wider transition">💬 Confirm Order</button>
+            ${isCustomOrder ? `<button type="button" onclick="toggleOrderAdvance('${o.id}')" class="px-2.5 py-1 rounded-lg ${o.advanceReceived ? 'bg-indigo-600 text-white' : 'bg-indigo-600/15 text-indigo-800 dark:text-indigo-300'} font-bold text-[10px] uppercase tracking-wider transition">${o.advanceReceived ? '✓ Advance Paid' : '💰 Mark Advance'}</button>` : ''}
             <button type="button" onclick="printOrderSlip('${o.id}')" class="px-2.5 py-1 rounded-lg bg-[#242021] dark:bg-[#3E2E33] hover:bg-brand-maroon text-white font-bold text-[10px] uppercase tracking-wider transition">🖨️ Print Slip</button>
             <button type="button" onclick="adminCancelOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600/10 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-800 hover:bg-rose-600 hover:text-white font-bold text-[10px] uppercase tracking-wider transition">❌ Cancel</button>
             <button type="button" onclick="adminDeleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-wider transition">🗑️ Delete</button>
@@ -605,7 +651,7 @@
 
         const dispatchBar = isCancelled
           ? `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] text-red-600 dark:text-red-400 font-semibold">This order was cancelled. Dispatch, Notify, Delivered &amp; Print Slip actions are hidden.</div>`
-          : `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex flex-col sm:flex-row items-stretch sm:items-center gap-2"><input type="text" id="postex-input-${o.id}" value="${o.postexTrackingId || ''}" placeholder="PostEx Tracking ID likhein..." class="flex-1 px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /><button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">🚚 Mark Dispatched</button><button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">📲 Notify Customer</button><button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs transition">✓ Delivered</button></div>`;
+          : `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex flex-col sm:flex-row items-stretch sm:items-center gap-2"><input type="text" id="postex-input-${o.id}" value="${o.postexTrackingId || ''}" placeholder="PostEx Tracking ID likhein..." class="flex-1 px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /><button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">🚚 Mark Dispatched</button><button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">📲 Notify Dispatch</button><button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs transition">✓ Delivered</button></div>`;
 
         const itemsWithPics = (o.items || []).map(it => `<div class="flex items-center gap-3 bg-[#F5F2EC] dark:bg-[#241A1E] p-2 rounded-xl border border-[#EFECE4] dark:border-[#3E2E33]"><img src="${resolveItemImage(it)}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" /><div class="min-w-0 flex-1"><p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Size: ${it.size || 'Custom'} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p></div></div>`).join('');
 
@@ -638,6 +684,25 @@
       if (target && target.isCloud) updateDoc(doc(db, "orders", docId), patch).catch(() => {});
     }
 
+    window.confirmOrderOnWhatsApp = function(docId) {
+      const order = cloudOrders.find(o => o.id === docId); if (!order) return;
+      const waPhone = formatWhatsAppPhone(order.phone);
+      const itemsSummary = (order.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(', ');
+      const msg = [
+        `Assalam-o-Alaikum *${order.customerName}*! 🌸`,
+        `Aapka *AHINOOR* order confirm ho gaya hai! ✨`,
+        `-------------------------`,
+        `*Order ID:* ${order.orderCode}`,
+        `*Article:* ${itemsSummary}`,
+        order.total ? `*Total Amount:* ${window.formatPKR(order.total)} (Free Delivery)` : `*Custom Quote:* Price & Stitching details confirmed`,
+        `*Delivery Timeline:* 3–5 Working Days (PostEx)`,
+        `-------------------------`,
+        `Shukriya! — *AHINOOR Clothing* (ahinoor.online)`
+      ].join('
+');
+      window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
     window.toggleOrderAdvance = function(docId) { const t = cloudOrders.find(o => o.id === docId); if (!t) return; const nextVal = !t.advanceReceived; updateOrderLocalAndCloud(docId, { advanceReceived: nextVal }); window.showToast(nextVal ? "Advance marked received 💰" : "Advance status cleared"); };
     window.markOrderDispatched = function(docId) { const tid = document.getElementById(`postex-input-${docId}`)?.value.trim() || ''; if (!tid) return window.showToast("PostEx ID likhein!"); updateOrderLocalAndCloud(docId, { status: 'Dispatched', postexTrackingId: tid }); window.showToast("Dispatched 🚚"); };
     window.markOrderDelivered = function(docId) { updateOrderLocalAndCloud(docId, { status: 'Delivered' }); window.showToast("Delivered ✓"); };
@@ -654,8 +719,10 @@
     window.notifyCustomerDispatch = function(docId) {
       const order = cloudOrders.find(o => o.id === docId); if (!order) return;
       const waPhone = formatWhatsAppPhone(order.phone); const itemsSummary = (order.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(', ');
-      const trackingLine = order.postexTrackingId ? `*PostEx Tracking ID:* ${order.postexTrackingId}\nTrack Parcel: https://postex.pk/tracking?trackingNumber=${encodeURIComponent(order.postexTrackingId)}` : `*Status:* Dispatched`;
-      const msg = [`Assalam-o-Alaikum *${order.customerName}*! 🌸`, `Aapka *AHINOOR* order dispatch kar diya gaya hai! 🚚`, `-------------------------`, `*Order ID:* ${order.orderCode}`, `*Items:* ${itemsSummary}`, order.total ? `*COD Amount:* ${window.formatPKR(order.total)} (Free Delivery)` : `*Delivery:* Free Delivery`, trackingLine, `-------------------------`, `Track on our website: https://ahinoor.online`, `Shukriya! — *AHINOOR Clothing*`].join('\n');
+      const trackingLine = order.postexTrackingId ? `*PostEx Tracking ID:* ${order.postexTrackingId}
+Track Parcel: https://postex.pk/tracking?trackingNumber=${encodeURIComponent(order.postexTrackingId)}` : `*Status:* Dispatched`;
+      const msg = [`Assalam-o-Alaikum *${order.customerName}*! 🌸`, `Aapka *AHINOOR* order dispatch kar diya gaya hai! 🚚`, `-------------------------`, `*Order ID:* ${order.orderCode}`, `*Items:* ${itemsSummary}`, order.total ? `*COD Amount:* ${window.formatPKR(order.total)} (Free Delivery)` : `*Delivery:* Free Delivery`, trackingLine, `-------------------------`, `Track on our website: https://ahinoor.online`, `Shukriya! — *AHINOOR Clothing*`].join('
+');
       window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
@@ -670,10 +737,10 @@
 
     function getAllCombinedSuits() {
       return [
-        ...cloudDresses.map(d => ({ key: d.cloudId, title: d.title, price: d.price, category: d.category || 'girls', isNew: d.isNew, soldOut: Boolean(d.soldOut), image: normalizeSuitImg(d.image), fabric: d.fabric || 'Soft Cotton', embroidery: d.embroidery || 'Floral Work', isCustom: true })),
+        ...cloudDresses.map(d => ({ key: d.cloudId, title: d.title, price: d.price, category: d.category || 'girls', isNew: d.isNew, soldOut: Boolean(d.soldOut), urgencyTag: d.urgencyTag || '', image: normalizeSuitImg(d.image), gallery: Array.isArray(d.gallery) ? d.gallery : [], fabric: d.fabric || 'Soft Cotton', embroidery: d.embroidery || 'Floral Work', isCustom: true })),
         ...BASE_SUITS.map(s => {
           const ov = suitOverrides[String(s.id)] || {};
-          return { key: String(s.id), title: ov.title || s.title, price: ov.price !== undefined ? Number(ov.price) : Number(s.price), category: ov.category || s.category, isNew: ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew), soldOut: Boolean(ov.soldOut), image: normalizeSuitImg(ov.image || s.image), fabric: ov.fabric || s.fabric, embroidery: ov.embroidery || s.embroidery, isCustom: false };
+          return { key: String(s.id), title: ov.title || s.title, price: ov.price !== undefined ? Number(ov.price) : Number(s.price), category: ov.category || s.category, isNew: ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew), soldOut: Boolean(ov.soldOut), urgencyTag: ov.urgencyTag !== undefined ? ov.urgencyTag : (s.urgencyTag || ''), image: normalizeSuitImg(ov.image || s.image), gallery: Array.isArray(ov.gallery) ? ov.gallery : [], fabric: ov.fabric || s.fabric, embroidery: ov.embroidery || s.embroidery, isCustom: false };
         })
       ];
     }
@@ -780,17 +847,33 @@
     window.clearSuitDiscount = function(suitKey) { suitOverrides[suitKey] = { ...(suitOverrides[suitKey] || {}), discount: null }; persistCatalogConfigFast("Discount removed!"); };
 
     window.saveEditedDress = async function(suitKey, isCustom) {
-      const title = document.getElementById(`edit-title-${suitKey}`)?.value.trim(); const price = Number(document.getElementById(`edit-price-${suitKey}`)?.value || 0);
-      const category = document.getElementById(`edit-cat-${suitKey}`)?.value || 'girls'; const embroidery = document.getElementById(`edit-emb-${suitKey}`)?.value.trim() || '';
-      const file = document.getElementById(`edit-pic-${suitKey}`)?.files?.[0] || null; const newImgData = file ? await compressImageFile(file, 900, 0.8) : null;
+      const title = document.getElementById(`edit-title-${suitKey}`)?.value.trim();
+      const price = Number(document.getElementById(`edit-price-${suitKey}`)?.value || 0);
+      const category = document.getElementById(`edit-cat-${suitKey}`)?.value || 'girls';
+      const urgencyTag = document.getElementById(`edit-urg-${suitKey}`)?.value || '';
+      const embroidery = document.getElementById(`edit-emb-${suitKey}`)?.value.trim() || '';
+      const mainFile = document.getElementById(`edit-pic-${suitKey}`)?.files?.[0] || null;
+      const extraFiles = document.getElementById(`edit-gal-${suitKey}`)?.files || null;
+
+      const newImgData = mainFile ? await compressImageFile(mainFile, 850, 0.78) : null;
+      const newGalData = (extraFiles && extraFiles.length > 0) ? await compressMultipleFiles(extraFiles, 3) : null;
 
       if (isCustom) {
-        const patch = { title, price, category, embroidery, ...(newImgData ? { image: newImgData } : {}) };
+        const patch = {
+          title, price, category, urgencyTag, embroidery,
+          ...(newImgData ? { image: newImgData } : {}),
+          ...(newGalData ? { gallery: newGalData } : {})
+        };
         cloudDresses = cloudDresses.map(d => d.cloudId === suitKey ? { ...d, ...patch } : d);
-        renderSuitControls(); renderManageDresses(); window.showToast("Dress updated ✓"); updateDoc(doc(db, "dresses", suitKey), patch).catch(() => {});
+        renderSuitControls(); renderManageDresses(); window.showToast("Dress & gallery updated ✓");
+        updateDoc(doc(db, "dresses", suitKey), patch).catch(() => {});
       } else {
-        suitOverrides[suitKey] = { ...(suitOverrides[suitKey] || {}), title, price, category, embroidery, ...(newImgData ? { image: newImgData } : {}) };
-        persistCatalogConfigFast("Dress updated ✓");
+        suitOverrides[suitKey] = {
+          ...(suitOverrides[suitKey] || {}), title, price, category, urgencyTag, embroidery,
+          ...(newImgData ? { image: newImgData } : {}),
+          ...(newGalData ? { gallery: newGalData } : {})
+        };
+        persistCatalogConfigFast("Dress & gallery updated ✓");
       }
     };
 
@@ -805,28 +888,32 @@
       const listEl = document.getElementById('admin-suit-controls-list'); if (!listEl) return;
       listEl.innerHTML = getAllCombinedSuits().map(s => {
         const ov = suitOverrides[s.key] || {}; const isNewNow = ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew); const disc = ov.discount;
-        return `<div class="bg-white dark:bg-[#241A1E] p-3.5 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><img src="${s.image}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-14 h-18 rounded-xl object-cover shrink-0 bg-[#F5F2EC] border border-[#EFECE4]" /><div class="space-y-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5"><strong class="text-sm truncate">${s.title}</strong><span class="text-brand-maroon dark:text-[#E5C687] font-bold">(${window.formatPKR(s.price)})</span><span class="px-2 py-0.5 rounded-full bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-muted text-[10px] font-bold uppercase">${s.category}</span>${s.soldOut ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Sold Out</span>` : ''}${isNewNow ? `<span class="px-2 py-0.5 rounded-full bg-brand-maroon text-white text-[10px] font-bold">New Arrival</span>` : ''}${disc ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">-${disc.value}${disc.type === 'percent' ? '%' : ' Rs.'}</span>` : ''}</div><div class="flex items-center gap-1.5 pt-0.5"><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, 100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">▲ +100</button><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, -100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-rose-600/15 text-rose-800 dark:text-rose-300 font-bold text-[10px]">▼ -100</button></div></div></div><div class="flex flex-wrap items-center gap-2"><button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] font-bold text-[11px] hover:border-brand-maroon">${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}</button><select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px] font-bold"><option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option><option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option></select><input type="number" id="suit-disc-val-${s.key}" value="${disc?.value || ''}" min="0" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /><button type="button" onclick="setSuitDiscount('${s.key}')" class="px-3 py-1.5 rounded-xl bg-brand-teal text-white font-bold text-[11px]">Save</button>${disc ? `<button type="button" onclick="clearSuitDiscount('${s.key}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 font-bold text-[11px]">Clear</button>` : ''}</div></div>`;
+        return `<div class="bg-white dark:bg-[#241A1E] p-3.5 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><img src="${s.image}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-14 h-18 rounded-xl object-cover shrink-0 bg-[#F5F2EC] border border-[#EFECE4]" /><div class="space-y-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5"><strong class="text-sm truncate">${s.title}</strong><span class="text-brand-maroon dark:text-[#E5C687] font-bold">(${window.formatPKR(s.price)})</span><span class="px-2 py-0.5 rounded-full bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-muted text-[10px] font-bold uppercase">${s.category}</span>${s.soldOut ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Sold Out</span>` : ''}${s.urgencyTag ? `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-brand-maroonDark text-[10px] font-extrabold">${s.urgencyTag}</span>` : ''}${isNewNow ? `<span class="px-2 py-0.5 rounded-full bg-brand-maroon text-white text-[10px] font-bold">New Arrival</span>` : ''}${disc ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">-${disc.value}${disc.type === 'percent' ? '%' : ' Rs.'}</span>` : ''}</div><div class="flex items-center gap-1.5 pt-0.5"><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, 100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">▲ +100</button><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, -100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-rose-600/15 text-rose-800 dark:text-rose-300 font-bold text-[10px]">▼ -100</button></div></div></div><div class="flex flex-wrap items-center gap-2"><button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] font-bold text-[11px] hover:border-brand-maroon">${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}</button><select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px] font-bold"><option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option><option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option></select><input type="number" id="suit-disc-val-${s.key}" value="${disc?.value || ''}" min="0" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /><button type="button" onclick="setSuitDiscount('${s.key}')" class="px-3 py-1.5 rounded-xl bg-brand-teal text-white font-bold text-[11px]">Save</button>${disc ? `<button type="button" onclick="clearSuitDiscount('${s.key}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 font-bold text-[11px]">Clear</button>` : ''}</div></div>`;
       }).join('');
     }
 
     function renderManageDresses() {
       const listEl = document.getElementById('admin-manage-dresses-list'); if (!listEl) return;
-      listEl.innerHTML = getAllCombinedSuits().map(s => `<div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.src='https://placehold.co/96x120/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#F5F2EC] border border-[#DFD7C8]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span></div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Change Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
+      listEl.innerHTML = getAllCombinedSuits().map(s => `<div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.src='https://placehold.co/96x120/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#F5F2EC] border border-[#DFD7C8]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>${s.gallery && s.gallery.length ? `<span class="mt-1 block text-center text-[9px] font-bold text-brand-gold">+${s.gallery.length} Gallery</span>` : ''}</div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Urgency Badge</label><select id="edit-urg-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="" ${!s.urgencyTag ? 'selected' : ''}>None</option><option value="Only 2 Left" ${s.urgencyTag === 'Only 2 Left' ? 'selected' : ''}>Only 2 Left</option><option value="Only 3 Left" ${s.urgencyTag === 'Only 3 Left' ? 'selected' : ''}>Only 3 Left</option><option value="Fast Selling" ${s.urgencyTag === 'Fast Selling' ? 'selected' : ''}>Fast Selling</option><option value="Limited Edition" ${s.urgencyTag === 'Limited Edition' ? 'selected' : ''}>Limited Edition</option></select></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Main Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Extra Close-Up Photos (Up to 3)</label><input type="file" id="edit-gal-${s.key}" accept="image/*" multiple class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
     }
 
     window.publishNewDress = async function(e) {
       e.preventDefault(); const file = document.getElementById('dress-image-file').files[0]; if (!file) return;
       const title = document.getElementById('dress-title').value.trim(); const price = Number(document.getElementById('dress-price').value);
-      const category = document.getElementById('dress-category').value; const isNewChecked = document.getElementById('dress-is-new').checked;
+      const category = document.getElementById('dress-category').value; const urgencyTag = document.getElementById('dress-urgency')?.value || '';
+      const isNewChecked = document.getElementById('dress-is-new').checked;
       const discType = document.getElementById('dress-disc-type').value; const discVal = Number(document.getElementById('dress-disc-val').value || 0);
       const fabric = document.getElementById('dress-fabric').value || "Soft Cotton"; const embroidery = document.getElementById('dress-embroidery').value || "Floral Work";
+      const galleryFiles = document.getElementById('dress-gallery-files')?.files || null;
 
-      const compressedDataUrl = await compressImageFile(file, 900, 0.8); const tempId = 'temp-' + Date.now();
-      const dressPayload = { title, price, category, isNew: isNewChecked, soldOut: false, badge: isNewChecked ? "New Arrival" : "Stitched", image: compressedDataUrl, fabric, embroidery };
+      const compressedDataUrl = await compressImageFile(file, 850, 0.78);
+      const compressedGallery = (galleryFiles && galleryFiles.length > 0) ? await compressMultipleFiles(galleryFiles, 3) : [];
+      const tempId = 'temp-' + Date.now();
+      const dressPayload = { title, price, category, urgencyTag, isNew: isNewChecked, soldOut: false, badge: isNewChecked ? "New Arrival" : "Stitched", image: compressedDataUrl, gallery: compressedGallery, fabric, embroidery };
 
       cloudDresses.unshift({ id: tempId, cloudId: tempId, ...dressPayload });
       if (discVal > 0) { suitOverrides[tempId] = { isNew: isNewChecked, discount: { type: discType, value: discVal } }; saveLocalCatalogConfig(); }
-      renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses(); document.getElementById('admin-dress-form').reset(); window.showToast("Dress added (compressed)! 👗");
+      renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses(); document.getElementById('admin-dress-form').reset(); window.showToast("Dress & gallery added! 👗");
 
       try {
         const docRef = await addDoc(collection(db, "dresses"), { ...dressPayload, createdAt: serverTimestamp() });
