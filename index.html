@@ -111,39 +111,50 @@
       box-shadow: 0 0 0 2px rgba(229, 198, 135, 0.65), 0 6px 18px rgba(106, 35, 56, 0.45);
     }
 
+    /* Full-Width Left-to-Right Mobile Animated Dock With Large Icons */
     .v10-mobile-dock {
-      background: rgba(46, 17, 25, 0.92);
+      background: rgba(46, 17, 25, 0.95);
       backdrop-filter: blur(18px);
-      border: 1px solid rgba(229, 198, 135, 0.35);
-      box-shadow: 0 12px 32px rgba(18, 8, 12, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(229, 198, 135, 0.38);
+      box-shadow: 0 14px 34px rgba(18, 8, 12, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .v10-mob-btn {
       position: relative;
+      flex: 1 1 0%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0px;
-      height: 44px;
-      padding: 0 12px;
+      height: 48px;
+      padding: 0 8px;
       border-radius: 9999px;
-      color: rgba(245, 242, 236, 0.8);
-      transition: all 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+      color: rgba(245, 242, 236, 0.85);
+      transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .v10-mob-icon {
+      font-size: 19px;
+      line-height: 1;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .v10-mob-btn .v10-mob-label {
       max-width: 0;
       opacity: 0;
       overflow: hidden;
       white-space: nowrap;
-      font-size: 11px;
-      font-weight: 700;
-      transition: max-width 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, margin-left 0.3s ease;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: max-width 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, margin-left 0.3s ease;
     }
     .v10-mob-btn.is-active {
+      flex: 1.55 1 0%;
       background: linear-gradient(135deg, #6A2338, #9E7B3E);
       color: #FFFFFF;
-      transform: translateY(-6px);
-      padding: 0 15px;
-      box-shadow: 0 0 0 2px rgba(229, 198, 135, 0.7), 0 10px 20px rgba(106, 35, 56, 0.45);
+      transform: translateY(-5px) scale(1.02);
+      padding: 0 12px;
+      box-shadow: 0 0 0 2px rgba(229, 198, 135, 0.72), 0 10px 22px rgba(106, 35, 56, 0.5);
+    }
+    .v10-mob-btn.is-active .v10-mob-icon {
+      transform: scale(1.15);
     }
     .v10-mob-btn.is-active .v10-mob-label {
       max-width: 85px;
@@ -272,7 +283,6 @@
           <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-maroon text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">0</span>
         </button>
 
-        <!-- Login / Account Icon Placed Last After Bag -->
         <button type="button" onclick="openAuthModal(null)" id="header-login-icon-btn" class="relative p-2 rounded-full bg-white/80 dark:bg-[#2A2225] hover:bg-white text-brand-maroon dark:text-[#E5C687] border border-[#DFD2BE] dark:border-[#3E2E33] transition shadow-2xs" title="Login / Account" aria-label="Login or Account">
           <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
@@ -651,13 +661,28 @@
     </div>
   </footer>
 
-  <!-- Mobile Bottom Floating Animated Tab Bar -->
-  <nav aria-label="Mobile Navigation Tabs" class="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 v10-mobile-dock rounded-full px-2 py-1.5 flex items-center gap-1">
-    <a href="#" onclick="setMobileActiveTab(this)" class="v10-mob-btn is-active" aria-label="Home"><span>🏠</span><span class="v10-mob-label">Home</span></a>
-    <a href="#collection" onclick="document.getElementById('catalog-search')?.focus(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Search"><span>🔍</span><span class="v10-mob-label">Search</span></a>
-    <button type="button" onclick="openTrackModal(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Track"><span>📍</span><span class="v10-mob-label">Track</span></button>
-    <button type="button" onclick="openCartDrawer(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Bag"><span>🛍️</span><span class="v10-mob-label">Bag</span></button>
-    <button type="button" onclick="openAuthModal(null); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Account"><span>👤</span><span class="v10-mob-label">Account</span></button>
+  <!-- Full-Width Left-to-Right Mobile Animated Dock -->
+  <nav aria-label="Mobile Navigation Tabs" class="lg:hidden fixed bottom-3 left-3 right-3 z-40 v10-mobile-dock rounded-full px-2 py-1.5 flex items-center justify-between gap-1">
+    <a href="#" onclick="setMobileActiveTab(this)" class="v10-mob-btn is-active" aria-label="Home">
+      <span class="v10-mob-icon">🏠</span>
+      <span class="v10-mob-label">Home</span>
+    </a>
+    <a href="#collection" onclick="document.getElementById('catalog-search')?.focus(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Search">
+      <span class="v10-mob-icon">🔍</span>
+      <span class="v10-mob-label">Search</span>
+    </a>
+    <button type="button" onclick="openTrackModal(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Track">
+      <span class="v10-mob-icon">📍</span>
+      <span class="v10-mob-label">Track</span>
+    </button>
+    <button type="button" onclick="openCartDrawer(); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Bag">
+      <span class="v10-mob-icon">🛍️</span>
+      <span class="v10-mob-label">Bag</span>
+    </button>
+    <button type="button" onclick="openAuthModal(null); setMobileActiveTab(this)" class="v10-mob-btn" aria-label="Account">
+      <span class="v10-mob-icon">👤</span>
+      <span class="v10-mob-label">Account</span>
+    </button>
   </nav>
 
   <!-- Customer Login / Profile / Edit / Logout Modal -->
@@ -672,7 +697,6 @@
       </div>
 
       <div class="p-6 space-y-4">
-        <!-- Logged-In Profile View (Show Details + Edit Phone/Address/Password + Logout) -->
         <div id="auth-logged-in-panel" class="hidden space-y-4">
           <div class="p-3.5 rounded-2xl bg-white dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-1">
             <div class="flex items-center justify-between">
@@ -713,7 +737,6 @@
           </button>
         </div>
 
-        <!-- Guest Login / Signup Panel -->
         <div id="auth-guest-panel" class="space-y-4">
           <button type="button" onclick="loginWithGoogleAccount()" class="w-full py-3 px-4 rounded-xl bg-white dark:bg-[#1A1215] text-brand-charcoal dark:text-white border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-maroon font-bold text-xs flex items-center justify-center gap-2.5 shadow-2xs transition">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
@@ -813,7 +836,7 @@
     </div>
   </div>
 
-  <!-- Customer Order History Modal (Pure Order History Only) -->
+  <!-- Customer Order History Modal -->
   <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <div class="bg-brand-maroon text-white px-6 py-4 flex items-center justify-between">
