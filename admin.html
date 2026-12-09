@@ -99,7 +99,7 @@
       <div class="w-14 h-14 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] flex items-center justify-center mx-auto text-2xl">🔒</div>
       <div>
         <h2 class="font-editorial text-2xl font-bold">Admin Login</h2>
-        <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Orders, Stock Status, Discounts, Price Up/Down aur Dress Management ke liye password enter karein.</p>
+        <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Orders, Article Ad, Seasonal Theme, Discounts aur Dress Management ke liye password enter karein.</p>
       </div>
       <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
         <input type="password" id="admin-password-input" required placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm text-center focus:outline-none focus:border-brand-maroon" />
@@ -116,6 +116,7 @@
         <span id="notif-unread-badge" class="bg-amber-400 text-brand-maroonDark px-2 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
       </button>
       <button type="button" id="admin-tab-orders" onclick="switchAdminTab('orders')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">📦 Orders &amp; Dispatch</button>
+      <button type="button" id="admin-tab-ad" onclick="switchAdminTab('ad')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">📢 Article Ad &amp; Season</button>
       <button type="button" id="admin-tab-discounts" onclick="switchAdminTab('discounts')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">🏷️ Discounts &amp; Badges</button>
       <button type="button" id="admin-tab-manage" onclick="switchAdminTab('manage')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">🛠️ Manage</button>
       <button type="button" id="admin-tab-dress" onclick="switchAdminTab('dress')" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition">👗 Add New Dress</button>
@@ -147,6 +148,81 @@
         </div>
       </div>
       <div id="admin-orders-list" class="space-y-3 text-xs"><p class="text-brand-muted">Loading orders...</p></div>
+    </section>
+
+    <!-- Tab: Article Spotlight Ad & Seasonal Background Theme -->
+    <section id="admin-ad-view" class="hidden space-y-6">
+      <!-- 1. Seasonal Background Animation Control -->
+      <div class="bg-white dark:bg-[#241A1E] p-5 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-editorial text-xl font-bold">Seasonal Website Background Animation</h2>
+            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Auto mode mein Winter (Nov–Feb) aur Summer (Mar–Oct) khud-ba-khud chalta hai, ya aap manually select kar sakte hain.</p>
+          </div>
+          <span id="season-status-pill" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">Mode: Auto</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button type="button" onclick="setSeasonThemeMode('auto')" class="px-4 py-2 rounded-xl bg-brand-maroon text-white text-xs font-bold">🌍 Auto (By Season)</button>
+          <button type="button" onclick="setSeasonThemeMode('winter')" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">❄️ Winter Animation</button>
+          <button type="button" onclick="setSeasonThemeMode('summer')" class="px-4 py-2 rounded-xl bg-amber-500 text-brand-maroonDark text-xs font-bold">☀️ Summer Animation</button>
+        </div>
+      </div>
+
+      <!-- 2. Non-Disturbing Article Ad Control -->
+      <div class="bg-white dark:bg-[#241A1E] p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-editorial text-2xl font-bold">📢 Run Article Spotlight Ad on Storefront</h2>
+            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Naye ya special article ki picture, details aur discount lagayein—yeh website par bina disturb kiye clean spotlight card mein chalega.</p>
+          </div>
+          <span id="spotlight-ad-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">No Active Ad</span>
+        </div>
+
+        <form onsubmit="publishSpotlightAd(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Select Article From Catalog *</label>
+              <select id="ad-article-select" onchange="prefillSpotlightFromSuit(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-semibold">
+                <option value="">-- Choose Article --</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Or Upload Custom Ad Picture (Optional)</label>
+              <input type="file" id="ad-custom-pic" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Ad Headline / Title *</label>
+              <input type="text" id="ad-title" required placeholder="e.g., New Winter Launch: Rose Pink Daisy Co-ord" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Type</label>
+                <select id="ad-disc-type" class="w-full px-2.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
+                  <option value="percent">% Off</option>
+                  <option value="flat">Rs. Off</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount</label>
+                <input type="number" id="ad-disc-val" min="0" placeholder="15" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Short Details / Offer Line *</label>
+            <input type="text" id="ad-desc" required placeholder="e.g., Delicate floral embroidery with limited-time launch discount + Free Delivery" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider">📢 Launch Article Ad</button>
+            <button type="button" onclick="clearSpotlightAd()" class="px-4 py-2.5 rounded-xl bg-red-600/10 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800 hover:bg-red-600 hover:text-white text-xs font-bold transition">Stop / Clear Ad</button>
+          </div>
+        </form>
+      </div>
     </section>
 
     <section id="admin-discounts-view" class="hidden space-y-6">
@@ -285,6 +361,8 @@
     let suitOverrides = {};
     let globalDiscount = { type: 'percent', value: 0 };
     let saleEvent = { name: '', type: 'percent', value: 0 };
+    let spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
+    let seasonMode = 'auto';
     let knownOrderCodes = new Set();
     let sharedAudioCtx = null;
     let deletedUndoStack = [];
@@ -464,6 +542,11 @@
       return '../' + src;
     }
 
+    function stripAdminPrefixImg(src) {
+      if (!src) return '1000827972.jpg';
+      return src.startsWith('../') ? src.slice(3) : src;
+    }
+
     function getLocalOrders() { try { return JSON.parse(localStorage.getItem('ahinoor_local_orders') || '[]'); } catch (e) { return []; } }
     function saveLocalOrders(list) { try { localStorage.setItem('ahinoor_local_orders', JSON.stringify(list)); } catch (e) {} }
     function getLocalNotifs() { try { return JSON.parse(localStorage.getItem('ahinoor_admin_notifs') || '[]'); } catch (e) { return []; } }
@@ -475,6 +558,10 @@
         if (gd) globalDiscount = gd;
         const se = JSON.parse(localStorage.getItem('ahinoor_sale_event') || 'null');
         if (se) saleEvent = se;
+        const sp = JSON.parse(localStorage.getItem('ahinoor_spotlight_ad') || 'null');
+        if (sp) spotlightAd = sp;
+        const sm = localStorage.getItem('ahinoor_season_mode');
+        if (sm) seasonMode = sm;
       } catch (e) {}
     }
     function saveLocalCatalogConfig() {
@@ -482,6 +569,8 @@
         localStorage.setItem('ahinoor_suit_overrides', JSON.stringify(suitOverrides));
         localStorage.setItem('ahinoor_global_discount', JSON.stringify(globalDiscount));
         localStorage.setItem('ahinoor_sale_event', JSON.stringify(saleEvent));
+        localStorage.setItem('ahinoor_spotlight_ad', JSON.stringify(spotlightAd));
+        localStorage.setItem('ahinoor_season_mode', seasonMode);
       } catch (e) {}
     }
 
@@ -742,9 +831,104 @@
     }
 
     function persistCatalogConfigFast(toastMsg) {
-      saveLocalCatalogConfig(); renderSuitControls(); renderManageDresses();
+      saveLocalCatalogConfig();
+      renderAdAndSeasonTab();
+      renderSuitControls();
+      renderManageDresses();
       if (toastMsg) window.showToast(toastMsg);
-      setDoc(doc(db, "settings", "catalog_config"), { globalDiscount, suitOverrides, saleEvent, updatedAt: serverTimestamp() }).catch(() => {});
+      setDoc(doc(db, "settings", "catalog_config"), {
+        globalDiscount,
+        suitOverrides,
+        saleEvent,
+        spotlightAd,
+        seasonMode,
+        updatedAt: serverTimestamp()
+      }).catch(() => {});
+    }
+
+    // Seasonal Mode & Spotlight Article Ad Controls
+    window.setSeasonThemeMode = function(mode) {
+      seasonMode = mode;
+      persistCatalogConfigFast(`Season background: ${mode.toUpperCase()}`);
+    };
+
+    window.prefillSpotlightFromSuit = function(suitKey) {
+      if (!suitKey) return;
+      const found = getAllCombinedSuits().find(s => String(s.key) === String(suitKey));
+      if (!found) return;
+      const titleEl = document.getElementById('ad-title');
+      const descEl = document.getElementById('ad-desc');
+      if (titleEl && !titleEl.value) titleEl.value = `Special Article: ${found.title}`;
+      if (descEl && !descEl.value) descEl.value = found.embroidery || 'Limited-time offer with 100% Free Delivery across Pakistan';
+    };
+
+    window.publishSpotlightAd = async function(e) {
+      e.preventDefault();
+      const articleKey = document.getElementById('ad-article-select')?.value || '';
+      const title = document.getElementById('ad-title')?.value.trim() || '';
+      const desc = document.getElementById('ad-desc')?.value.trim() || '';
+      const discType = document.getElementById('ad-disc-type')?.value || 'percent';
+      const discVal = Math.max(0, Number(document.getElementById('ad-disc-val')?.value || 0));
+      const file = document.getElementById('ad-custom-pic')?.files?.[0] || null;
+
+      let adImage = '';
+      if (file) {
+        adImage = await compressImageFile(file, 800, 0.8);
+      } else if (articleKey) {
+        const found = getAllCombinedSuits().find(s => String(s.key) === String(articleKey));
+        adImage = found ? stripAdminPrefixImg(found.image) : '1000827972.jpg';
+      } else {
+        adImage = spotlightAd.image || '1000827972.jpg';
+      }
+
+      spotlightAd = {
+        active: true,
+        articleKey,
+        title,
+        desc,
+        image: adImage,
+        discType,
+        discVal
+      };
+
+      const fileInp = document.getElementById('ad-custom-pic');
+      if (fileInp) fileInp.value = '';
+      persistCatalogConfigFast("Article Ad is now LIVE on Storefront! 📢");
+    };
+
+    window.clearSpotlightAd = function() {
+      spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
+      const tEl = document.getElementById('ad-title'); if (tEl) tEl.value = '';
+      const dEl = document.getElementById('ad-desc'); if (dEl) dEl.value = '';
+      const vEl = document.getElementById('ad-disc-val'); if (vEl) vEl.value = '';
+      persistCatalogConfigFast("Article Ad stopped!");
+    };
+
+    function renderAdAndSeasonTab() {
+      const seasonPill = document.getElementById('season-status-pill');
+      if (seasonPill) {
+        seasonPill.textContent = `Active Mode: ${String(seasonMode || 'auto').toUpperCase()}`;
+      }
+
+      const adStatus = document.getElementById('spotlight-ad-status');
+      if (adStatus) {
+        adStatus.textContent = (spotlightAd && spotlightAd.active) ? `LIVE: ${spotlightAd.title}` : 'No Active Ad';
+      }
+
+      const sel = document.getElementById('ad-article-select');
+      if (sel) {
+        const allSuits = getAllCombinedSuits();
+        sel.innerHTML = `<option value="">-- Choose Article --</option>` +
+          allSuits.map(s => `<option value="${s.key}">${s.title} (${window.formatPKR(s.price)})</option>`).join('');
+        if (spotlightAd && spotlightAd.articleKey) sel.value = spotlightAd.articleKey;
+      }
+
+      if (spotlightAd && spotlightAd.active) {
+        const tEl = document.getElementById('ad-title'); if (tEl && !tEl.value) tEl.value = spotlightAd.title || '';
+        const dEl = document.getElementById('ad-desc'); if (dEl && !dEl.value) dEl.value = spotlightAd.desc || '';
+        const dtEl = document.getElementById('ad-disc-type'); if (dtEl) dtEl.value = spotlightAd.discType || 'percent';
+        const dvEl = document.getElementById('ad-disc-val'); if (dvEl && !dvEl.value) dvEl.value = spotlightAd.discVal || '';
+      }
     }
 
     window.applySaleEvent = function(e) { e.preventDefault(); saleEvent = { name: document.getElementById('sale-event-name').value.trim(), type: document.getElementById('sale-disc-type').value, value: Math.max(0, Number(document.getElementById('sale-disc-val').value || 0)) }; persistCatalogConfigFast(`${saleEvent.name} active!`); };
@@ -909,7 +1093,7 @@
 
       cloudDresses.unshift({ id: tempId, cloudId: tempId, ...dressPayload });
       if (discVal > 0) { suitOverrides[tempId] = { isNew: isNewChecked, discount: { type: discType, value: discVal } }; saveLocalCatalogConfig(); }
-      renderSuitControls(); renderManageDresses(); document.getElementById('admin-dress-form').reset();
+      renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses(); document.getElementById('admin-dress-form').reset();
       window.showToast("Dress added (compressed)! 👗");
 
       try {
@@ -917,9 +1101,9 @@
         cloudDresses = cloudDresses.map(d => d.cloudId === tempId ? { ...d, id: docRef.id, cloudId: docRef.id } : d);
         if (discVal > 0) {
           suitOverrides[docRef.id] = suitOverrides[tempId]; delete suitOverrides[tempId];
-          await setDoc(doc(db, "settings", "catalog_config"), { globalDiscount, suitOverrides, saleEvent, updatedAt: serverTimestamp() });
+          await setDoc(doc(db, "settings", "catalog_config"), { globalDiscount, suitOverrides, saleEvent, spotlightAd, seasonMode, updatedAt: serverTimestamp() });
         }
-        renderSuitControls(); renderManageDresses();
+        renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses();
       } catch (err) {}
     };
 
@@ -943,10 +1127,12 @@
           if (data.globalDiscount) globalDiscount = data.globalDiscount;
           if (data.suitOverrides) suitOverrides = data.suitOverrides;
           if (data.saleEvent) saleEvent = data.saleEvent;
+          if (data.spotlightAd) spotlightAd = data.spotlightAd;
+          if (data.seasonMode) seasonMode = data.seasonMode;
           saveLocalCatalogConfig();
         }
       } catch (e) {}
-      renderSuitControls(); renderManageDresses(); renderAdminOrders();
+      renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses(); renderAdminOrders();
     }
 
     window.refreshAllAdminData = function() {
@@ -954,7 +1140,7 @@
       cloudOrders.forEach(o => { if (o.orderCode) knownOrderCodes.add(o.orderCode); });
       cloudNotifications = getLocalNotifs();
       loadLocalCatalogConfig();
-      renderNotifications(); renderAdminOrders(); renderSuitControls(); renderManageDresses(); updateUndoRedoButtons();
+      renderNotifications(); renderAdminOrders(); renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses(); updateUndoRedoButtons();
       Promise.all([syncNotificationsFromCloud(), syncOrdersFromCloud(), syncCatalogConfigFromCloud()]).catch(() => {});
     };
 
@@ -997,12 +1183,13 @@
 
     window.switchAdminTab = function(tab) {
       requestAnimationFrame(() => {
-        ['notifications', 'orders', 'discounts', 'manage', 'dress', 'password'].forEach(t => {
+        ['notifications', 'orders', 'ad', 'discounts', 'manage', 'dress', 'password'].forEach(t => {
           const b = document.getElementById('admin-tab-' + t);
           if (b) { b.classList.toggle('bg-brand-maroon', t === tab); b.classList.toggle('text-white', t === tab); b.classList.toggle('bg-white', t !== tab); }
         });
         document.getElementById('admin-notifications-view').classList.toggle('hidden', tab !== 'notifications');
         document.getElementById('admin-orders-view').classList.toggle('hidden', tab !== 'orders');
+        document.getElementById('admin-ad-view').classList.toggle('hidden', tab !== 'ad');
         document.getElementById('admin-discounts-view').classList.toggle('hidden', tab !== 'discounts');
         document.getElementById('admin-manage-view').classList.toggle('hidden', tab !== 'manage');
         document.getElementById('admin-dress-form-wrap').classList.toggle('hidden', tab !== 'dress');
