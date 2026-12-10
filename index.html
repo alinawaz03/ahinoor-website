@@ -39,80 +39,32 @@
         extend: {
           colors: {
             brand: {
-              maroon: '#6A2338',
-              maroonDark: '#2E1119',
-              cream: '#FDF2F4',
-              sand: '#F3E8E2',
-              gold: '#9E7B3E',
-              charcoal: '#242021',
-              muted: '#6B6365',
-              teal: '#176B58'
+              maroon: '#6A2338', maroonDark: '#2E1119', cream: '#FDF2F4', sand: '#F3E8E2',
+              gold: '#9E7B3E', charcoal: '#242021', muted: '#6B6365', teal: '#176B58'
             }
           },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif']
-          }
+          fontFamily: { serif: ['"Playfair Display"', 'Georgia', 'serif'], sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
         }
       }
     }
   </script>
   <style>
     body {
-      --bg-light: #FDF2F4;
-      --bg-dark: #1A0E12;
-      --card-radius: 24px;
-      --accent-border: rgba(223, 215, 200, 0.9);
-      background-color: var(--bg-light);
-      color: #242021;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
+      --bg-light: #FDF2F4; --bg-dark: #1A0E12;
+      background-color: var(--bg-light); color: #242021;
+      font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden;
       transition: background-color 0.28s ease, color 0.24s ease;
     }
-    .dark body, body.dark-mode {
-      background-color: var(--bg-dark) !important;
-      color: #F3EFEA !important;
-    }
+    .dark body, body.dark-mode { background-color: var(--bg-dark) !important; color: #F3EFEA !important; }
 
-    /* Dynamic UI Look Presets Controlled From Admin */
-    body[data-ui-theme="royal-gold"] .product-card,
-    body[data-ui-theme="royal-gold"] #hero-showcase-card {
-      border-color: rgba(182, 141, 64, 0.55) !important;
-      box-shadow: 0 10px 28px rgba(158, 123, 62, 0.14);
-    }
-    body[data-ui-theme="soft-pastel"] .product-card,
-    body[data-ui-theme="soft-pastel"] #hero-showcase-card,
-    body[data-ui-theme="soft-pastel"] #review-card {
-      border-radius: 30px !important;
-      box-shadow: 0 8px 24px rgba(106, 35, 56, 0.06);
-    }
-    body[data-ui-theme="bold-couture"] #collection-heading,
-    body[data-ui-theme="bold-couture"] h1 {
-      letter-spacing: -0.02em;
-    }
-    body[data-ui-theme="minimal-crisp"] .product-card,
-    body[data-ui-theme="minimal-crisp"] #hero-showcase-card,
-    body[data-ui-theme="minimal-crisp"] #review-card {
-      border-radius: 14px !important;
-      box-shadow: none !important;
-    }
-    body[data-ui-theme="festive-glamour"] #catalog-sale-ad-card,
-    body[data-ui-theme="festive-glamour"] #spotlight-article-ad {
-      border-color: #E5C687 !important;
-      box-shadow: 0 12px 30px rgba(106, 35, 56, 0.18);
-    }
-    body[data-ui-theme="high-contrast"] p,
-    body[data-ui-theme="high-contrast"] span,
-    body[data-ui-theme="high-contrast"] h3 {
-      font-weight: 600;
-    }
+    body[data-ui-theme="royal-gold"] .product-card, body[data-ui-theme="royal-gold"] #hero-showcase-card { border-color: rgba(182, 141, 64, 0.55) !important; box-shadow: 0 10px 28px rgba(158, 123, 62, 0.14); }
+    body[data-ui-theme="soft-pastel"] .product-card, body[data-ui-theme="soft-pastel"] #hero-showcase-card, body[data-ui-theme="soft-pastel"] #review-card { border-radius: 30px !important; box-shadow: 0 8px 24px rgba(106, 35, 56, 0.06); }
+    body[data-ui-theme="bold-couture"] #collection-heading, body[data-ui-theme="bold-couture"] h1 { letter-spacing: -0.02em; }
+    body[data-ui-theme="minimal-crisp"] .product-card, body[data-ui-theme="minimal-crisp"] #hero-showcase-card, body[data-ui-theme="minimal-crisp"] #review-card { border-radius: 14px !important; box-shadow: none !important; }
+    body[data-ui-theme="festive-glamour"] #catalog-sale-ad-card, body[data-ui-theme="festive-glamour"] #spotlight-article-ad { border-color: #E5C687 !important; box-shadow: 0 12px 30px rgba(106, 35, 56, 0.18); }
+    body[data-ui-theme="high-contrast"] p, body[data-ui-theme="high-contrast"] span, body[data-ui-theme="high-contrast"] h3 { font-weight: 600; }
 
-    /* Fast Top-Right to Bottom-Left Diagonal Sweep */
-    #theme-diagonal-sweep {
-      position: fixed; top: -35%; right: -35%; width: 170vw; height: 170vh;
-      z-index: 9999; pointer-events: none; opacity: 0; will-change: transform, opacity;
-      transform: translate3d(28%, -28%, 0) rotate(-35deg) scale(1.15);
-    }
+    #theme-diagonal-sweep { position: fixed; top: -35%; right: -35%; width: 170vw; height: 170vh; z-index: 9999; pointer-events: none; opacity: 0; will-change: transform, opacity; transform: translate3d(28%, -28%, 0) rotate(-35deg) scale(1.15); }
     @keyframes diagonalTopRightToBottomLeft {
       0% { opacity: 0.72; transform: translate3d(26%, -26%, 0) rotate(-35deg) scale(1.1); }
       50% { opacity: 0.52; transform: translate3d(0%, 0%, 0) rotate(-35deg) scale(1.1); }
@@ -132,50 +84,22 @@
     @keyframes progressFill { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
     .review-timer-bar { transform-origin: left; animation: progressFill 5s linear forwards; }
     .btn-sheen { position: relative; overflow: hidden; }
-    .btn-sheen::after {
-      content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
-      transform: skewX(-20deg); transition: left 0.55s ease;
-    }
+    .btn-sheen::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent); transform: skewX(-20deg); transition: left 0.55s ease; }
     .btn-sheen:hover::after { left: 140%; }
 
     #seasonal-bg-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-    @keyframes winterSnowFall {
-      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.65; } 85% { opacity: 0.65; }
-      100% { transform: translate3d(24px, 108vh, 0) rotate(360deg); opacity: 0; }
-    }
-    @keyframes summerPetalDrift {
-      0% { transform: translate3d(-12px, -10vh, 0) rotate(0deg) scale(0.9); opacity: 0; }
-      20% { opacity: 0.55; } 80% { opacity: 0.55; }
-      100% { transform: translate3d(36px, 108vh, 0) rotate(240deg) scale(1.1); opacity: 0; }
-    }
-    .season-particle-winter {
-      position: absolute; top: -5%; border-radius: 9999px;
-      background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(191,219,254,0.4) 70%, transparent 100%);
-      animation: winterSnowFall linear infinite;
-    }
-    .season-particle-summer {
-      position: absolute; top: -5%; border-radius: 60% 40% 60% 40%;
-      background: radial-gradient(circle, rgba(253,230,138,0.8) 0%, rgba(244,114,182,0.3) 70%, transparent 100%);
-      animation: summerPetalDrift linear infinite;
-    }
+    @keyframes winterSnowFall { 0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; } 15% { opacity: 0.65; } 85% { opacity: 0.65; } 100% { transform: translate3d(24px, 108vh, 0) rotate(360deg); opacity: 0; } }
+    @keyframes summerPetalDrift { 0% { transform: translate3d(-12px, -10vh, 0) rotate(0deg) scale(0.9); opacity: 0; } 20% { opacity: 0.55; } 80% { opacity: 0.55; } 100% { transform: translate3d(36px, 108vh, 0) rotate(240deg) scale(1.1); opacity: 0; } }
+    .season-particle-winter { position: absolute; top: -5%; border-radius: 9999px; background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(191,219,254,0.4) 70%, transparent 100%); animation: winterSnowFall linear infinite; }
+    .season-particle-summer { position: absolute; top: -5%; border-radius: 60% 40% 60% 40%; background: radial-gradient(circle, rgba(253,230,138,0.8) 0%, rgba(244,114,182,0.3) 70%, transparent 100%); animation: summerPetalDrift linear infinite; }
     @media (prefers-reduced-motion: reduce) { #seasonal-bg-layer, #theme-diagonal-sweep { animation: none !important; } }
 
-    .v10-desktop-pill {
-      background: rgba(46, 17, 25, 0.88); backdrop-filter: blur(14px);
-      border: 1px solid rgba(229, 198, 135, 0.28);
-      box-shadow: 0 8px 24px rgba(24, 10, 15, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
+    .v10-desktop-pill { background: rgba(46, 17, 25, 0.88); backdrop-filter: blur(14px); border: 1px solid rgba(229, 198, 135, 0.28); box-shadow: 0 8px 24px rgba(24, 10, 15, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
     .v10-desk-tab { position: relative; transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.28s ease; }
     .v10-desk-tab:hover { transform: translateY(-1px) scale(1.03); }
     .v10-desk-tab.is-active { background: linear-gradient(135deg, #6A2338, #9E7B3E); color: #FFFFFF; box-shadow: 0 0 0 2px rgba(229, 198, 135, 0.65), 0 6px 18px rgba(106, 35, 56, 0.45); }
 
-    .v10-mobile-dock {
-      background: rgba(46, 17, 25, 0.95); backdrop-filter: blur(18px);
-      border: 1px solid rgba(229, 198, 135, 0.38);
-      box-shadow: 0 14px 34px rgba(18, 8, 12, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
+    .v10-mobile-dock { background: rgba(46, 17, 25, 0.95); backdrop-filter: blur(18px); border: 1px solid rgba(229, 198, 135, 0.38); box-shadow: 0 14px 34px rgba(18, 8, 12, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
     .v10-mob-btn { position: relative; flex: 1 1 0%; display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 8px; border-radius: 9999px; color: rgba(245, 242, 236, 0.85); transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .v10-mob-icon { font-size: 19px; line-height: 1; transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .v10-mob-btn .v10-mob-label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; transition: max-width 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, margin-left 0.3s ease; }
@@ -308,7 +232,8 @@
       <button type="button" onclick="toggleMobileMenu(); openHistoryModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">🕒 HISTORY</button>
       <button type="button" onclick="toggleMobileMenu(); openSizeChartModal()" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">📏 OFFICIAL SIZE CHART</button>
       <a href="#custom-naap" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">CUSTOM STITCH &amp; EMBROIDERY</a>
-      <a href="#reviews-section" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">CUSTOMER REVIEWS (20)</a>
+      <a href="#faq-section" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">FAQ &amp; RETURN POLICY</a>
+      <a href="#reviews-section" onclick="toggleMobileMenu()" class="block text-xs font-bold tracking-wider uppercase text-brand-charcoal dark:text-[#EFECE4]">CUSTOMER REVIEWS</a>
       <button type="button" onclick="toggleMobileMenu(); openAuthModal(null)" class="block text-xs font-bold tracking-wider uppercase text-brand-maroon text-left w-full">👤 LOGIN / ACCOUNT</button>
     </div>
   </header>
@@ -603,6 +528,50 @@
     </div>
   </section>
 
+  <!-- FAQ & Return/Exchange Policy Accordion -->
+  <section id="faq-section" class="relative z-10 py-14 sm:py-20 bg-white/75 dark:bg-[#1A1215]/90 border-b border-[#E2DBD0] dark:border-[#3E2E33] px-4">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <div class="text-center space-y-2">
+        <span class="inline-block bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] text-[10px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full">HELP &amp; POLICIES</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-brand-charcoal dark:text-[#F3EFEA]">Frequently Asked Questions &amp; Exchange Policy</h2>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <details class="group bg-white dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-4">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between text-brand-charcoal dark:text-[#F3EFEA]">
+            <span>🚚 Delivery charges aur delivery time kitna hota hai?</span>
+            <span class="text-brand-maroon dark:text-[#E5C687] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+          </summary>
+          <p class="mt-2.5 text-brand-muted dark:text-[#B5A8A3] leading-relaxed">Poore Pakistan mein 100% Free Delivery hai. Ready orders aam tor par 3 se 5 working days mein aur custom naap orders stitching ke mutabiq dispatch kiye jate hain.</p>
+        </details>
+
+        <details class="group bg-white dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-4">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between text-brand-charcoal dark:text-[#F3EFEA]">
+            <span>🔄 Exchange aur Return policy kya hai?</span>
+            <span class="text-brand-maroon dark:text-[#E5C687] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+          </summary>
+          <p class="mt-2.5 text-brand-muted dark:text-[#B5A8A3] leading-relaxed">Agar parcel mein koi defective item ya size mismatch ho toh parcel milne ke 48 ghanton ke andar tag/packing ke sath WhatsApp par rabta kar ke exchange request ki ja sakti hai. Custom naap aur used articles exchange nahi hote.</p>
+        </details>
+
+        <details class="group bg-white dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-4">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between text-brand-charcoal dark:text-[#F3EFEA]">
+            <span>👗 Women aur Girls sizes mein kya farq hai?</span>
+            <span class="text-brand-maroon dark:text-[#E5C687] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+          </summary>
+          <p class="mt-2.5 text-brand-muted dark:text-[#B5A8A3] leading-relaxed">Girls / Kids dresses mein age tiers (`3–5 Yrs`, `6–8 Yrs`, `9–12 Yrs`) hotay hain, jabke Women category mein `S, M, L, XL` sizes aatay hain jin ki standard base price same rehti hai (sirf extra customization choose karne par thora farq aata hai).</p>
+        </details>
+
+        <details class="group bg-white dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] p-4">
+          <summary class="font-bold cursor-pointer list-none flex items-center justify-between text-brand-charcoal dark:text-[#F3EFEA]">
+            <span>❌ Kya main order book karne ke baad cancel kar sakta hoon?</span>
+            <span class="text-brand-maroon dark:text-[#E5C687] group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+          </summary>
+          <p class="mt-2.5 text-brand-muted dark:text-[#B5A8A3] leading-relaxed">Jee bilkul! Jab tak order ka status `Pending` hai (dispatch se pehle), aap `Track Order` ya `History` mein ja kar apna order cancel kar sakte hain.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section id="reviews-section" class="relative z-10 py-16 sm:py-24 border-b border-[#E2DBD0] dark:border-[#3E2E33] px-4">
     <div class="max-w-4xl mx-auto">
       <div class="text-center space-y-2.5 mb-10 sm:mb-12">
@@ -873,12 +842,16 @@
     </div>
   </div>
 
+  <!-- Quick View Product Modal With Multi-Photo Gallery Only -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
     <div class="bg-[#F5F2EC] dark:bg-[#241A1E] text-brand-charcoal dark:text-[#F3EFEA] rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-[#DFD7C8] dark:border-[#3E2E33] relative my-auto">
       <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/95 dark:bg-[#3E2E33] text-brand-charcoal dark:text-white hover:bg-brand-maroon hover:text-white flex items-center justify-center transition shadow-xs">✕</button>
       <div class="grid grid-cols-1 md:grid-cols-12">
-        <div class="md:col-span-6 bg-white dark:bg-[#1A1215] flex items-center justify-center p-4 sm:p-6">
-          <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[#F5F2EC] dark:bg-[#120B0E]"><img id="modal-img" src="" alt="Dress Preview" class="w-full h-full object-cover" /></div>
+        <div class="md:col-span-6 bg-white dark:bg-[#1A1215] flex flex-col justify-center p-4 sm:p-6 space-y-3">
+          <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[#F5F2EC] dark:bg-[#120B0E]">
+            <img id="modal-img" src="" alt="Dress Preview" class="w-full h-full object-cover" />
+          </div>
+          <div id="modal-gallery-thumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1"></div>
         </div>
         <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
@@ -1005,24 +978,24 @@
     };
 
     const BASE_PRODUCTS = [
-      { id: 101, title: "Rose Pink Daisy Embroidered Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827972.jpg", fabric: "Soft Breathable Cotton Lawn Two-Piece (Shirt & Wide-Leg Trouser)", embroidery: "Delicate White & Olive Daisy Floral Embroidery on Neckline, Sleeves & Daman" },
-      { id: 102, title: "Deep Maroon Floral Neckline Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827973.jpg", fabric: "Rich Maroon Premium Linen-Cotton Stitched Two-Piece Set", embroidery: "Ivory & Sage Botanical Motif Work on Round Neckline, Cuffs & Hem" },
-      { id: 103, title: "Midnight Black Daisy Trim Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827974.jpg", fabric: "Jet Black Soft Stitched Shirt & Flared Culottes", embroidery: "Keyhole Neckline & Sleeve Border White Floral Thread Embroidery" },
-      { id: 104, title: "Pastel Pink Blossom Embroidered Frock", price: 2799, category: "frocks", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827975.jpg", fabric: "Pure Pastel Pink Cotton Cambric Full-Sleeve Pleated Frock", embroidery: "Hand-Finished Multi-Tone Marigold & Rose Floral Stems Across Bodice & Skirt" },
-      { id: 105, title: "Olive Green Pleated Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827976.jpg", fabric: "Earthy Olive Cotton-Linen Button-Down Shirt & Wide Palazzo", embroidery: "Yoke White Blossom Vine Embroidery with Gather Pleats & Side Pockets" },
-      { id: 106, title: "Royal Plum Gathered Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827977.jpg", fabric: "Deep Aubergine Plum Soft Slub Cotton Co-ord Set", embroidery: "Shoulder Floral Vine Embroidery with Pearl-White Front Buttons" },
-      { id: 107, title: "Mustard Yellow Meadow Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827978.jpg", fabric: "Warm Mustard Gold Breathable Cotton Shirt & Wide-Leg Trouser", embroidery: "Delicate White Daisy Sprigs on Yoke with Matching Bow Detail" },
-      { id: 108, title: "Charcoal Black Buttoned Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, badge: "New Arrival", image: "1000827979.jpg", fabric: "Classic Black Cotton-Linen Collared Tunic & Wide Trouser", embroidery: "Crisp White & Sage Shoulder Floral Embroidery with Contrast Buttons" },
-      { id: 1, title: "Sage Olive Floral Pocket Co-ord Set", price: 3699, category: "girls", isNew: false, soldOut: false, badge: "Bestseller", image: "1000827954.jpg", fabric: "Soft Breathable Cotton Linen Two-Piece Co-ord", embroidery: "Botanical Wildflower Vine on Neckline & Front Pockets" },
-      { id: 2, title: "Blossom Pink Pintucked Flare Frock & Culottes", price: 2650, category: "frocks", isNew: false, soldOut: false, badge: "Festive Pick", image: "1000827955.jpg", fabric: "Pure Pastel Pink Lawn with Matching Trouser", embroidery: "Multi-Color Floral Border on Daman & Neckline Motif" },
-      { id: 3, title: "Lavender Mist V-Neck Embroidered Kurti Set", price: 2650, category: "women", isNew: false, soldOut: false, badge: "Women's Edit", image: "1000827956.jpg", fabric: "Premium Lilac Cambric Kurti & Straight Trousers", embroidery: "Intricate Resham Floral Neckline & Sleeve Border" },
-      { id: 4, title: "Emerald Checkered Bow-Sleeve Peplum Suit", price: 2799, category: "frocks", isNew: false, soldOut: false, badge: "Signature", image: "1000827957.jpg", fabric: "Woven Slub Linen Peplum with Ivory Flared Trouser", embroidery: "Double-Tiered Tie Sleeves & Pleated Front Yoke" },
-      { id: 5, title: "Ivory Cream Garden Motif Tunic & Palazzo", price: 2799, category: "women", isNew: false, soldOut: false, badge: "Elegant", image: "1000827958.jpg", fabric: "Off-White Textured Cotton Tunic & Wide Palazzo", embroidery: "Pastel Meadow Floral Embroidery on Bodice & Hem" },
-      { id: 6, title: "Sky Blue Daisy Embroidered A-Line Set", price: 2799, category: "girls", isNew: false, soldOut: false, badge: "Summer Favorite", image: "1000827959.jpg", fabric: "Soft Powder Blue Cotton Cambric Two-Piece", embroidery: "White & Yellow Daisy Clusters on Sleeves & Daman" },
-      { id: 7, title: "Deep Maroon Festive Threadwork Kurti", price: 3050, category: "women", isNew: false, soldOut: false, badge: "Festive", image: "1000827960.jpg", fabric: "Rich Maroon Karandi-Cotton Straight Shirt & Trouser", embroidery: "Antique Gold & Ivory Floral Gala Embroidery" },
-      { id: 8, title: "Mint Green Ruffle Collar Frock Set", price: 2799, category: "frocks", isNew: false, soldOut: false, badge: "Girls Special", image: "1000827961.jpg", fabric: "Pastel Mint Soft Lawn Tiered Frock & Pajama", embroidery: "Delicate Rosebud Embroidery on Peter Pan Collar" },
-      { id: 9, title: "Beige Sand Heritage Chikankari Co-ord", price: 2750, category: "women", isNew: false, soldOut: false, badge: "Luxury Pret", image: "1000827962.jpg", fabric: "Warm Beige Cotton Net & Cambric Stitched Suit", embroidery: "All-Over Schiffli & Threadwork Daman Border" },
-      { id: 10, title: "Peach Coral Pleated Tunic & Culottes", price: 2650, category: "girls", isNew: false, soldOut: false, badge: "Trending", image: "1000827963.jpg", fabric: "Soft Coral Peach Breathable Cotton Co-ord", embroidery: "Floral Pocket & Cuff Threadwork Detailing" }
+      { id: 101, title: "Rose Pink Daisy Embroidered Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, urgencyTag: "", image: "1000827972.jpg", gallery: [], fabric: "Soft Breathable Cotton Lawn Two-Piece (Shirt & Wide-Leg Trouser)", embroidery: "Delicate White & Olive Daisy Floral Embroidery on Neckline, Sleeves & Daman" },
+      { id: 102, title: "Deep Maroon Floral Neckline Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, urgencyTag: "", image: "1000827973.jpg", gallery: [], fabric: "Rich Maroon Premium Linen-Cotton Stitched Two-Piece Set", embroidery: "Ivory & Sage Botanical Motif Work on Round Neckline, Cuffs & Hem" },
+      { id: 103, title: "Midnight Black Daisy Trim Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, urgencyTag: "", image: "1000827974.jpg", gallery: [], fabric: "Jet Black Soft Stitched Shirt & Flared Culottes", embroidery: "Keyhole Neckline & Sleeve Border White Floral Thread Embroidery" },
+      { id: 104, title: "Pastel Pink Blossom Embroidered Frock", price: 2799, category: "frocks", isNew: true, soldOut: false, urgencyTag: "", image: "1000827975.jpg", gallery: [], fabric: "Pure Pastel Pink Cotton Cambric Full-Sleeve Pleated Frock", embroidery: "Hand-Finished Multi-Tone Marigold & Rose Floral Stems Across Bodice & Skirt" },
+      { id: 105, title: "Olive Green Pleated Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, urgencyTag: "", image: "1000827976.jpg", gallery: [], fabric: "Earthy Olive Cotton-Linen Button-Down Shirt & Wide Palazzo", embroidery: "Yoke White Blossom Vine Embroidery with Gather Pleats & Side Pockets" },
+      { id: 106, title: "Royal Plum Gathered Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, urgencyTag: "", image: "1000827977.jpg", gallery: [], fabric: "Deep Aubergine Plum Soft Slub Cotton Co-ord Set", embroidery: "Shoulder Floral Vine Embroidery with Pearl-White Front Buttons" },
+      { id: 107, title: "Mustard Yellow Meadow Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, urgencyTag: "", image: "1000827978.jpg", gallery: [], fabric: "Warm Mustard Gold Breathable Cotton Shirt & Wide-Leg Trouser", embroidery: "Delicate White Daisy Sprigs on Yoke with Matching Bow Detail" },
+      { id: 108, title: "Charcoal Black Buttoned Collar Co-ord", price: 2750, category: "girls", isNew: true, soldOut: false, urgencyTag: "", image: "1000827979.jpg", gallery: [], fabric: "Classic Black Cotton-Linen Collared Tunic & Wide Trouser", embroidery: "Crisp White & Sage Shoulder Floral Embroidery with Contrast Buttons" },
+      { id: 1, title: "Sage Olive Floral Pocket Co-ord Set", price: 3699, category: "girls", isNew: false, soldOut: false, urgencyTag: "", image: "1000827954.jpg", gallery: [], fabric: "Soft Breathable Cotton Linen Two-Piece Co-ord", embroidery: "Botanical Wildflower Vine on Neckline & Front Pockets" },
+      { id: 2, title: "Blossom Pink Pintucked Flare Frock & Culottes", price: 2650, category: "frocks", isNew: false, soldOut: false, urgencyTag: "", image: "1000827955.jpg", gallery: [], fabric: "Pure Pastel Pink Lawn with Matching Trouser", embroidery: "Multi-Color Floral Border on Daman & Neckline Motif" },
+      { id: 3, title: "Lavender Mist V-Neck Embroidered Kurti Set", price: 2650, category: "women", isNew: false, soldOut: false, urgencyTag: "", image: "1000827956.jpg", gallery: [], fabric: "Premium Lilac Cambric Kurti & Straight Trousers", embroidery: "Intricate Resham Floral Neckline & Sleeve Border" },
+      { id: 4, title: "Emerald Checkered Bow-Sleeve Peplum Suit", price: 2799, category: "frocks", isNew: false, soldOut: false, urgencyTag: "", image: "1000827957.jpg", gallery: [], fabric: "Woven Slub Linen Peplum with Ivory Flared Trouser", embroidery: "Double-Tiered Tie Sleeves & Pleated Front Yoke" },
+      { id: 5, title: "Ivory Cream Garden Motif Tunic & Palazzo", price: 2799, category: "women", isNew: false, soldOut: false, urgencyTag: "", image: "1000827958.jpg", gallery: [], fabric: "Off-White Textured Cotton Tunic & Wide Palazzo", embroidery: "Pastel Meadow Floral Embroidery on Bodice & Hem" },
+      { id: 6, title: "Sky Blue Daisy Embroidered A-Line Set", price: 2799, category: "girls", isNew: false, soldOut: false, urgencyTag: "", image: "1000827959.jpg", gallery: [], fabric: "Soft Powder Blue Cotton Cambric Two-Piece", embroidery: "White & Yellow Daisy Clusters on Sleeves & Daman" },
+      { id: 7, title: "Deep Maroon Festive Threadwork Kurti", price: 3050, category: "women", isNew: false, soldOut: false, urgencyTag: "", image: "1000827960.jpg", gallery: [], fabric: "Rich Maroon Karandi-Cotton Straight Shirt & Trouser", embroidery: "Antique Gold & Ivory Floral Gala Embroidery" },
+      { id: 8, title: "Mint Green Ruffle Collar Frock Set", price: 2799, category: "frocks", isNew: false, soldOut: false, urgencyTag: "", image: "1000827961.jpg", gallery: [], fabric: "Pastel Mint Soft Lawn Tiered Frock & Pajama", embroidery: "Delicate Rosebud Embroidery on Peter Pan Collar" },
+      { id: 9, title: "Beige Sand Heritage Chikankari Co-ord", price: 2750, category: "women", isNew: false, soldOut: false, urgencyTag: "", image: "1000827962.jpg", gallery: [], fabric: "Warm Beige Cotton Net & Cambric Stitched Suit", embroidery: "All-Over Schiffli & Threadwork Daman Border" },
+      { id: 10, title: "Peach Coral Pleated Tunic & Culottes", price: 2650, category: "girls", isNew: false, soldOut: false, urgencyTag: "", image: "1000827963.jpg", gallery: [], fabric: "Soft Coral Peach Breathable Cotton Co-ord", embroidery: "Floral Pocket & Cuff Threadwork Detailing" }
     ];
 
     window.PRODUCTS = [...BASE_PRODUCTS].map(p => ({ ...p, configKey: String(p.id) }));
@@ -1649,7 +1622,7 @@
       const updateDOM = () => {
         document.getElementById('hero-card-img').src = product.image; document.getElementById('hero-card-title').textContent = product.title;
         document.getElementById('hero-card-emb').textContent = product.embroidery; document.getElementById('hero-card-price').textContent = formatPKR(effPrice);
-        document.getElementById('hero-card-badge').textContent = product.soldOut ? 'AHINOOR • SOLD OUT' : (product.isNew ? 'AHINOOR • NEW ARRIVAL' : 'AHINOOR SIGNATURE PIECE');
+        document.getElementById('hero-card-badge').textContent = product.soldOut ? 'AHINOOR • SOLD OUT' : (product.urgencyTag || (product.isNew ? 'AHINOOR • NEW ARRIVAL' : 'AHINOOR SIGNATURE PIECE'));
         if (progress) { progress.classList.remove('review-timer-bar'); void progress.offsetWidth; progress.classList.add('review-timer-bar'); }
       };
       if (!animate) { updateDOM(); return; }
@@ -1708,6 +1681,7 @@
         const isSaved = wishlist.includes(String(product.id));
         const fallbackImg = `https://placehold.co/400x533/EBE6DC/6A2338?text=${encodeURIComponent(product.title.slice(0, 18))}`;
         const effPrice = window.getEffectivePrice(product.price, product); const topBanner = window.getTopDiscountBanner(product); const isSoldOut = Boolean(product.soldOut);
+        const urgTag = product.urgencyTag ? `<span class="absolute bottom-3 left-3 bg-amber-500 text-[#242021] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">🔥 ${product.urgencyTag}</span>` : '';
 
         return `
         <div class="product-card group bg-white dark:bg-[#241A1E] rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-gold/70 overflow-hidden shadow-xs hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between ${isSoldOut ? 'opacity-90' : ''}">
@@ -1716,6 +1690,7 @@
             <div onclick="openProductModal('${product.id}')" class="relative aspect-[3/4] overflow-hidden bg-[#EBE6DC] dark:bg-[#1A1215] cursor-pointer">
               <img src="${product.image}" onerror="this.src='${fallbackImg}'" alt="${product.title}" loading="lazy" decoding="async" width="400" height="533" class="w-full h-full object-cover card-img-zoom ${isSoldOut ? 'grayscale-[40%]' : ''}" />
               ${isSoldOut ? `<span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">Sold Out</span>` : (product.isNew ? `<span class="absolute top-3 left-3 bg-brand-maroon text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">New Arrival</span>` : '')}
+              ${urgTag}
               <button type="button" onclick="toggleWishlistItem('${product.id}', event)" aria-label="Save" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 dark:bg-[#3E2E33]/90 flex items-center justify-center shadow-xs ${isSaved ? 'text-[#D62976]' : 'text-brand-charcoal dark:text-white'}">${isSaved ? '❤️' : '🤍'}</button>
             </div>
             <div class="p-4 space-y-1.5">
@@ -1743,12 +1718,33 @@
       const parts = sel.value.split('|'); selectedWomenCustomExtra = Number(parts[0] || 0); selectedWomenCustomLabel = parts[1] || 'Standard Stitching'; renderModalSizes();
     };
 
+    window.switchModalPhoto = function(src) {
+      const mainImg = document.getElementById('modal-img');
+      if (mainImg && src) mainImg.src = src;
+    };
+
+    function renderModalGallery(product) {
+      const thumbsBox = document.getElementById('modal-gallery-thumbs');
+      const photos = [product.image, ...(Array.isArray(product.gallery) ? product.gallery : [])].filter(Boolean);
+      if (thumbsBox) {
+        if (photos.length > 1) {
+          thumbsBox.innerHTML = photos.map((src, i) => `<button type="button" onclick="switchModalPhoto('${src}')" class="w-12 h-16 rounded-lg overflow-hidden border border-[#DFD7C8] dark:border-[#3E2E33] shrink-0 hover:border-brand-maroon"><img src="${src}" alt="View ${i + 1}" class="w-full h-full object-cover" /></button>`).join('');
+          thumbsBox.classList.remove('hidden');
+        } else {
+          thumbsBox.innerHTML = '';
+          thumbsBox.classList.add('hidden');
+        }
+      }
+    }
+
     window.openProductModal = function(id) {
       const product = window.PRODUCTS.find(p => String(p.id) === String(id)); if (!product) return;
       activeModalProduct = product; selectedModalSizeIndex = 0; selectedWomenCustomExtra = 0; selectedWomenCustomLabel = 'Standard Stitching';
       document.getElementById('modal-img').src = product.image;
-      document.getElementById('modal-category').textContent = (product.soldOut ? 'SOLD OUT • ' : (product.isNew ? 'NEW ARRIVAL • ' : '')) + product.category.toUpperCase();
+      document.getElementById('modal-category').textContent = (product.soldOut ? 'SOLD OUT • ' : (product.urgencyTag ? product.urgencyTag.toUpperCase() + ' • ' : (product.isNew ? 'NEW ARRIVAL • ' : ''))) + product.category.toUpperCase();
       document.getElementById('modal-title').textContent = product.title; document.getElementById('modal-fabric').textContent = product.fabric; document.getElementById('modal-embroidery').textContent = product.embroidery;
+
+      renderModalGallery(product);
 
       const womenCustomWrap = document.getElementById('modal-women-custom-wrap'); const womenCustomSel = document.getElementById('modal-women-custom-select');
       if (womenCustomWrap && womenCustomSel) { if (product.category === 'women') { womenCustomWrap.classList.remove('hidden'); womenCustomSel.value = '0|Standard Stitching'; } else womenCustomWrap.classList.add('hidden'); }
@@ -1796,7 +1792,7 @@
       const badge = document.getElementById('cart-badge'); const itemsContainer = document.getElementById('cart-items'); const totalEl = document.getElementById('cart-total');
       badge.textContent = cart.reduce((s, i) => s + i.qty, 0); totalEl.textContent = formatPKR(cart.reduce((s, i) => s + (i.price * i.qty), 0));
       if (cart.length === 0) { itemsContainer.innerHTML = `<div class="text-center py-16 space-y-3"><p class="font-editorial text-2xl">Aapka Order Bag Khali Hai</p><p class="text-xs text-brand-muted">Catalog se koi bhi stitched dress select karein.</p></div>`; return; }
-      itemsContainer.innerHTML = cart.map((item, idx) => `<div class="flex gap-3.5 bg-white dark:bg-[#1A1215] p-3 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] items-center"><img src="${item.image}" onerror="this.src='https://placehold.co/80x100/EBE6DC/6A2338?text=Suit'" alt="${item.title}" class="w-16 h-20 object-cover rounded-xl" /><div class="flex-1 min-w-0"><h4 class="font-editorial text-base font-bold truncate">${item.title}</h4><p class="text-[11px] text-brand-muted">${item.size}</p><p class="text-xs font-bold text-brand-maroon dark:text-[#E5C687] mt-0.5">${formatPKR(item.price * item.qty)}</p></div><div class="flex items-center gap-1.5 bg-[#F5F2EC] dark:bg-[#322429] rounded-lg px-2 py-1"><button type="button" onclick="changeItemQty(${idx}, -1)" class="w-5 h-5 text-xs font-bold">-</button><span class="text-xs font-bold w-4 text-center">${item.qty}</span><button type="button" onclick="changeItemQty(${idx}, 1)" class="w-5 h-5 text-xs font-bold">+</button></div></div>`).join('');
+      itemsContainer.innerHTML = cart.map((item, idx) => `<div class="flex gap-3.5 bg-white dark:bg-[#1A1215] p-3 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] items-center"><img src="${item.image}" onerror="this.src='https://placehold.co/80x100/EBE6DC/6A2338?text=Suit'" alt="${item.title}" class="w-16 h-20 object-cover rounded-xl" /><div class="flex-1 min-w-0"><h4 class="font-editorial text-base font-bold truncate">${item.title}</h4><p class="text-[11px] text-brand-muted">${item.size}</p><p class="text-xs font-bold text-brand-maroon dark:text-[#E5C687] mt-0.5">${formatPKR(item.price * i.qty)}</p></div><div class="flex items-center gap-1.5 bg-[#F5F2EC] dark:bg-[#322429] rounded-lg px-2 py-1"><button type="button" onclick="changeItemQty(${idx}, -1)" class="w-5 h-5 text-xs font-bold">-</button><span class="text-xs font-bold w-4 text-center">${item.qty}</span><button type="button" onclick="changeItemQty(${idx}, 1)" class="w-5 h-5 text-xs font-bold">+</button></div></div>`).join('');
     }
 
     window.openCartDrawer = () => document.getElementById('cart-drawer').classList.remove('hidden');
@@ -2117,7 +2113,10 @@
         const ov = window.SUIT_OVERRIDES[p.configKey] || {};
         return {
           ...p, title: ov.title || p.title, price: ov.price !== undefined ? Number(ov.price) : Number(p.price),
-          category: ov.category || p.category, image: ov.image || p.image, embroidery: ov.embroidery || p.embroidery,
+          category: ov.category || p.category, image: ov.image || p.image,
+          gallery: Array.isArray(ov.gallery) ? ov.gallery : (Array.isArray(p.gallery) ? p.gallery : []),
+          urgencyTag: ov.urgencyTag !== undefined ? ov.urgencyTag : (p.urgencyTag || ''),
+          embroidery: ov.embroidery || p.embroidery,
           isNew: ov.isNew !== undefined ? ov.isNew : Boolean(p.isNew), soldOut: ov.soldOut !== undefined ? ov.soldOut : Boolean(p.soldOut)
         };
       });
@@ -2138,12 +2137,9 @@
         const discDoc = await getDoc(doc(db, "settings", "catalog_config"));
         if (discDoc.exists()) {
           const data = discDoc.data();
-          if (data.globalDiscount) window.GLOBAL_DISCOUNT = data.globalDiscount;
-          if (data.suitOverrides) window.SUIT_OVERRIDES = data.suitOverrides;
-          if (data.saleEvent) window.SALE_EVENT = data.saleEvent;
-          if (data.spotlightAd) window.SPOTLIGHT_AD = data.spotlightAd;
-          if (data.seasonMode) window.SEASON_MODE = data.seasonMode;
-          if (data.bgColorKey) window.BG_COLOR_KEY = data.bgColorKey;
+          if (data.globalDiscount) window.GLOBAL_DISCOUNT = data.globalDiscount; if (data.suitOverrides) window.SUIT_OVERRIDES = data.suitOverrides;
+          if (data.saleEvent) window.SALE_EVENT = data.saleEvent; if (data.spotlightAd) window.SPOTLIGHT_AD = data.spotlightAd;
+          if (data.seasonMode) window.SEASON_MODE = data.seasonMode; if (data.bgColorKey) window.BG_COLOR_KEY = data.bgColorKey;
           if (data.uiThemeKey) window.UI_THEME_KEY = data.uiThemeKey;
 
           localStorage.setItem('ahinoor_suit_overrides', JSON.stringify(window.SUIT_OVERRIDES));
