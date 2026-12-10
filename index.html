@@ -977,6 +977,12 @@
       document.body.setAttribute('data-ui-theme', uiThemeKey || 'classic-editorial');
     };
 
+    window.hashPasswordClient = async function(plainText) {
+      const data = new TextEncoder().encode(String(plainText || ''));
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    };
+
     const BASE_PRODUCTS = [
       { id: 101, title: "Rose Pink Daisy Embroidered Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, urgencyTag: "", image: "1000827972.jpg", gallery: [], fabric: "Soft Breathable Cotton Lawn Two-Piece (Shirt & Wide-Leg Trouser)", embroidery: "Delicate White & Olive Daisy Floral Embroidery on Neckline, Sleeves & Daman" },
       { id: 102, title: "Deep Maroon Floral Neckline Co-ord", price: 2650, category: "girls", isNew: true, soldOut: false, urgencyTag: "", image: "1000827973.jpg", gallery: [], fabric: "Rich Maroon Premium Linen-Cotton Stitched Two-Piece Set", embroidery: "Ivory & Sage Botanical Motif Work on Round Neckline, Cuffs & Hem" },
@@ -1134,28 +1140,26 @@
 
     function normalizePhoneKey(p) { return String(p || '').replace(/\D/g, '').slice(-10); }
     function normalizeEmailKey(e) { return String(e || '').trim().toLowerCase(); }
-    function getCustomerAccounts() { try { return JSON.parse(localStorage.getItem('ahinoor_customer_accounts') || '[]'); } catch (e) { return []; } }
-    function saveCustomerAccounts(list) { try { localStorage.setItem('ahinoor_customer_accounts', JSON.stringify(list)); } catch (e) {} }
 
-    window.getActiveCustomerSession = function() { try { return JSON.parse(localStorage.getItem('ahinoor_active_customer') || 'null'); } catch (e) { return null; } };
+    // Remove legacy bulk local account storage so only the active signed-in session is kept
+    try { localStorage.removeItem('ahinoor_customer_accounts'); } catch (e) {}
+
+    window.getActiveCustomerSession = function() {
+      try { return JSON.parse(localStorage.getItem('ahinoor_active_customer') || 'null'); } catch (e) { return null; }
+    };
 
     window.setActiveCustomerSession = function(acc) {
       if (!acc) return null;
       const cleanAcc = {
-        name: (acc.name || '').trim(), email: (acc.email || '').trim().toLowerCase(),
-        phone: (acc.phone || '').trim(), password: acc.password || '',
-        address: (acc.address || '').trim(), provider: acc.provider || 'manual'
+        name: (acc.name || '').trim(),
+        email: (acc.email || '').trim().toLowerCase(),
+        phone: (acc.phone || '').trim(),
+        phoneNormalized: normalizePhoneKey(acc.phone),
+        passwordHash: acc.passwordHash || '',
+        address: (acc.address || '').trim(),
+        provider: acc.provider || 'manual'
       };
       try { localStorage.setItem('ahinoor_active_customer', JSON.stringify(cleanAcc)); } catch (e) {}
-
-      const list = getCustomerAccounts();
-      const pKey = normalizePhoneKey(cleanAcc.phone);
-      const eKey = normalizeEmailKey(cleanAcc.email);
-      const idx = list.findIndex(item => (eKey && normalizeEmailKey(item.email) === eKey) || (pKey.length >= 10 && normalizePhoneKey(item.phone) === pKey));
-      if (idx > -1) list[idx] = { ...list[idx], ...cleanAcc, password: cleanAcc.password || list[idx].password || '' };
-      else list.unshift(cleanAcc);
-      saveCustomerAccounts(list);
-
       syncCustomerFieldsToForms(cleanAcc);
       updateHeaderAccountUI(cleanAcc);
       return cleanAcc;
@@ -1199,18 +1203,21 @@
       }
     }
 
-    window.saveProfileChanges = function(e) {
+    window.saveProfileChanges = async function(e) {
       e.preventDefault();
       const acc = window.getActiveCustomerSession();
       if (!acc) return;
+      const newPw = document.getElementById('prof-edit-password').value.trim();
+      const nextHash = newPw ? await window.hashPasswordClient(newPw) : (acc.passwordHash || '');
+
       const updated = window.setActiveCustomerSession({
         ...acc,
         name: document.getElementById('prof-edit-name').value.trim() || acc.name,
         phone: document.getElementById('prof-edit-phone').value.trim() || acc.phone,
-        password: document.getElementById('prof-edit-password').value.trim() || acc.password || '',
+        passwordHash: nextHash,
         address: document.getElementById('prof-edit-address').value.trim() || acc.address
       });
-      if (window.persistCustomerAccountCloud) window.persistCustomerAccountCloud(updated);
+      if (window.persistCustomerAccountCloud) await window.persistCustomerAccountCloud(updated, true);
       refreshAuthModalPanels();
       window.showToast("Account details updated ✓");
     };
@@ -1247,9 +1254,7 @@
       pendingAfterAuthAction = afterAction;
       const hintEl = document.getElementById('auth-google-hint');
       if (hintEl) hintEl.classList.add('hidden');
-      const list = getCustomerAccounts();
-      const seed = list[0] || {};
-      if (document.getElementById('login-identifier')) document.getElementById('login-identifier').value = seed.email || seed.phone || '';
+      if (document.getElementById('login-identifier')) document.getElementById('login-identifier').value = '';
       if (document.getElementById('login-password')) document.getElementById('login-password').value = '';
       if (document.getElementById('auth-name')) document.getElementById('auth-name').value = '';
       if (document.getElementById('auth-email')) document.getElementById('auth-email').value = '';
@@ -1257,7 +1262,7 @@
       if (document.getElementById('auth-password')) document.getElementById('auth-password').value = '';
       if (document.getElementById('auth-address')) document.getElementById('auth-address').value = '';
       refreshAuthModalPanels();
-      window.setAuthModalMode(list.length > 0 ? 'existing' : 'create');
+      window.setAuthModalMode('existing');
       const m = document.getElementById('customer-auth-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
     };
@@ -1271,60 +1276,102 @@
       const errEl = document.getElementById('auth-login-error');
       errEl.classList.add('hidden');
 
-      const eKey = normalizeEmailKey(rawId);
-      const pKey = normalizePhoneKey(rawId);
-      let list = getCustomerAccounts();
+      if (!window.fetchSingleCustomerAccount) return;
+      const matched = await window.fetchSingleCustomerAccount(rawId);
 
-      if (window.fetchCloudCustomerAccounts) {
-        const cloudAccs = await window.fetchCloudCustomerAccounts();
-        if (cloudAccs && cloudAccs.length > 0) {
-          cloudAccs.forEach(ca => {
-            const cpKey = normalizePhoneKey(ca.phone);
-            const ceKey = normalizeEmailKey(ca.email);
-            const i = list.findIndex(x => (ceKey && normalizeEmailKey(x.email) === ceKey) || (cpKey.length >= 10 && normalizePhoneKey(x.phone) === cpKey));
-            if (i > -1) list[i] = { ...list[i], ...ca };
-            else list.push(ca);
-          });
-          saveCustomerAccounts(list);
-        }
+      if (!matched) {
+        errEl.textContent = "Account nahi mila. 'Create Account' tab se naya account banayein.";
+        errEl.classList.remove('hidden');
+        return;
       }
 
-      const matched = list.find(a => (eKey && normalizeEmailKey(a.email) === eKey) || (pKey.length >= 10 && normalizePhoneKey(a.phone) === pKey));
-      if (!matched) { errEl.textContent = "Account nahi mila. 'Create Account' tab se naya account banayein."; errEl.classList.remove('hidden'); return; }
-      if (matched.password && matched.password !== pwVal) { errEl.textContent = "Password galat hai! Dobara try karein."; errEl.classList.remove('hidden'); return; }
+      // Block email-only login for Google accounts without passwordHash
+      if (matched.provider === 'google' && !matched.passwordHash) {
+        errEl.textContent = "Yeh Google account hai. Upar 'Continue with Google' button se login karein.";
+        errEl.classList.remove('hidden');
+        return;
+      }
 
-      const savedAcc = window.setActiveCustomerSession({ ...matched, password: matched.password || pwVal });
+      const enteredHash = await window.hashPasswordClient(pwVal);
+      let passwordValid = false;
+      let needsHashUpgrade = false;
+
+      if (matched.passwordHash) {
+        passwordValid = (matched.passwordHash === enteredHash);
+      } else if (matched.password && matched.password === pwVal) {
+        // Legacy plain-text password verified -> auto-upgrade to SHA-256 hash on login
+        passwordValid = true;
+        needsHashUpgrade = true;
+      }
+
+      if (!passwordValid) {
+        errEl.textContent = "Password galat hai! Dobara try karein.";
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const finalHash = matched.passwordHash || enteredHash;
+      const savedAcc = window.setActiveCustomerSession({
+        ...matched,
+        passwordHash: finalHash
+      });
+
+      if (needsHashUpgrade && window.persistCustomerAccountCloud) {
+        await window.persistCustomerAccountCloud(savedAcc, true);
+      }
+
       window.closeAuthModal();
       window.showToast(`Welcome back, ${savedAcc.name}! ✓`);
       if (typeof pendingAfterAuthAction === 'function') { const cb = pendingAfterAuthAction; pendingAfterAuthAction = null; cb(); }
     };
 
-    window.submitManualCustomerAccount = function(e) {
+    window.submitManualCustomerAccount = async function(e) {
       e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const phone = document.getElementById('auth-phone').value.trim();
+      const password = document.getElementById('auth-password').value.trim();
+      const address = document.getElementById('auth-address').value.trim();
+
+      if (window.checkCustomerAccountExists) {
+        const alreadyExists = await window.checkCustomerAccountExists(email, phone);
+        if (alreadyExists) {
+          window.showToast("Is Gmail ya Mobile par pehle se account maujood hai! Login karein.");
+          window.setAuthModalMode('existing');
+          document.getElementById('login-identifier').value = email || phone;
+          return;
+        }
+      }
+
+      const passwordHash = await window.hashPasswordClient(password);
       const savedAcc = window.setActiveCustomerSession({
-        name: document.getElementById('auth-name').value.trim(),
-        email: document.getElementById('auth-email').value.trim().toLowerCase(),
-        phone: document.getElementById('auth-phone').value.trim(),
-        password: document.getElementById('auth-password').value.trim(),
-        address: document.getElementById('auth-address').value.trim(),
-        provider: 'manual'
+        name, email, phone, passwordHash, address, provider: 'manual'
       });
+
       window.closeAuthModal();
       window.showToast(`Account created for ${savedAcc.name}! ✓`);
-      if (window.persistCustomerAccountCloud) window.persistCustomerAccountCloud(savedAcc);
+      if (window.persistCustomerAccountCloud) await window.persistCustomerAccountCloud(savedAcc, false);
       if (typeof pendingAfterAuthAction === 'function') { const cb = pendingAfterAuthAction; pendingAfterAuthAction = null; cb(); }
     };
 
-    window.completeGoogleSignInSession = function(googleUser) {
+    window.completeGoogleSignInSession = async function(googleUser) {
       const email = (googleUser.email || '').trim().toLowerCase();
-      const existing = getCustomerAccounts().find(a => email && normalizeEmailKey(a.email) === email);
+      const existing = window.fetchSingleCustomerAccount ? await window.fetchSingleCustomerAccount(email) : null;
+
       const savedAcc = window.setActiveCustomerSession({
-        name: googleUser.displayName || existing?.name || 'Ahinoor Customer',
-        email, phone: existing?.phone || '', password: existing?.password || '', address: existing?.address || '', provider: 'google'
+        name: existing?.name || googleUser.displayName || 'Ahinoor Customer',
+        email,
+        phone: existing?.phone || '',
+        passwordHash: existing?.passwordHash || '',
+        address: existing?.address || '',
+        provider: existing?.provider || 'google'
       });
+
       window.closeAuthModal();
       window.showToast(`Logged in with Google (${savedAcc.email}) ✓`);
-      if (window.persistCustomerAccountCloud) window.persistCustomerAccountCloud(savedAcc);
+      if (!existing && window.persistCustomerAccountCloud) {
+        await window.persistCustomerAccountCloud(savedAcc, false);
+      }
       if (typeof pendingAfterAuthAction === 'function') { const cb = pendingAfterAuthAction; pendingAfterAuthAction = null; cb(); }
     };
 
@@ -1792,7 +1839,7 @@
       const badge = document.getElementById('cart-badge'); const itemsContainer = document.getElementById('cart-items'); const totalEl = document.getElementById('cart-total');
       badge.textContent = cart.reduce((s, i) => s + i.qty, 0); totalEl.textContent = formatPKR(cart.reduce((s, i) => s + (i.price * i.qty), 0));
       if (cart.length === 0) { itemsContainer.innerHTML = `<div class="text-center py-16 space-y-3"><p class="font-editorial text-2xl">Aapka Order Bag Khali Hai</p><p class="text-xs text-brand-muted">Catalog se koi bhi stitched dress select karein.</p></div>`; return; }
-      itemsContainer.innerHTML = cart.map((item, idx) => `<div class="flex gap-3.5 bg-white dark:bg-[#1A1215] p-3 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] items-center"><img src="${item.image}" onerror="this.src='https://placehold.co/80x100/EBE6DC/6A2338?text=Suit'" alt="${item.title}" class="w-16 h-20 object-cover rounded-xl" /><div class="flex-1 min-w-0"><h4 class="font-editorial text-base font-bold truncate">${item.title}</h4><p class="text-[11px] text-brand-muted">${item.size}</p><p class="text-xs font-bold text-brand-maroon dark:text-[#E5C687] mt-0.5">${formatPKR(item.price * i.qty)}</p></div><div class="flex items-center gap-1.5 bg-[#F5F2EC] dark:bg-[#322429] rounded-lg px-2 py-1"><button type="button" onclick="changeItemQty(${idx}, -1)" class="w-5 h-5 text-xs font-bold">-</button><span class="text-xs font-bold w-4 text-center">${item.qty}</span><button type="button" onclick="changeItemQty(${idx}, 1)" class="w-5 h-5 text-xs font-bold">+</button></div></div>`).join('');
+      itemsContainer.innerHTML = cart.map((item, idx) => `<div class="flex gap-3.5 bg-white dark:bg-[#1A1215] p-3 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] items-center"><img src="${item.image}" onerror="this.src='https://placehold.co/80x100/EBE6DC/6A2338?text=Suit'" alt="${item.title}" class="w-16 h-20 object-cover rounded-xl" /><div class="flex-1 min-w-0"><h4 class="font-editorial text-base font-bold truncate">${item.title}</h4><p class="text-[11px] text-brand-muted">${item.size}</p><p class="text-xs font-bold text-brand-maroon dark:text-[#E5C687] mt-0.5">${formatPKR(item.price * item.qty)}</p></div><div class="flex items-center gap-1.5 bg-[#F5F2EC] dark:bg-[#322429] rounded-lg px-2 py-1"><button type="button" onclick="changeItemQty(${idx}, -1)" class="w-5 h-5 text-xs font-bold">-</button><span class="text-xs font-bold w-4 text-center">${item.qty}</span><button type="button" onclick="changeItemQty(${idx}, 1)" class="w-5 h-5 text-xs font-bold">+</button></div></div>`).join('');
     }
 
     window.openCartDrawer = () => document.getElementById('cart-drawer').classList.remove('hidden');
@@ -1815,7 +1862,7 @@
 
       const activeAcc = window.getActiveCustomerSession();
       const customerEmail = (activeAcc?.email || document.getElementById('ord-email')?.value || '').trim().toLowerCase();
-      window.setActiveCustomerSession({ name, email: customerEmail, phone, password: activeAcc?.password || '', address, provider: activeAcc?.provider || 'manual' });
+      window.setActiveCustomerSession({ name, email: customerEmail, phone, passwordHash: activeAcc?.passwordHash || '', address, provider: activeAcc?.provider || 'manual' });
 
       let chosenDressTitle = `${category} (${embroidery})`; let chosenDressImg = '1000827972.jpg';
       if (customUploadedPhotoData) { chosenDressTitle = `Custom Picture Order (${category})`; chosenDressImg = customUploadedPhotoData; }
@@ -1847,7 +1894,7 @@
       if (tierObj && !Number.isNaN(ageNum) && (ageNum < tierObj.minAge || ageNum > tierObj.maxAge)) { redirectMismatchToCustomNaap(exactAge, tierObj); return; }
 
       const activeAcc = window.getActiveCustomerSession();
-      window.setActiveCustomerSession({ name, email: email || activeAcc?.email || '', phone, password: activeAcc?.password || '', address, provider: activeAcc?.provider || 'manual' });
+      window.setActiveCustomerSession({ name, email: email || activeAcc?.email || '', phone, passwordHash: activeAcc?.passwordHash || '', address, provider: activeAcc?.provider || 'manual' });
 
       const itemsWithDetails = pendingCheckoutItems.map(it => {
         const foundProd = window.PRODUCTS.find(p => String(p.id) === String(it.id) || p.title === it.title);
@@ -1906,7 +1953,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, doc, query, where, limit, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCl1OcFNYv-7-iB4Gf2WbQO3Jw-1ipE4ww",
@@ -1940,14 +1987,84 @@
       }
     };
 
-    window.persistCustomerAccountCloud = function(acc) {
-      if (!acc || (!acc.email && !acc.phone)) return;
-      const docId = (acc.email || acc.phone).replace(/[^a-zA-Z0-9_-]/g, '_');
-      setDoc(doc(db, "customer_accounts", docId), { name: acc.name, email: acc.email, phone: acc.phone, password: acc.password || '', address: acc.address, provider: acc.provider || 'manual', updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
+    function sanitizeAccountDocId(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+    }
+
+    function normalizePhoneDigits(p) {
+      const d = String(p || '').replace(/\D/g, '');
+      return d.length >= 10 ? d.slice(-10) : d;
+    }
+
+    // Fetch ONLY the single matching customer account instead of downloading all customer records
+    window.fetchSingleCustomerAccount = async function(identifier) {
+      const cleanId = String(identifier || '').trim().toLowerCase();
+      if (!cleanId) return null;
+
+      try {
+        if (cleanId.includes('@')) {
+          const byEmailDoc = await getDoc(doc(db, "customer_accounts", sanitizeAccountDocId(cleanId)));
+          if (byEmailDoc.exists()) return { id: byEmailDoc.id, ...byEmailDoc.data() };
+
+          const qEmail = query(collection(db, "customer_accounts"), where("email", "==", cleanId), limit(1));
+          const snap = await getDocs(qEmail);
+          if (!snap.empty) return { id: snap.docs[0].id, ...snap.docs[0].data() };
+        } else {
+          const digits = normalizePhoneDigits(cleanId);
+          if (digits) {
+            const qNorm = query(collection(db, "customer_accounts"), where("phoneNormalized", "==", digits), limit(1));
+            const snapNorm = await getDocs(qNorm);
+            if (!snapNorm.empty) return { id: snapNorm.docs[0].id, ...snapNorm.docs[0].data() };
+
+            const qPhone = query(collection(db, "customer_accounts"), where("phone", "==", String(identifier || '').trim()), limit(1));
+            const snapPhone = await getDocs(qPhone);
+            if (!snapPhone.empty) return { id: snapPhone.docs[0].id, ...snapPhone.docs[0].data() };
+          }
+        }
+      } catch (err) {}
+      return null;
     };
 
-    window.fetchCloudCustomerAccounts = async function() {
-      try { const snap = await getDocs(collection(db, "customer_accounts")); return snap.docs.map(d => d.data()); } catch (_) { return []; }
+    window.checkCustomerAccountExists = async function(email, phone) {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const digits = normalizePhoneDigits(phone);
+
+      if (cleanEmail) {
+        const existingByEmail = await window.fetchSingleCustomerAccount(cleanEmail);
+        if (existingByEmail) return true;
+      }
+      if (digits) {
+        const existingByPhone = await window.fetchSingleCustomerAccount(digits);
+        if (existingByPhone) return true;
+      }
+      return false;
+    };
+
+    window.persistCustomerAccountCloud = async function(acc, allowUpdate = false) {
+      if (!acc || (!acc.email && !acc.phone)) return;
+      const primaryKey = acc.email ? sanitizeAccountDocId(acc.email) : sanitizeAccountDocId(normalizePhoneDigits(acc.phone));
+      if (!primaryKey) return;
+
+      const docRef = doc(db, "customer_accounts", primaryKey);
+      const existingSnap = await getDoc(docRef);
+
+      if (existingSnap.exists() && !allowUpdate) {
+        return;
+      }
+
+      const payload = {
+        name: acc.name,
+        email: acc.email || '',
+        phone: acc.phone || '',
+        phoneNormalized: normalizePhoneDigits(acc.phone),
+        password: '',
+        passwordHash: acc.passwordHash || '',
+        provider: acc.provider || 'manual',
+        updatedAt: serverTimestamp()
+      };
+      if (acc.address) payload.address = acc.address;
+
+      await setDoc(docRef, payload, { merge: true }).catch(() => {});
     };
 
     function getLocalOrders() { try { return JSON.parse(localStorage.getItem('ahinoor_local_orders') || '[]'); } catch (e) { return []; } }
