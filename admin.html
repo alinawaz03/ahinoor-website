@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>AHINOOR Admin Panel | ahinoor.online/admin</title>
   <link rel="icon" type="image/jpeg" href="../1000827919.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -85,16 +86,13 @@
       <div class="w-14 h-14 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] flex items-center justify-center mx-auto text-2xl">🔒</div>
       <div>
         <h2 class="font-editorial text-2xl font-bold">Admin Login</h2>
-        <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Default password: <strong class="text-brand-maroon dark:text-[#E5C687]">ahinoor2026</strong></p>
+        <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Authorized store owner access only.</p>
       </div>
       <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
-        <input type="password" id="admin-password-input" required placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm text-center focus:outline-none focus:border-brand-maroon" />
-        <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold">Galat password hai! Dobara try karein (default: ahinoor2026).</p>
-        <button type="submit" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">UNLOCK ADMIN DASHBOARD</button>
+        <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm text-center focus:outline-none focus:border-brand-maroon" />
+        <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold">Incorrect admin password.</p>
+        <button type="submit" id="admin-unlock-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">UNLOCK ADMIN DASHBOARD</button>
       </form>
-      <button type="button" onclick="resetAdminPasswordDefault()" class="text-[11px] font-bold text-brand-teal dark:text-[#4ADE80] hover:underline">
-        Forgot / Changed Password? Reset to Default (ahinoor2026)
-      </button>
     </div>
   </main>
 
@@ -372,9 +370,60 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const DEFAULT_ADMIN_PW = "ahinoor2026";
-    let currentAdminPassword = DEFAULT_ADMIN_PW;
-    try { currentAdminPassword = localStorage.getItem('ahinoor_admin_pw') || DEFAULT_ADMIN_PW; } catch (e) {}
+    const INITIAL_BOOTSTRAP_PW = "ahinoor2026";
+    let storedAdminRecord = { password: '', passwordHash: '', isCustom: false };
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(String(text || ''));
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function loadLocalAdminRecord() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('ahinoor_admin_sec_v3') || 'null');
+        if (raw && (raw.passwordHash || raw.password || raw.isCustom)) {
+          storedAdminRecord = raw;
+        }
+      } catch (e) {}
+    }
+    loadLocalAdminRecord();
+
+    function saveLocalAdminRecord(rec) {
+      storedAdminRecord = rec;
+      try {
+        localStorage.setItem('ahinoor_admin_sec_v3', JSON.stringify(rec));
+        localStorage.removeItem('ahinoor_admin_pw');
+        localStorage.removeItem('ahinoor_admin_sec_v2');
+      } catch (e) {}
+    }
+
+    async function fetchCloudAdminRecord() {
+      try {
+        const pwDoc = await getDoc(doc(db, "settings", "admin"));
+        if (pwDoc.exists()) {
+          const d = pwDoc.data();
+          const rec = {
+            password: d.password ? String(d.password).trim() : '',
+            passwordHash: d.passwordHash ? String(d.passwordHash).trim() : '',
+            isCustom: Boolean(d.isCustom || d.passwordHash || (d.password && d.password !== INITIAL_BOOTSTRAP_PW))
+          };
+          saveLocalAdminRecord(rec);
+          return rec;
+        }
+      } catch (e) {}
+      return storedAdminRecord;
+    }
+
+    async function matchesAdminPassword(entered, rec) {
+      const clean = String(entered || '').trim();
+      if (!clean) return false;
+      const enteredHash = await sha256Hex(clean);
+      if (rec && rec.passwordHash) return enteredHash === rec.passwordHash;
+      if (rec && rec.password) return clean === rec.password;
+      if (rec && rec.isCustom) return false;
+      return clean === INITIAL_BOOTSTRAP_PW;
+    }
 
     let cloudOrders = []; let cloudNotifications = []; let cloudDresses = [];
     let suitOverrides = {}; let globalDiscount = { type: 'percent', value: 0 };
@@ -582,9 +631,13 @@
     window.exportOrdersToExcel = function() {
       if (!cloudOrders || cloudOrders.length === 0) return window.showToast("Export karne ke liye koi order maujood nahi hai.");
       const headers = ["Order ID", "Date & Time", "Customer Name", "Gmail Address", "Phone Number", "Delivery Address / Notes", "Ordered Items", "Total Price (PKR)", "PostEx Tracking ID", "Advance Status", "Status"];
-      const esc = (v) => `"${String(v ?? '').replace(/\r?\n|\r/g, ' ').replace(/"/g, '""')}"`;
+      const esc = (v) => `"${String(v ?? '').replace(/
+?
+|
+/g, ' ').replace(/"/g, '""')}"`;
       const rows = cloudOrders.map(o => [o.orderCode || '', formatOrderDateTime(o), o.customerName || '', getOrderGmail(o), o.phone || '', o.address || '', (o.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(' | '), o.total || 0, o.postexTrackingId || 'Not Assigned', o.advanceReceived ? 'Advance Received' : (o.orderType === 'Custom Naap' ? 'Awaiting Advance' : 'COD'), o.status || 'Pending'].map(esc).join(','));
-      const blob = new Blob(["\uFEFF" + [headers.map(esc).join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(["﻿" + [headers.map(esc).join(','), ...rows].join('
+')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Ahinoor_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); window.showToast("Excel file (.csv) downloaded! 📊");
     };
@@ -704,7 +757,8 @@
         `*Delivery Timeline:* 3–5 Working Days (PostEx)`,
         `-------------------------`,
         `Shukriya! — *AHINOOR Clothing* (ahinoor.online)`
-      ].join('\n');
+      ].join('
+');
       window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
@@ -724,8 +778,10 @@
     window.notifyCustomerDispatch = function(docId) {
       const order = cloudOrders.find(o => o.id === docId); if (!order) return;
       const waPhone = formatWhatsAppPhone(order.phone); const itemsSummary = (order.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(', ');
-      const trackingLine = order.postexTrackingId ? `*PostEx Tracking ID:* ${order.postexTrackingId}\nTrack Parcel: https://postex.pk/tracking?trackingNumber=${encodeURIComponent(order.postexTrackingId)}` : `*Status:* Dispatched`;
-      const msg = [`Assalam-o-Alaikum *${order.customerName}*! 🌸`, `Aapka *AHINOOR* order dispatch kar diya gaya hai! 🚚`, `-------------------------`, `*Order ID:* ${order.orderCode}`, `*Items:* ${itemsSummary}`, order.total ? `*COD Amount:* ${window.formatPKR(order.total)} (Free Delivery)` : `*Delivery:* Free Delivery`, trackingLine, `-------------------------`, `Track on our website: https://ahinoor.online`, `Shukriya! — *AHINOOR Clothing*`].join('\n');
+      const trackingLine = order.postexTrackingId ? `*PostEx Tracking ID:* ${order.postexTrackingId}
+Track Parcel: https://postex.pk/tracking?trackingNumber=${encodeURIComponent(order.postexTrackingId)}` : `*Status:* Dispatched`;
+      const msg = [`Assalam-o-Alaikum *${order.customerName}*! 🌸`, `Aapka *AHINOOR* order dispatch kar diya gaya hai! 🚚`, `-------------------------`, `*Order ID:* ${order.orderCode}`, `*Items:* ${itemsSummary}`, order.total ? `*COD Amount:* ${window.formatPKR(order.total)} (Free Delivery)` : `*Delivery:* Free Delivery`, trackingLine, `-------------------------`, `Track on our website: https://ahinoor.online`, `Shukriya! — *AHINOOR Clothing*`].join('
+');
       window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
@@ -926,22 +982,31 @@
       } catch (err) {}
     };
 
-    window.updateAdminPassword = function(e) {
-      e.preventDefault(); const next = document.getElementById('pw-new').value.trim();
-      if (document.getElementById('pw-current').value !== currentAdminPassword || next !== document.getElementById('pw-confirm').value.trim()) return window.showToast("Password mismatch!");
-      currentAdminPassword = next; try { localStorage.setItem('ahinoor_admin_pw', next); } catch (e) {}
-      document.getElementById('admin-password-form').reset(); window.showToast("Password updated! 🔑");
-      setDoc(doc(db, "settings", "admin"), { password: next, updatedAt: serverTimestamp() }).catch(() => {});
-    };
+    window.updateAdminPassword = async function(e) {
+      e.preventDefault();
+      const cur = document.getElementById('pw-current').value.trim();
+      const next = document.getElementById('pw-new').value.trim();
+      const conf = document.getElementById('pw-confirm').value.trim();
+      if (next.length < 6 || next !== conf) return window.showToast("Password mismatch (min 6 chars)!");
 
-    window.resetAdminPasswordDefault = function() {
-      currentAdminPassword = DEFAULT_ADMIN_PW;
-      try { localStorage.setItem('ahinoor_admin_pw', DEFAULT_ADMIN_PW); } catch (e) {}
-      const inp = document.getElementById('admin-password-input');
-      if (inp) inp.value = DEFAULT_ADMIN_PW;
-      document.getElementById('admin-login-error')?.classList.add('hidden');
-      window.showToast("Password reset to ahinoor2026 ✓");
-      setDoc(doc(db, "settings", "admin"), { password: DEFAULT_ADMIN_PW, updatedAt: serverTimestamp() }).catch(() => {});
+      const latestRec = await fetchCloudAdminRecord();
+      const ok = await matchesAdminPassword(cur, latestRec);
+      if (!ok) return window.showToast("Current password is incorrect!");
+
+      const nextHash = await sha256Hex(next);
+      const newRec = { password: '', passwordHash: nextHash, isCustom: true };
+      saveLocalAdminRecord(newRec);
+      document.getElementById('admin-password-form').reset();
+      window.showToast("Admin password updated & hashed! 🔑");
+
+      try {
+        await setDoc(doc(db, "settings", "admin"), {
+          password: '',
+          passwordHash: nextHash,
+          isCustom: true,
+          updatedAt: serverTimestamp()
+        });
+      } catch (err) {}
     };
 
     async function syncCatalogConfigFromCloud() {
@@ -968,27 +1033,38 @@
       Promise.all([syncNotificationsFromCloud(), syncOrdersFromCloud(), syncCatalogConfigFromCloud()]).catch(() => {});
     };
 
-    window.verifyAdminPassword = function(e) {
+    window.verifyAdminPassword = async function(e) {
       e.preventDefault(); unlockAudioContext();
+      const btn = document.getElementById('admin-unlock-btn');
+      const errEl = document.getElementById('admin-login-error');
       const entered = (document.getElementById('admin-password-input')?.value || '').trim();
-      if (entered === currentAdminPassword || entered === DEFAULT_ADMIN_PW) {
-        currentAdminPassword = entered;
-        try {
-          localStorage.setItem('ahinoor_admin_pw', currentAdminPassword);
-          sessionStorage.setItem('ahinoor_admin_unlocked', 'true');
-        } catch (err) {}
-        document.getElementById('admin-login-error').classList.add('hidden');
-        showAdminWorkspace();
-      } else {
-        document.getElementById('admin-login-error').classList.remove('hidden');
+      errEl.classList.add('hidden');
+      if (btn) { btn.disabled = true; btn.textContent = 'VERIFYING...'; }
+
+      const cloudRec = await fetchCloudAdminRecord();
+      const valid = await matchesAdminPassword(entered, cloudRec);
+
+      if (valid && cloudRec && !cloudRec.passwordHash) {
+        const upgradedHash = await sha256Hex(entered);
+        const upgradedRec = { password: '', passwordHash: upgradedHash, isCustom: true };
+        saveLocalAdminRecord(upgradedRec);
+        setDoc(doc(db, "settings", "admin"), {
+          password: '',
+          passwordHash: upgradedHash,
+          isCustom: true,
+          updatedAt: serverTimestamp()
+        }, { merge: true }).catch(() => {});
       }
 
-      getDoc(doc(db, "settings", "admin")).then(pwDoc => {
-        if (pwDoc.exists() && pwDoc.data().password) {
-          currentAdminPassword = String(pwDoc.data().password).trim();
-          try { localStorage.setItem('ahinoor_admin_pw', currentAdminPassword); } catch (err) {}
-        }
-      }).catch(() => {});
+      if (btn) { btn.disabled = false; btn.textContent = 'UNLOCK ADMIN DASHBOARD'; }
+
+      if (valid) {
+        try { sessionStorage.setItem('ahinoor_admin_unlocked', 'true'); } catch (err) {}
+        document.getElementById('admin-password-input').value = '';
+        showAdminWorkspace();
+      } else {
+        errEl.classList.remove('hidden');
+      }
     };
 
     function showAdminWorkspace() {
