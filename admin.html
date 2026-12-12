@@ -1036,9 +1036,10 @@
       const txt = document.getElementById('auto-loader-status-text');
       const pctEl = document.getElementById('auto-loader-percent');
       if (wrap) wrap.classList.remove('hidden');
-      if (bar) bar.style.width = `${Math.min(100, Math.max(0, Math.round(pct)))}%`;
+      const safePct = Math.min(100, Math.max(0, Math.round(pct)));
+      if (bar) bar.style.width = `${safePct}%`;
       if (txt && label) txt.textContent = label;
-      if (pctEl) pctEl.textContent = `${Math.min(100, Math.max(0, Math.round(pct)))}%`;
+      if (pctEl) pctEl.textContent = `${safePct}%`;
     }
 
     function normalizeBulkCategory(rawCat) {
@@ -1053,109 +1054,137 @@
       return Number.isFinite(n) && n >= 100 ? n : 2850;
     }
 
-    function compressDataUrlOrBlob(blobOrDataUrl, maxWidth = 780, quality = 0.74) {
+    function compressDataUrlOrBlob(blobOrDataUrl, maxWidth = 720, quality = 0.72) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement('canvas');
-          let w = img.width; let h = img.height;
-          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL('image/jpeg', quality));
+          try {
+            const canvas = document.createElement('canvas');
+            let w = img.width || 600;
+            let h = img.height || 800;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (_) {
+            resolve('../1000827972.jpg');
+          }
         };
-        img.onerror = () => resolve(typeof blobOrDataUrl === 'string' ? blobOrDataUrl : '../1000827972.jpg');
+        img.onerror = () => resolve('../1000827972.jpg');
         if (typeof blobOrDataUrl === 'string') {
           img.src = blobOrDataUrl;
         } else {
           const reader = new FileReader();
           reader.onload = (ev) => { img.src = ev.target.result; };
+          reader.onerror = () => resolve('../1000827972.jpg');
           reader.readAsDataURL(blobOrDataUrl);
         }
       });
     }
 
-    // Pure-JS ZIP reader returning map of { filename: Uint8Array }
+    // Pure-JS ZIP reader using Central Directory (EOCD) so data-descriptor flags & sizes are always exact
     async function unzipAllEntries(buf) {
       const view = new DataView(buf);
       const bytes = new Uint8Array(buf);
       const decoder = new TextDecoder('utf-8');
       const files = {};
-      let offset = 0;
 
-      while (offset + 30 < bytes.length) {
-        const sig = view.getUint32(offset, true);
-        if (sig !== 0x04034b50) break;
-        const flags = view.getUint16(offset + 6, true);
-        const method = view.getUint16(offset + 8, true);
-        const compSize = view.getUint32(offset + 18, true);
-        const nameLen = view.getUint16(offset + 26, true);
-        const extraLen = view.getUint16(offset + 28, true);
-        const nameStart = offset + 30;
-        const fileName = decoder.decode(bytes.slice(nameStart, nameStart + nameLen));
-        const dataStart = nameStart + nameLen + extraLen;
-
-        let actualCompSize = compSize;
-        if (actualCompSize === 0 && (flags & 0x08)) {
-          let scan = dataStart;
-          while (scan + 4 < bytes.length) {
-            const s = view.getUint32(scan, true);
-            if (s === 0x04034b50 || s === 0x02014b50 || s === 0x06054b50) break;
-            scan++;
-          }
-          actualCompSize = scan - dataStart;
+      let eocdOffset = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+          eocdOffset = i;
+          break;
         }
-
-        const slice = bytes.slice(dataStart, dataStart + actualCompSize);
-        if (!fileName.endsWith('/')) {
-          try {
-            if (method === 0) {
-              files[fileName] = slice;
-            } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
-              const ds = new DecompressionStream('raw');
-              const writer = ds.writable.getWriter();
-              writer.write(slice);
-              writer.close();
-              const outBuf = await new Response(ds.readable).arrayBuffer();
-              files[fileName] = new Uint8Array(outBuf);
-            }
-          } catch (_) {}
-        }
-        offset = dataStart + actualCompSize;
       }
+
+      if (eocdOffset !== -1) {
+        const cdEntries = view.getUint16(eocdOffset + 10, true);
+        let cdPtr = view.getUint32(eocdOffset + 16, true);
+
+        for (let idx = 0; idx < cdEntries && cdPtr + 46 <= bytes.length; idx++) {
+          if (view.getUint32(cdPtr, true) !== 0x02014b50) break;
+          const method = view.getUint16(cdPtr + 10, true);
+          const compSize = view.getUint32(cdPtr + 20, true);
+          const nameLen = view.getUint16(cdPtr + 28, true);
+          const extraLen = view.getUint16(cdPtr + 30, true);
+          const commentLen = view.getUint16(cdPtr + 32, true);
+          const localHeaderOffset = view.getUint32(cdPtr + 42, true);
+
+          const nameBytes = bytes.slice(cdPtr + 46, cdPtr + 46 + nameLen);
+          const fileName = decoder.decode(nameBytes);
+
+          if (!fileName.endsWith('/') && localHeaderOffset + 30 <= bytes.length && view.getUint32(localHeaderOffset, true) === 0x04034b50) {
+            const lhNameLen = view.getUint16(localHeaderOffset + 26, true);
+            const lhExtraLen = view.getUint16(localHeaderOffset + 28, true);
+            const dataStart = localHeaderOffset + 30 + lhNameLen + lhExtraLen;
+            const slice = bytes.slice(dataStart, dataStart + compSize);
+
+            try {
+              if (method === 0) {
+                files[fileName] = slice;
+              } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+                const ds = new DecompressionStream('raw');
+                const writer = ds.writable.getWriter();
+                writer.write(slice);
+                writer.close();
+                const outBuf = await new Response(ds.readable).arrayBuffer();
+                files[fileName] = new Uint8Array(outBuf);
+              }
+            } catch (_) {}
+          }
+
+          cdPtr += 46 + nameLen + extraLen + commentLen;
+        }
+      }
+
       return files;
     }
 
+    function findZipEntryBySuffix(zipFiles, suffix) {
+      const keys = Object.keys(zipFiles);
+      if (zipFiles[suffix]) return zipFiles[suffix];
+      const matchKey = keys.find(k => k.endsWith('/' + suffix) || k.endsWith(suffix));
+      return matchKey ? zipFiles[matchKey] : null;
+    }
+
+    function findZipImageBytes(zipFiles, relPath) {
+      const clean = String(relPath || '').replace(/^\.\//, '').replace(/^\/+/, '');
+      if (!clean) return null;
+      if (zipFiles[clean]) return zipFiles[clean];
+      const keys = Object.keys(zipFiles);
+      const found = keys.find(k => k.endsWith('/' + clean) || k.endsWith('/' + clean.split('/').pop()));
+      return found ? zipFiles[found] : null;
+    }
+
     async function extractDressesWithImagesFromDocx(buf) {
-      setLoaderProgress(12, 'Reading Word document & embedded photos...');
+      setLoaderProgress(15, 'Reading Word document & embedded photos...');
       const zipFiles = await unzipAllEntries(buf);
       const decoder = new TextDecoder('utf-8');
-      const docXmlBytes = zipFiles['word/document.xml'];
-      const relsXmlBytes = zipFiles['word/_rels/document.xml.rels'];
+      const docXmlBytes = findZipEntryBySuffix(zipFiles, 'word/document.xml');
+      const relsXmlBytes = findZipEntryBySuffix(zipFiles, 'word/_rels/document.xml.rels');
       if (!docXmlBytes) return [];
 
       const docXml = decoder.decode(docXmlBytes);
       const relsXml = relsXmlBytes ? decoder.decode(relsXmlBytes) : '';
 
       const ridToTarget = {};
-      const relMatches = relsXml.matchAll(/<Relationship\s+[^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g);
-      for (const m of relMatches) {
+      for (const m of relsXml.matchAll(/<Relationship\s+[^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g)) {
         ridToTarget[m[1]] = 'word/' + m[2].replace(/^\/+/, '');
       }
 
-      const trMatches = docXml.match(/<w:tr[^>]*>[\s\S]*?<\/w:tr>/g) || [];
+      const trMatches = docXml.match(/<w:tr\b[^>]*>[\s\S]*?<\/w:tr>/g) || [];
       const extracted = [];
       let seq = 0;
 
       for (let idx = 0; idx < trMatches.length; idx++) {
         const tr = trMatches[idx];
-        const tcs = tr.match(/<w:tc[^>]*>[\s\S]*?<\/w:tc>/g) || [];
+        const tcs = tr.match(/<w:tc\b[^>]*>[\s\S]*?<\/w:tc>/g) || [];
         if (tcs.length < 2) continue;
 
         const cellTexts = tcs.map(tc => {
-          const ps = tc.match(/<w:p[^>]*>[\s\S]*?<\/w:p>/g) || [];
+          const ps = tc.match(/<w:p\b[^>]*>[\s\S]*?<\/w:p>/g) || [];
           return ps.map(p => {
-            const ts = [...p.matchAll(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g)].map(x => x[1]);
+            const ts = [...p.matchAll(/<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g)].map(x => x[1]);
             return ts.join('').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').trim();
           }).filter(Boolean).join('\n');
         });
@@ -1189,10 +1218,10 @@
           }
 
           let imgDataUrl = '../1000827972.jpg';
-          if (mediaPath && zipFiles[mediaPath]) {
+          const imgBytes = mediaPath ? findZipImageBytes(zipFiles, mediaPath) : null;
+          if (imgBytes) {
             const mime = mediaPath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
-            const blob = new Blob([zipFiles[mediaPath]], { type: mime });
-            imgDataUrl = await compressDataUrlOrBlob(blob, 760, 0.74);
+            imgDataUrl = await compressDataUrlOrBlob(new Blob([imgBytes], { type: mime }), 720, 0.72);
           }
 
           extracted.push({
@@ -1203,7 +1232,7 @@
           });
 
           if (seq % 4 === 0) {
-            setLoaderProgress(15 + Math.round((idx / trMatches.length) * 40), `Extracted ${seq} dresses & photos...`);
+            setLoaderProgress(15 + Math.round((idx / Math.max(1, trMatches.length)) * 40), `Extracted ${seq} dresses & photos...`);
           }
         }
       }
@@ -1211,20 +1240,21 @@
     }
 
     async function extractDressesFromCatalogZip(buf) {
-      setLoaderProgress(15, 'Unzipping catalog package & optimizing images...');
+      setLoaderProgress(15, 'Unzipping catalog package & compressing photos...');
       const zipFiles = await unzipAllEntries(buf);
       const decoder = new TextDecoder('utf-8');
       const items = [];
 
-      if (zipFiles['dresses_catalog.json']) {
-        const arr = JSON.parse(decoder.decode(zipFiles['dresses_catalog.json']));
+      const jsonBytes = findZipEntryBySuffix(zipFiles, 'dresses_catalog.json');
+      if (jsonBytes) {
+        const arr = JSON.parse(decoder.decode(jsonBytes));
         for (let i = 0; i < arr.length; i++) {
           const row = arr[i];
           let imgDataUrl = '../1000827972.jpg';
-          const relPath = String(row.image || '').replace(/^\/+/, '');
-          if (relPath && zipFiles[relPath]) {
-            const blob = new Blob([zipFiles[relPath]], { type: 'image/jpeg' });
-            imgDataUrl = await compressDataUrlOrBlob(blob, 760, 0.74);
+          const imgBytes = findZipImageBytes(zipFiles, row.image);
+          if (imgBytes) {
+            const blob = new Blob([imgBytes], { type: 'image/jpeg' });
+            imgDataUrl = await compressDataUrlOrBlob(blob, 720, 0.72);
           }
           items.push({
             title: row.title || `Dress ${i + 1}`,
@@ -1240,10 +1270,43 @@
             gallery: []
           });
           if (i % 4 === 0) {
-            setLoaderProgress(15 + Math.round((i / arr.length) * 40), `Prepared ${i + 1}/${arr.length} dresses with photos...`);
+            setLoaderProgress(15 + Math.round((i / Math.max(1, arr.length)) * 40), `Prepared ${i + 1}/${arr.length} dresses with photos...`);
           }
         }
+        return items;
       }
+
+      const txtBytes = findZipEntryBySuffix(zipFiles, 'dresses_bulk_with_images.txt') || Object.entries(zipFiles).find(([k]) => k.endsWith('.txt') || k.endsWith('.csv'))?.[1];
+      if (txtBytes) {
+        const lines = decoder.decode(txtBytes).split(/\r?\n/);
+        for (let i = 0; i < lines.length; i++) {
+          const ln = lines[i].trim();
+          if (!ln) continue;
+          const parts = ln.split('|').map(x => x.trim());
+          if (parts.length < 2) continue;
+          let imgDataUrl = '../1000827972.jpg';
+          const imgPathInRow = parts.find(p => p.includes('images/') || p.endsWith('.jpg') || p.endsWith('.png'));
+          if (imgPathInRow) {
+            const b = findZipImageBytes(zipFiles, imgPathInRow);
+            if (b) imgDataUrl = await compressDataUrlOrBlob(new Blob([b], { type: 'image/jpeg' }), 720, 0.72);
+          }
+          const isNew = String(parts[5] || 'new').toLowerCase().includes('new');
+          items.push({
+            title: parts[0],
+            price: parsePriceNum(parts[1]),
+            category: normalizeBulkCategory(parts[2] || 'girls'),
+            fabric: parts[3] || 'Soft Cotton',
+            embroidery: parts[4] || 'Floral Work',
+            isNew,
+            soldOut: false,
+            urgencyTag: '',
+            badge: isNew ? 'New Arrival' : 'Stitched',
+            image: imgDataUrl,
+            gallery: []
+          });
+        }
+      }
+
       return items;
     }
 
@@ -1323,13 +1386,20 @@
 
         parsedBulkQueue = items;
         renderBulkPreviewCards(items);
-        setLoaderProgress(60, `Extracted ${items.length} dresses! Ready to publish...`);
 
+        if (items.length === 0) {
+          setLoaderProgress(0, 'No items found inside file. Check format or paste rows below.');
+          window.showToast("0 items found in file.");
+          return;
+        }
+
+        setLoaderProgress(60, `Extracted ${items.length} dresses! Uploading to store...`);
         const autoGo = document.getElementById('auto-upload-immediately')?.checked;
-        if (autoGo && items.length > 0) {
+        if (autoGo) {
           await window.uploadParsedBulkDresses();
         }
       } catch (err) {
+        setLoaderProgress(0, `Error: ${err?.message || 'Could not read file'}`);
         window.showToast("Auto loader error: " + (err?.message || 'Could not read file'));
       }
     };
@@ -1358,7 +1428,9 @@
           const docRef = await addDoc(collection(db, "dresses"), { ...dressPayload, createdAt: serverTimestamp() });
           cloudDresses = cloudDresses.map(d => d.cloudId === tempId ? { ...d, id: docRef.id, cloudId: docRef.id } : d);
           uploadedCount++;
-        } catch (err) {}
+        } catch (err) {
+          console.warn("Firestore dress upload error:", err);
+        }
 
         const pct = 60 + Math.round(((i + 1) / total) * 40);
         setLoaderProgress(pct, `Uploading to store: ${i + 1} / ${total} dresses...`);
@@ -1371,8 +1443,8 @@
       parsedBulkQueue = [];
       const fInp = document.getElementById('bulk-docx-file'); if (fInp) fInp.value = '';
       if (btn) { btn.disabled = true; btn.textContent = '🚀 Upload All Now'; }
-      setLoaderProgress(100, `Completed! ${uploadedCount} dresses with photos are LIVE on store 🎉`);
-      window.showToast(`${uploadedCount} dresses & photos uploaded automatically! 🎉`);
+      setLoaderProgress(100, `Completed! ${uploadedCount} / ${total} dresses with photos uploaded 🎉`);
+      window.showToast(`${uploadedCount} dresses & photos uploaded! 🎉`);
     };
 
     window.downloadSampleWordTemplate = function() {
