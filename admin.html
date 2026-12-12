@@ -106,6 +106,7 @@
       <button type="button" id="admin-tab-discounts" onclick="switchAdminTab('discounts')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">🏷️ Discounts</button>
       <button type="button" id="admin-tab-manage" onclick="switchAdminTab('manage')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">🛠️ Manage</button>
       <button type="button" id="admin-tab-dress" onclick="switchAdminTab('dress')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">👗 Add Dress</button>
+      <button type="button" id="admin-tab-bulk" onclick="switchAdminTab('bulk')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">📄 Word Bulk Upload</button>
       <button type="button" id="admin-tab-password" onclick="switchAdminTab('password')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">🔑 Password</button>
     </div>
 
@@ -149,6 +150,18 @@
           <button type="button" onclick="refreshAllAdminData()" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs font-bold text-brand-teal hover:underline">↻ Refresh</button>
         </div>
       </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-white dark:bg-[#241A1E] p-3 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
+        <input type="text" id="admin-order-search" oninput="renderAdminOrders()" placeholder="Search Order ID (AHN-xxxx), Name, or Phone..." class="flex-1 px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+        <select id="admin-order-status-filter" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
+          <option value="all">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Dispatched">Dispatched</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+
       <div id="admin-orders-list" class="space-y-3 text-xs"><p class="text-brand-muted">Loading orders...</p></div>
     </section>
 
@@ -319,6 +332,38 @@
         </div>
         <button type="submit" id="dress-submit-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">✨ ADD DRESS TO LIVE CATALOG</button>
       </form>
+    </section>
+
+    <section id="admin-bulk-view" class="hidden bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold">📄 Bulk Upload Dresses From Word (.docx)</h2>
+          <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Apni Word file (.docx) select karein — table rows ya structured lines (Title, Price, Category, Fabric, Embroidery, Badge) parse ho kar aik sath upload ho jayengi.</p>
+        </div>
+        <button type="button" onclick="downloadSampleWordTemplate()" class="px-3.5 py-2 rounded-xl bg-brand-teal/15 text-brand-teal dark:text-[#4ADE80] border border-brand-teal/30 text-xs font-bold hover:bg-brand-teal hover:text-white transition">⬇️ Sample Template (.csv/.txt)</button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1.5">Select Word File (.docx) *</label>
+            <input type="file" id="bulk-docx-file" accept=".docx,.txt,.csv" onchange="handleBulkDocxSelection(this)" class="w-full px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#241A1E] text-xs" />
+          </div>
+          <div class="flex items-end gap-2">
+            <button type="button" onclick="parseBulkRawText()" class="px-4 py-2.5 rounded-xl bg-brand-charcoal dark:bg-[#3E3333] text-white text-xs font-bold">🔍 Preview Items</button>
+            <button type="button" id="bulk-upload-btn" onclick="uploadParsedBulkDresses()" disabled class="px-5 py-2.5 rounded-xl bg-[#176B58] hover:bg-[#115243] disabled:opacity-40 text-white text-xs font-bold uppercase tracking-wider">🚀 Upload All To Store</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Extracted / Paste Rows (Title | Price | Category | Fabric | Embroidery | Badge)</label>
+          <textarea id="bulk-raw-editor" rows="6" oninput="parseBulkRawText(true)" placeholder="Example:&#10;Crimson Velvet Embroidered Kurti | 2850 | women | Dhanak | Floral Neckline Work | New&#10;Mint Blossom Girls Frock | 2650 | frocks | Soft Cotton | Delicate Daisy Work | New" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#241A1E] text-xs font-mono"></textarea>
+        </div>
+
+        <p id="bulk-parse-summary" class="text-xs font-bold text-brand-maroon dark:text-[#E5C687]">0 items ready to import.</p>
+      </div>
+
+      <div id="bulk-preview-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
     </section>
 
     <section id="admin-password-wrap" class="hidden bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] max-w-md">
@@ -586,9 +631,9 @@
 
     function stripAdminPrefixImg(src) { return !src ? '1000827972.jpg' : (src.startsWith('../') ? src.slice(3) : src); }
     function getLocalOrders() { try { return JSON.parse(localStorage.getItem('ahinoor_local_orders') || '[]'); } catch (e) { return []; } }
-    function saveLocalOrders(list) { try { localStorage.setItem('ahinoor_local_orders', JSON.stringify(list)); } catch (e) {} }
+    function saveLocalOrders(list) { try { localStorage.setItem('ahinoor_local_orders', JSON.stringify(list.slice(0, 40))); } catch (e) {} }
     function getLocalNotifs() { try { return JSON.parse(localStorage.getItem('ahinoor_admin_notifs') || '[]'); } catch (e) { return []; } }
-    function saveLocalNotifs(list) { try { localStorage.setItem('ahinoor_admin_notifs', JSON.stringify(list)); } catch (e) {} }
+    function saveLocalNotifs(list) { try { localStorage.setItem('ahinoor_admin_notifs', JSON.stringify(list.slice(0, 50))); } catch (e) {} }
 
     function loadLocalCatalogConfig() {
       try {
@@ -688,9 +733,26 @@
     function renderAdminOrders() {
       updateOrdersRevenueSummary();
       const container = document.getElementById('admin-orders-list'); if (!container) return;
-      if (cloudOrders.length === 0) { container.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Abhi tak koi order book nahi hua.</div>`; return; }
+      const qTerm = (document.getElementById('admin-order-search')?.value || '').trim().toLowerCase();
+      const stFilter = document.getElementById('admin-order-status-filter')?.value || 'all';
 
-      container.innerHTML = cloudOrders.map(o => {
+      const phoneCounts = {};
+      cloudOrders.forEach(ord => {
+        const pk = String(ord.phone || '').replace(/\D/g, '').slice(-10);
+        if (pk.length >= 10) phoneCounts[pk] = (phoneCounts[pk] || 0) + 1;
+      });
+
+      const visibleOrders = cloudOrders.filter(ord => {
+        if (stFilter !== 'all' && ord.status !== stFilter) return false;
+        if (!qTerm) return true;
+        return `${ord.orderCode || ''} ${ord.customerName || ''} ${ord.phone || ''} ${getOrderGmail(ord)}`.toLowerCase().includes(qTerm);
+      });
+
+      if (visibleOrders.length === 0) { container.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Koi matching order nahi mila.</div>`; return; }
+
+      container.innerHTML = visibleOrders.map(o => {
+        const pk = String(o.phone || '').replace(/\D/g, '').slice(-10);
+        const repeatTag = (pk.length >= 10 && phoneCounts[pk] > 1) ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300 font-bold text-[10px] uppercase">🔁 Repeat</span>` : '';
         const isCancelled = o.status === 'Cancelled'; const isCustomOrder = o.orderType === 'Custom Naap';
         const dtLabel = formatOrderDateTime(o); const gmailAddr = getOrderGmail(o);
         const advanceBadge = o.advanceReceived ? `<span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 font-bold text-[10px] uppercase">💰 Advance Received</span>` : (isCustomOrder ? `<span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300 font-bold text-[10px] uppercase">Custom Naap</span>` : '');
@@ -710,7 +772,7 @@
 
         const itemsWithPics = (o.items || []).map(it => `<div class="flex items-center gap-3 bg-[#F5F2EC] dark:bg-[#241A1E] p-2 rounded-xl border border-[#EFECE4] dark:border-[#3E2E33]"><img src="${resolveItemImage(it)}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" /><div class="min-w-0 flex-1"><p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Size: ${it.size || 'Custom'} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p></div></div>`).join('');
 
-        return `<div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]">${o.orderCode}</span><span class="mx-1.5 text-brand-muted">•</span><span class="font-bold">${o.customerName}</span><span class="text-brand-muted dark:text-[#B5A8A3]">(${o.phone})</span>${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}<span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span></div><div class="flex flex-wrap items-center gap-1.5">${topControls}</div></div><p class="text-brand-muted dark:text-[#B5A8A3]"><strong>Address / Notes:</strong> ${o.address}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#E5C687]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}${dispatchBar}</div>`;
+        return `<div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]">${o.orderCode}</span><span class="mx-1.5 text-brand-muted">•</span><span class="font-bold">${o.customerName}</span><span class="text-brand-muted dark:text-[#B5A8A3]">(${o.phone})</span>${repeatTag}${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}<span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span></div><div class="flex flex-wrap items-center gap-1.5">${topControls}</div></div><p class="text-brand-muted dark:text-[#B5A8A3]"><strong>Address / Notes:</strong> ${o.address}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#E5C687]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}${dispatchBar}</div>`;
       }).join('');
     }
 
@@ -949,6 +1011,224 @@
       listEl.innerHTML = getAllCombinedSuits().map(s => `<div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.src='https://placehold.co/96x120/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#F5F2EC] border border-[#DFD7C8]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>${s.gallery && s.gallery.length ? `<span class="mt-1 block text-center text-[9px] font-bold text-brand-gold">+${s.gallery.length} Gallery</span>` : ''}</div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Urgency Badge</label><select id="edit-urg-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="" ${!s.urgencyTag ? 'selected' : ''}>None</option><option value="Only 2 Left" ${s.urgencyTag === 'Only 2 Left' ? 'selected' : ''}>Only 2 Left</option><option value="Only 3 Left" ${s.urgencyTag === 'Only 3 Left' ? 'selected' : ''}>Only 3 Left</option><option value="Fast Selling" ${s.urgencyTag === 'Fast Selling' ? 'selected' : ''}>Fast Selling</option><option value="Limited Edition" ${s.urgencyTag === 'Limited Edition' ? 'selected' : ''}>Limited Edition</option></select></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Main Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Extra Close-Up Photos (Up to 3)</label><input type="file" id="edit-gal-${s.key}" accept="image/*" multiple class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
     }
 
+
+    let parsedBulkQueue = [];
+
+    function normalizeBulkCategory(rawCat) {
+      const c = String(rawCat || '').toLowerCase().trim();
+      if (c.includes('frock') || c.includes('peplum')) return 'frocks';
+      if (c.includes('women') || c.includes('kurti') || c.includes('tunic') || c.includes('ladies')) return 'women';
+      return 'girls';
+    }
+
+    function parsePriceNum(rawPrice) {
+      const n = parseInt(String(rawPrice || '').replace(/[^0-9]/g, ''), 10);
+      return Number.isFinite(n) && n >= 100 ? n : 2650;
+    }
+
+    function parseLineIntoDress(line) {
+      const clean = String(line || '').trim();
+      if (!clean || clean.toLowerCase().startsWith('title')) return null;
+
+      let parts = [];
+      if (clean.includes('|')) parts = clean.split('|').map(x => x.trim());
+      else if (clean.includes('\t')) parts = clean.split('\t').map(x => x.trim());
+      else if (clean.includes(',')) {
+        // Handle CSV-like or comma separated fields safely
+        const m = clean.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
+        parts = m ? m.map(s => s.replace(/^"|"$/g, '').trim()) : clean.split(',').map(x => x.trim());
+      }
+
+      if (parts.length < 2) return null;
+
+      const title = parts[0];
+      if (!title) return null;
+      const price = parsePriceNum(parts[1]);
+      const category = normalizeBulkCategory(parts[2] || 'girls');
+      const fabric = parts[3] || 'Soft Cotton';
+      const embroidery = parts[4] || 'Handcrafted Floral Work';
+      const badgeStr = String(parts[5] || '').toLowerCase();
+      const isNew = badgeStr.includes('new') || badgeStr.includes('yes') || badgeStr.includes('true') || !parts[5];
+
+      return {
+        title,
+        price,
+        category,
+        fabric,
+        embroidery,
+        isNew,
+        soldOut: false,
+        urgencyTag: '',
+        badge: isNew ? 'New Arrival' : 'Stitched',
+        image: '../1000827972.jpg',
+        gallery: []
+      };
+    }
+
+    // Pure-JS DOCX extractor (reads local headers of ZIP / DEFLATE entries via DecompressionStream)
+    async function extractTextFromDocxArrayBuffer(buf) {
+      const view = new DataView(buf);
+      const bytes = new Uint8Array(buf);
+      let offset = 0;
+      const decoder = new TextDecoder('utf-8');
+
+      while (offset + 30 < bytes.length) {
+        const sig = view.getUint32(offset, true);
+        if (sig !== 0x04034b50) break; // Local file header signature
+        const flags = view.getUint16(offset + 6, true);
+        const method = view.getUint16(offset + 8, true);
+        const compSize = view.getUint32(offset + 18, true);
+        const nameLen = view.getUint16(offset + 26, true);
+        const extraLen = view.getUint16(offset + 28, true);
+        const nameStart = offset + 30;
+        const fileName = decoder.decode(bytes.slice(nameStart, nameStart + nameLen));
+        const dataStart = nameStart + nameLen + extraLen;
+
+        // If data descriptor flag bit 3 is set and compSize is 0, scan for next local file header or central directory
+        let actualCompSize = compSize;
+        if (actualCompSize === 0 && (flags & 0x08)) {
+          let scan = dataStart;
+          while (scan + 4 < bytes.length) {
+            const s = view.getUint32(scan, true);
+            if (s === 0x04034b50 || s === 0x02014b50 || s === 0x06054b50) break;
+            scan++;
+          }
+          actualCompSize = scan - dataStart;
+        }
+
+        if (fileName === 'word/document.xml') {
+          const slice = bytes.slice(dataStart, dataStart + actualCompSize);
+          let xmlText = '';
+          if (method === 0) {
+            xmlText = decoder.decode(slice);
+          } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+            const ds = new DecompressionStream('raw');
+            const writer = ds.writable.getWriter();
+            writer.write(slice);
+            writer.close();
+            const outBuf = await new Response(ds.readable).arrayBuffer();
+            xmlText = decoder.decode(outBuf);
+          }
+
+          if (xmlText) {
+            // Convert table cells (<w:tc>) to " | " and paragraphs (<w:p>) to newlines
+            const withCells = xmlText.replace(/<\/w:tc>/g, ' | ').replace(/<\/w:p>/g, '\n');
+            const stripped = withCells.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+            return stripped.split('\n').map(l => l.replace(/\s*\|\s*/g, ' | ').replace(/\s+/g, ' ').replace(/^\|\s*|\s*\|$/g, '').trim()).filter(Boolean).join('\n');
+          }
+        }
+        offset = dataStart + actualCompSize;
+      }
+      return '';
+    }
+
+    window.handleBulkDocxSelection = async function(inputEl) {
+      const file = inputEl && inputEl.files ? inputEl.files[0] : null;
+      if (!file) return;
+      const editor = document.getElementById('bulk-raw-editor');
+      try {
+        if (file.name.toLowerCase().endsWith('.docx')) {
+          const buf = await file.arrayBuffer();
+          const extracted = await extractTextFromDocxArrayBuffer(buf);
+          if (!extracted) {
+            window.showToast("Word file se text extract nahi ho saka — lines paste karein.");
+            return;
+          }
+          if (editor) editor.value = extracted;
+        } else {
+          const txt = await file.text();
+          if (editor) editor.value = txt;
+        }
+        window.parseBulkRawText(true);
+      } catch (err) {
+        window.showToast("File read error: " + (err?.message || 'Invalid file'));
+      }
+    };
+
+    window.parseBulkRawText = function(silent = false) {
+      const raw = document.getElementById('bulk-raw-editor')?.value || '';
+      const lines = raw.split(/\r?\n/);
+      const items = [];
+      for (const ln of lines) {
+        const parsed = parseLineIntoDress(ln);
+        if (parsed) items.push(parsed);
+      }
+      parsedBulkQueue = items;
+
+      const sumEl = document.getElementById('bulk-parse-summary');
+      const prevEl = document.getElementById('bulk-preview-list');
+      const upBtn = document.getElementById('bulk-upload-btn');
+
+      if (sumEl) sumEl.textContent = `${items.length} dress articles ready to upload.`;
+      if (upBtn) upBtn.disabled = items.length === 0;
+
+      if (prevEl) {
+        if (items.length === 0) {
+          prevEl.innerHTML = '';
+        } else {
+          prevEl.innerHTML = items.map((it, i) => `
+            <div class="p-3 rounded-2xl bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-brand-maroon dark:text-[#E5C687]">#${i + 1} • ${window.formatPKR(it.price)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white dark:bg-[#241A1E] text-[10px] font-bold uppercase">${it.category}</span>
+              </div>
+              <p class="font-bold truncate">${it.title}</p>
+              <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3] truncate">${it.fabric} • ${it.embroidery}</p>
+            </div>
+          `).join('');
+        }
+      }
+      if (!silent) window.showToast(`${items.length} items previewed ✓`);
+    };
+
+    window.uploadParsedBulkDresses = async function() {
+      if (!Array.isArray(parsedBulkQueue) || parsedBulkQueue.length === 0) return;
+      const btn = document.getElementById('bulk-upload-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'UPLOADING...'; }
+
+      let uploadedCount = 0;
+      for (const dressPayload of parsedBulkQueue) {
+        const tempId = 'bulk-' + Date.now() + '-' + uploadedCount;
+        cloudDresses.unshift({ id: tempId, cloudId: tempId, ...dressPayload });
+        try {
+          const docRef = await addDoc(collection(db, "dresses"), { ...dressPayload, createdAt: serverTimestamp() });
+          cloudDresses = cloudDresses.map(d => d.cloudId === tempId ? { ...d, id: docRef.id, cloudId: docRef.id } : d);
+          uploadedCount++;
+        } catch (err) {}
+      }
+
+      renderAdAndSeasonTab();
+      renderSuitControls();
+      renderManageDresses();
+
+      parsedBulkQueue = [];
+      const ed = document.getElementById('bulk-raw-editor'); if (ed) ed.value = '';
+      const fInp = document.getElementById('bulk-docx-file'); if (fInp) fInp.value = '';
+      window.parseBulkRawText(true);
+
+      if (btn) { btn.disabled = true; btn.textContent = '🚀 Upload All To Store'; }
+      window.showToast(`${uploadedCount} dresses uploaded to store! 🎉`);
+    };
+
+    window.downloadSampleWordTemplate = function() {
+      const sample = [
+        "Title | Price | Category | Fabric | Embroidery | Badge",
+        "Rose Velvet Embroidered Co-ord | 2750 | girls | Soft Cotton | Delicate Daisy Floral Work | New",
+        "Ivory Lawn Embroidered Kurti | 2850 | women | Soft Cotton | Neckline & Sleeve Threadwork | New",
+        "Mint Blossom Girls Frock | 2699 | frocks | Soft Cotton | Scattered Floral Embroidery | New"
+      ].join('\n');
+      const blob = new Blob([sample], { type: 'text/plain;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Ahinoor_Bulk_Dresses_Template.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      window.showToast("Sample template downloaded ✓");
+    };
+
     window.publishNewDress = async function(e) {
       e.preventDefault(); const file = document.getElementById('dress-image-file').files[0]; if (!file) return;
       const title = document.getElementById('dress-title').value.trim(); const price = Number(document.getElementById('dress-price').value);
@@ -1072,7 +1352,7 @@
 
     window.switchAdminTab = function(tab) {
       requestAnimationFrame(() => {
-        ['notifications', 'orders', 'ad', 'discounts', 'manage', 'dress', 'password'].forEach(t => {
+        ['notifications', 'orders', 'ad', 'discounts', 'manage', 'dress', 'bulk', 'password'].forEach(t => {
           const b = document.getElementById('admin-tab-' + t);
           if (b) { b.classList.toggle('bg-brand-maroon', t === tab); b.classList.toggle('text-white', t === tab); b.classList.toggle('bg-white', t !== tab); }
         });
@@ -1082,6 +1362,7 @@
         document.getElementById('admin-discounts-view').classList.toggle('hidden', tab !== 'discounts');
         document.getElementById('admin-manage-view').classList.toggle('hidden', tab !== 'manage');
         document.getElementById('admin-dress-form-wrap').classList.toggle('hidden', tab !== 'dress');
+        document.getElementById('admin-bulk-view').classList.toggle('hidden', tab !== 'bulk');
         document.getElementById('admin-password-wrap').classList.toggle('hidden', tab !== 'password');
       });
     };
