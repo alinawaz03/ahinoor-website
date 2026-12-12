@@ -1184,8 +1184,9 @@
       const relsXml = relsXmlBytes ? decoder.decode(relsXmlBytes) : '';
 
       const ridToTarget = {};
-      for (const m of relsXml.matchAll(/<Relationship\s+[^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g)) {
-        ridToTarget[m[1]] = 'word/' + m[2].replace(/^\/+/, '');
+      for (const m of relsXml.matchAll(/<Relationship\b[^>]*\bId="([^"]+)"[^>]*\bTarget="([^"]+)"/g)) {
+        const rawT = m[2].replace(/^\/+/, '');
+        ridToTarget[m[1]] = rawT.startsWith('word/') ? rawT : ('word/' + rawT);
       }
 
       const trMatches = docXml.match(/<w:tr\b[^>]*>[\s\S]*?<\/w:tr>/g) || [];
@@ -1200,7 +1201,8 @@
         const cellTexts = tcs.map(tc => {
           const ps = tc.match(/<w:p\b[^>]*>[\s\S]*?<\/w:p>/g) || [];
           return ps.map(p => {
-            const ts = [...p.matchAll(/<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g)].map(x => x[1]);
+            const pWithBr = p.replace(/<w:br\b[^>]*\/?>/g, '\n');
+            const ts = [...pWithBr.matchAll(/<w:t\b[^>]*>([\s\S]*?)<\/w:t>/g)].map(x => x[1]);
             return ts.join('').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').trim();
           }).filter(Boolean).join('\n');
         });
@@ -1214,12 +1216,12 @@
           let title = '', price = 2850, category = 'girls', fabric = 'Soft Cotton', embroidery = 'Floral Work', isNew = true;
 
           if (joined.includes('Title:')) {
-            title = (joined.match(/Title:\s*(.+)/)?.[1] || `Dress ${seq}`).trim();
-            price = parsePriceNum(joined.match(/Price:\s*(.+)/)?.[1] || '2850');
-            category = normalizeBulkCategory(joined.match(/Category:\s*(.+)/)?.[1] || 'girls');
-            fabric = (joined.match(/Fabric:\s*(.+)/)?.[1] || 'Soft Cotton').trim();
-            embroidery = (joined.match(/Embroidery:\s*(.+)/)?.[1] || 'Floral Work').trim();
-            const bStr = (joined.match(/Badge:\s*(.+)/)?.[1] || 'New').toLowerCase();
+            title = (joined.match(/Title:\s*([^\n]+)/)?.[1] || `Dress ${seq}`).trim();
+            price = parsePriceNum(joined.match(/Price:\s*([^\n]+)/)?.[1] || '2850');
+            category = normalizeBulkCategory(joined.match(/Category:\s*([^\n]+)/)?.[1] || 'girls');
+            fabric = (joined.match(/Fabric:\s*([^\n]+)/)?.[1] || 'Soft Cotton').trim();
+            embroidery = (joined.match(/Embroidery:\s*([^\n]+)/)?.[1] || 'Floral Work').trim();
+            const bStr = (joined.match(/Badge:\s*([^\n]+)/)?.[1] || 'New').toLowerCase();
             isNew = bStr.includes('new') || bStr.includes('trending');
           } else {
             const cpLine = joined.split('\n').find(l => l.includes('|')) || '';
