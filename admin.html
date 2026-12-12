@@ -1095,6 +1095,139 @@
       });
     }
 
+    // Pure-JS RFC 1951 DEFLATE decompressor fallback (handles uncompressed, fixed & dynamic Huffman blocks)
+    function inflateRawFallback(data) {
+      let bitPos = 0;
+      const readBits = (n) => {
+        let val = 0;
+        for (let i = 0; i < n; i++) {
+          const byteIdx = bitPos >> 3;
+          if (byteIdx >= data.length) return 0;
+          val |= ((data[byteIdx] >> (bitPos & 7)) & 1) << i;
+          bitPos++;
+        }
+        return val;
+      };
+      const buildTable = (lengths, maxBits) => {
+        const counts = new Int32Array(maxBits + 1);
+        for (let i = 0; i < lengths.length; i++) counts[lengths[i]]++;
+        counts[0] = 0;
+        const offsets = new Int32Array(maxBits + 1);
+        for (let b = 1; b <= maxBits; b++) offsets[b] = offsets[b - 1] + counts[b - 1];
+        const table = new Int32Array(1 << maxBits).fill(-1);
+        for (let sym = 0; sym < lengths.length; sym++) {
+          const len = lengths[sym];
+          if (!len) continue;
+          const code = offsets[len]++;
+          let rev = 0;
+          for (let i = 0; i < len; i++) rev = (rev << 1) | ((code >> i) & 1);
+          const step = 1 << len;
+          for (let idx = rev; idx < table.length; idx += step) table[idx] = sym;
+        }
+        return { table, mask: (1 << maxBits) - 1 };
+      };
+      const decodeSym = ({ table, mask }) => {
+        let code = 0;
+        let bits = 0;
+        const maxBits = Math.log2(mask + 1) | 0;
+        while (bits < maxBits) {
+          const byteIdx = bitPos >> 3;
+          if (byteIdx >= data.length) return 256;
+          code |= ((data[byteIdx] >> (bitPos & 7)) & 1) << bits;
+          bits++;
+          const sym = table[code];
+          if (sym !== -1) {
+            const symLen = (table.filter((v, i) => v === sym).length > 0) ? bits : bits;
+            // Re-find exact bit length of sym
+            for (let l = 1; l <= bits; l++) {
+              const c = code & ((1 << l) - 1);
+              let r = 0;
+              for (let k = 0; k < l; k++) r = (r << 1) | ((c >> k) & 1);
+              if (table[r] === sym) { bitPos = bitPos - bits + l; return sym; }
+            }
+            return sym;
+          }
+        }
+        return 256;
+      };
+
+      const lenBase = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+      const lenExtra = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+      const distBase = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+      const distExtra = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+      const clOrder = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+
+      const out = [];
+      let bfinal = 0;
+      while (!bfinal) {
+        bfinal = readBits(1);
+        const btype = readBits(2);
+        if (btype === 0) {
+          bitPos = (bitPos + 7) & ~7;
+          const p = bitPos >> 3;
+          if (p + 4 > data.length) break;
+          const len = data[p] | (data[p + 1] << 8);
+          bitPos = (p + 4) * 8;
+          for (let i = 0; i < len && (bitPos >> 3) < data.length; i++) {
+            out.push(data[bitPos >> 3]);
+            bitPos += 8;
+          }
+        } else if (btype === 1 || btype === 2) {
+          let litTable, distTable;
+          if (btype === 1) {
+            const l = new Uint8Array(288);
+            for (let i = 0; i <= 143; i++) l[i] = 8;
+            for (let i = 144; i <= 255; i++) l[i] = 9;
+            for (let i = 256; i <= 279; i++) l[i] = 7;
+            for (let i = 280; i <= 287; i++) l[i] = 8;
+            litTable = buildTable(l, 9);
+            distTable = buildTable(new Uint8Array(32).fill(5), 5);
+          } else {
+            const hlit = readBits(5) + 257;
+            const hdist = readBits(5) + 1;
+            const hclen = readBits(4) + 4;
+            const clLens = new Uint8Array(19);
+            for (let i = 0; i < hclen; i++) clLens[clOrder[i]] = readBits(3);
+            const clTab = buildTable(clLens, 7);
+            const totalLens = new Uint8Array(hlit + hdist);
+            let k = 0;
+            while (k < hlit + hdist) {
+              const sym = decodeSym(clTab);
+              if (sym < 16) { totalLens[k++] = sym; }
+              else if (sym === 16) {
+                const rep = readBits(2) + 3;
+                const prev = k > 0 ? totalLens[k - 1] : 0;
+                for (let r = 0; r < rep && k < totalLens.length; r++) totalLens[k++] = prev;
+              } else if (sym === 17) {
+                const rep = readBits(3) + 3;
+                for (let r = 0; r < rep && k < totalLens.length; r++) totalLens[k++] = 0;
+              } else if (sym === 18) {
+                const rep = readBits(7) + 11;
+                for (let r = 0; r < rep && k < totalLens.length; r++) totalLens[k++] = 0;
+              } else break;
+            }
+            litTable = buildTable(totalLens.slice(0, hlit), 15);
+            distTable = buildTable(totalLens.slice(hlit), 15);
+          }
+
+          while (true) {
+            const sym = decodeSym(litTable);
+            if (sym === 256) break;
+            if (sym < 256) {
+              out.push(sym);
+            } else if (sym >= 257 && sym <= 285) {
+              const lIdx = sym - 257;
+              const length = lenBase[lIdx] + (lenExtra[lIdx] ? readBits(lenExtra[lIdx]) : 0);
+              const dSym = decodeSym(distTable);
+              const dist = distBase[dSym] + (distExtra[dSym] ? readBits(distExtra[dSym]) : 0);
+              for (let j = 0; j < length; j++) out.push(out[out.length - dist]);
+            } else break;
+          }
+        } else break;
+      }
+      return new Uint8Array(out);
+    }
+
     // Pure-JS ZIP reader using Central Directory (EOCD) so data-descriptor flags & sizes are always exact
     async function unzipAllEntries(buf) {
       const view = new DataView(buf);
@@ -1135,13 +1268,24 @@
             try {
               if (method === 0) {
                 files[fileName] = slice;
-              } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
-                const ds = new DecompressionStream('raw');
-                const writer = ds.writable.getWriter();
-                writer.write(slice);
-                writer.close();
-                const outBuf = await new Response(ds.readable).arrayBuffer();
-                files[fileName] = new Uint8Array(outBuf);
+              } else if (method === 8) {
+                let inflated = null;
+                if (typeof DecompressionStream !== 'undefined') {
+                  try {
+                    const ds = new DecompressionStream('raw');
+                    const writer = ds.writable.getWriter();
+                    writer.write(slice);
+                    writer.close();
+                    const outBuf = await new Response(ds.readable).arrayBuffer();
+                    inflated = new Uint8Array(outBuf);
+                  } catch (_) {}
+                }
+                if (!inflated || inflated.length === 0) {
+                  inflated = inflateRawFallback(slice);
+                }
+                if (inflated && inflated.length > 0) {
+                  files[fileName] = inflated;
+                }
               }
             } catch (_) {}
           }
