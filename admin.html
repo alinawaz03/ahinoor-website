@@ -1318,9 +1318,7 @@
           const txt = await file.text();
           const editor = document.getElementById('bulk-raw-editor');
           if (editor) editor.value = txt;
-          items = txt.split(/
-?
-/).map(parseLineIntoDress).filter(Boolean);
+          items = txt.split(/\r?\n/).map(parseLineIntoDress).filter(Boolean);
         }
 
         parsedBulkQueue = items;
@@ -1338,9 +1336,7 @@
 
     window.parseBulkRawText = function(silent = false) {
       const raw = document.getElementById('bulk-raw-editor')?.value || '';
-      const items = raw.split(/
-?
-/).map(parseLineIntoDress).filter(Boolean);
+      const items = raw.split(/\r?\n/).map(parseLineIntoDress).filter(Boolean);
       parsedBulkQueue = items;
       renderBulkPreviewCards(items);
       if (!silent) window.showToast(`${items.length} items parsed ✓`);
