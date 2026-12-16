@@ -1301,18 +1301,28 @@
 
       const txtBytes = findZipEntryBySuffix(zipFiles, 'dresses_bulk_with_images.txt') || Object.entries(zipFiles).find(([k]) => k.endsWith('.txt') || k.endsWith('.csv'))?.[1];
       if (txtBytes) {
-        const lines = decoder.decode(txtBytes).split(/\r?\n/);
+        const lines = decoder.decode(txtBytes).split(/\r?\n/).filter(l => {
+          const t = l.trim();
+          if (!t) return false;
+          if (/^title\s*\|/i.test(t)) return false;
+          return true;
+        });
+
         for (let i = 0; i < lines.length; i++) {
           const ln = lines[i].trim();
-          if (!ln) continue;
           const parts = ln.split('|').map(x => x.trim());
           if (parts.length < 2) continue;
+
           let imgDataUrl = '../1000827972.jpg';
-          const imgPathInRow = parts.find(p => p.includes('images/') || p.endsWith('.jpg') || p.endsWith('.png'));
+          const imgPathInRow = parts.find(p => /\.(jpe?g|png|webp)$/i.test(p) || p.includes('images/'));
           if (imgPathInRow) {
             const b = findZipImageBytes(zipFiles, imgPathInRow);
-            if (b) imgDataUrl = await compressDataUrlOrBlob(new Blob([b], { type: 'image/jpeg' }), 720, 0.72);
+            if (b) {
+              const mime = imgPathInRow.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+              imgDataUrl = await compressDataUrlOrBlob(new Blob([b], { type: mime }), 720, 0.72);
+            }
           }
+
           const isNew = String(parts[5] || 'new').toLowerCase().includes('new');
           items.push({
             title: parts[0],
@@ -1327,6 +1337,11 @@
             image: imgDataUrl,
             gallery: []
           });
+
+          if (i % 3 === 0) {
+            setLoaderProgress(15 + Math.round(((i + 1) / Math.max(1, lines.length)) * 40), `Prepared ${i + 1}/${lines.length} dresses with photos...`);
+            await yieldToBrowser();
+          }
         }
       }
 
