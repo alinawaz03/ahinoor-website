@@ -845,7 +845,7 @@
         <div id="checkout-summary-box" class="bg-white dark:bg-[#1A1215] p-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs space-y-1"></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Full Name *</label><input type="text" id="ord-name" required placeholder="Aapka Naam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Exact Age / Size Note *</label><input type="text" id="ord-age" required oninput="checkAgeTierMismatch(this.value)" placeholder="e.g., 4, 8 or M/L" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Exact Age (Numbers Only) *</label><input type="text" id="ord-age" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" required oninput="enforceExactAgeOnly(this)" placeholder="e.g., 4, 8, 22" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#1A1215] text-sm font-semibold" /></div>
         </div>
         <p id="ord-age-warning" class="hidden text-xs text-red-600 dark:text-red-400 font-bold bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 px-3 py-2 rounded-xl"></p>
         <div>
@@ -996,11 +996,36 @@
       'lavender-silk': { light: '#F6F3FD', dark: '#15111E' },
       'peach-blossom': { light: '#FFF4EE', dark: '#1E120D' },
       'ice-frost': { light: '#F0F8FF', dark: '#0D1720' },
-      'ivory-sand': { light: '#F8F5EE', dark: '#181410' }
+      'ivory-sand': { light: '#F8F5EE', dark: '#181410' },
+      'blush-peony': { light: '#FCEEF2', dark: '#1E0E15' },
+      'sage-mist': { light: '#F1F6F1', dark: '#101A12' },
+      'plum-velvet': { light: '#F5EFF8', dark: '#190E1E' },
+      'amber-honey': { light: '#FDF6E7', dark: '#1E170A' },
+      'mint-breeze': { light: '#ECF9F5', dark: '#0C1C17' },
+      'terracotta-clay': { light: '#FDF1EC', dark: '#1F110C' },
+      'sky-azure': { light: '#EEF6FC', dark: '#0D1822' },
+      'pearl-alabaster': { light: '#FAF9F6', dark: '#161412' },
+      'lilac-bloom': { light: '#F4EFFC', dark: '#171122' },
+      'espresso-latte': { light: '#F6F1EC', dark: '#19130F' }
     };
 
+    function computeDarkShadeFromHex(hex) {
+      const clean = String(hex || '').replace('#', '');
+      if (clean.length !== 6) return '#1A0E12';
+      const r = Math.max(10, Math.round(parseInt(clean.slice(0, 2), 16) * 0.14));
+      const g = Math.max(10, Math.round(parseInt(clean.slice(2, 4), 16) * 0.12));
+      const b = Math.max(10, Math.round(parseInt(clean.slice(4, 6), 16) * 0.14));
+      return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+    }
+
     window.applyStoreVisualThemes = function(bgKey = 'velvet-rose', uiThemeKey = 'classic-editorial') {
-      const pal = BG_PALETTES[bgKey] || BG_PALETTES['velvet-rose'];
+      let customHex = '';
+      try { customHex = localStorage.getItem('ahinoor_custom_bg_hex') || ''; } catch (_) {}
+      let pal = BG_PALETTES[bgKey];
+      if (!pal && bgKey === 'custom' && /^#[0-9A-Fa-f]{6}$/.test(customHex)) {
+        pal = { light: customHex, dark: computeDarkShadeFromHex(customHex) };
+      }
+      if (!pal) pal = BG_PALETTES['velvet-rose'];
       document.body.style.setProperty('--bg-light', pal.light);
       document.body.style.setProperty('--bg-dark', pal.dark);
       document.body.setAttribute('data-ui-theme', uiThemeKey || 'classic-editorial');
@@ -1545,12 +1570,30 @@
       document.getElementById('custom-naap')?.scrollIntoView({ behavior: 'smooth' });
     }
 
+    window.enforceExactAgeOnly = function(inputEl) {
+      if (!inputEl) return;
+      const digitsOnly = String(inputEl.value || '').replace(/[^0-9]/g, '').slice(0, 2);
+      if (inputEl.value !== digitsOnly) {
+        inputEl.value = digitsOnly;
+        window.showToast("Exact Age ke khane mein sirf age (numbers) likhein!");
+      }
+      window.checkAgeTierMismatch(digitsOnly);
+    };
+
     window.checkAgeTierMismatch = function(val) {
       const warnEl = document.getElementById('ord-age-warning'); if (!warnEl) return;
-      const tierObj = findTierRangeForItems(pendingCheckoutItems); const ageNum = parseAgeNumber(val);
-      if (!tierObj || Number.isNaN(ageNum)) { warnEl.classList.add('hidden'); return; }
+      const digits = String(val || '').replace(/[^0-9]/g, '');
+      if (!digits) { warnEl.classList.add('hidden'); return; }
+      const ageNum = parseInt(digits, 10);
+      if (ageNum < 1 || ageNum > 95) {
+        warnEl.textContent = "Please enter a valid age between 1 and 95.";
+        warnEl.classList.remove('hidden');
+        return;
+      }
+      const tierObj = findTierRangeForItems(pendingCheckoutItems);
+      if (!tierObj) { warnEl.classList.add('hidden'); return; }
       if (ageNum < tierObj.minAge || ageNum > tierObj.maxAge) {
-        warnEl.textContent = `Wrong age (${ageNum} yrs) for ${tierObj.label}. Submitting will send "${pendingCheckoutItems[0]?.title}" to Custom Naap where price will be shared on WhatsApp.`;
+        warnEl.textContent = `Age ${ageNum} yrs ${tierObj.label} (${tierObj.minAge}–${tierObj.maxAge} yrs) se match nahi karti. Submit karne par yeh order Custom Naap / WhatsApp quote mein jayega.`;
         warnEl.classList.remove('hidden');
       } else warnEl.classList.add('hidden');
     };
@@ -1984,11 +2027,19 @@
 
     window.submitPanelOrder = function(e) {
       e.preventDefault();
-      const name = document.getElementById('ord-name').value.trim(); const exactAge = document.getElementById('ord-age').value.trim();
+      const name = document.getElementById('ord-name').value.trim();
+      const rawAge = String(document.getElementById('ord-age').value || '').replace(/[^0-9]/g, '');
+      if (!rawAge || parseInt(rawAge, 10) < 1) {
+        window.showToast("Exact Age ke khane mein sirf valid age (1–95) likhein!");
+        document.getElementById('ord-age')?.focus();
+        return;
+      }
+      const ageNum = parseInt(rawAge, 10);
+      const exactAge = `${ageNum} Years`;
       const chosenFabric = document.getElementById('ord-fabric')?.value || 'Soft Cotton'; const phone = document.getElementById('ord-phone').value.trim();
       const email = document.getElementById('ord-email').value.trim().toLowerCase(); const address = document.getElementById('ord-address').value.trim();
 
-      const tierObj = findTierRangeForItems(pendingCheckoutItems); const ageNum = parseAgeNumber(exactAge);
+      const tierObj = findTierRangeForItems(pendingCheckoutItems);
       if (tierObj && !Number.isNaN(ageNum) && (ageNum < tierObj.minAge || ageNum > tierObj.maxAge)) { redirectMismatchToCustomNaap(exactAge, tierObj); return; }
 
       const activeAcc = window.getActiveCustomerSession();
@@ -1996,13 +2047,13 @@
 
       const itemsWithDetails = pendingCheckoutItems.map(it => {
         const foundProd = window.PRODUCTS.find(p => String(p.id) === String(it.id) || p.title === it.title);
-        return { ...it, image: it.image || (foundProd ? foundProd.image : '1000827972.jpg'), size: `${it.size} • Fabric: ${chosenFabric}${exactAge ? ' • Note: ' + exactAge : ''}`, fabric: chosenFabric };
+        return { ...it, age: ageNum, image: it.image || (foundProd ? foundProd.image : '1000827972.jpg'), size: `${it.size} • Exact Age: ${exactAge} • Fabric: ${chosenFabric}`, fabric: chosenFabric };
       });
 
       const now = new Date();
       const payload = {
-        customerName: name, customerEmail: email || activeAcc?.email || '', phone,
-        address: `${address} | Fabric: ${chosenFabric}${exactAge ? ' • Note: ' + exactAge : ''}`,
+        customerName: name, customerEmail: email || activeAcc?.email || '', phone, exactAge: ageNum,
+        address: `${address} | Exact Age: ${exactAge} | Fabric: ${chosenFabric}`,
         items: itemsWithDetails, total: pendingCheckoutTotal, orderType: pendingCheckoutType,
         createdAtStr: now.toLocaleDateString('en-PK'), timeStr: now.toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit', hour12: true })
       };
@@ -2191,9 +2242,9 @@
       const emailVal = (orderData.customerEmail || acc?.email || '').trim().toLowerCase(); const phoneVal = (orderData.phone || acc?.phone || '').trim();
 
       const newOrderObj = {
-        id: 'local-' + Date.now(), orderCode, customerName: orderData.customerName, customerEmail: emailVal, phone: phoneVal,
+        id: 'local-' + Date.now(), orderCode, customerName: orderData.customerName, customerEmail: emailVal, phone: phoneVal, exactAge: orderData.exactAge || null,
         address: orderData.address, items: orderData.items || [], total: orderData.total || 0, orderType: orderData.orderType || 'catalog',
-        status: 'Pending', postexTrackingId: '',
+        status: 'Pending', confirmed: false, cancelLocked: false, postexTrackingId: '',
         createdAtStr: orderData.createdAtStr || now.toLocaleDateString('en-PK'),
         timeStr: orderData.timeStr || now.toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit', hour12: true })
       };
@@ -2212,8 +2263,8 @@
       Promise.allSettled([
         addDoc(collection(db, "orders"), {
           orderCode: newOrderObj.orderCode, customerName: newOrderObj.customerName, customerEmail: newOrderObj.customerEmail,
-          phone: newOrderObj.phone, address: newOrderObj.address, items: newOrderObj.items, total: newOrderObj.total,
-          orderType: newOrderObj.orderType, status: 'Pending', postexTrackingId: '',
+          phone: newOrderObj.phone, exactAge: newOrderObj.exactAge || null, address: newOrderObj.address, items: newOrderObj.items, total: newOrderObj.total,
+          orderType: newOrderObj.orderType, status: 'Pending', confirmed: false, cancelLocked: false, postexTrackingId: '',
           createdAtStr: newOrderObj.createdAtStr, timeStr: newOrderObj.timeStr, createdAt: serverTimestamp()
         }),
         addDoc(collection(db, "admin_notifications"), {
@@ -2264,7 +2315,7 @@
           </div>
           <div class="space-y-1">${(o.items || []).map(it => `<div>• ${it.title} (${it.size || 'Custom'}) x${it.qty || 1}</div>`).join('')}</div>
           ${o.postexTrackingId ? `<p class="text-brand-teal dark:text-[#4ADE80] font-bold">PostEx Tracking ID: <span class="font-mono">${o.postexTrackingId}</span></p>` : ''}
-          ${o.status === 'Pending' ? `<button type="button" onclick="customerCancelOrderByCode('${o.orderCode}', false)" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-[11px]">❌ Cancel Order</button>` : ''}
+          ${(o.status === 'Pending' && !o.confirmed && !o.cancelLocked) ? `<button type="button" onclick="customerCancelOrderByCode('${o.orderCode}', false)" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-[11px]">❌ Cancel Order</button>` : ''}
         </div>
       `).join('');
     };
@@ -2288,7 +2339,7 @@
       await loadOrdersOnly();
       const target = cloudOrders.find(o => o.orderCode && o.orderCode.toLowerCase() === String(orderCode).toLowerCase());
       if (!target) return window.showToast("Order nahi mila.");
-      if (target.status !== 'Pending') return window.showToast(`Order ab ${target.status} hai, cancel nahi ho sakta.`);
+      if (target.confirmed || target.cancelLocked || target.status !== 'Pending') return window.showToast("Yeh order Admin se confirm ho chuka hai, ab cancel nahi ho sakta 🔒");
 
       saveLocalOrders(getLocalOrders().map(o => (o.orderCode === target.orderCode) ? { ...o, status: 'Cancelled' } : o));
       if (target.isCloud) { try { await updateDoc(doc(db, "orders", target.id), { status: 'Cancelled' }); } catch (e) {} }
@@ -2310,7 +2361,7 @@
       const found = cloudOrders.find(o => (o.orderCode && o.orderCode.toLowerCase() === qVal) || (o.phone && o.phone.replace(/\s+/g, '').toLowerCase().includes(qVal.replace(/\s+/g, ''))));
       if (!found) { resBox.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 font-semibold">Is Order ID ya Phone Number se koi order nahi mila.</div>`; return; }
 
-      const cancelControlHtml = found.status === 'Pending' ? `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex items-center justify-between gap-2"><span class="text-[11px] text-brand-muted">Dispatch se pehle cancel kar sakte hain:</span><button type="button" onclick="customerCancelOrderByCode('${found.orderCode}', false)" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shrink-0">❌ Cancel Order</button></div>` : '';
+      const cancelControlHtml = (found.status === 'Pending' && !found.confirmed && !found.cancelLocked) ? `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex items-center justify-between gap-2"><span class="text-[11px] text-brand-muted">Dispatch se pehle cancel kar sakte hain:</span><button type="button" onclick="customerCancelOrderByCode('${found.orderCode}', false)" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shrink-0">❌ Cancel Order</button></div>` : '';
       const postexSection = found.postexTrackingId
         ? `<div class="p-3.5 rounded-2xl bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-2"><div class="flex items-center justify-between"><span class="font-bold">PostEx Tracking ID:</span><span class="font-mono font-bold text-brand-maroon dark:text-[#E5C687]">${found.postexTrackingId}</span></div><a href="https://postex.pk/tracking?trackingNumber=${encodeURIComponent(found.postexTrackingId)}" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-lg border border-brand-teal text-brand-teal dark:text-[#4ADE80] font-bold text-[11px]">Open PostEx Website ↗</a></div>`
         : `<p class="text-brand-muted dark:text-[#B5A8A3]">PostEx Tracking ID abhi assign nahi hui (Status: <strong>${found.status}</strong>).</p>`;
@@ -2365,6 +2416,7 @@
           if (data.saleEvent) window.SALE_EVENT = data.saleEvent; if (data.spotlightAd) window.SPOTLIGHT_AD = data.spotlightAd;
           if (data.seasonMode) window.SEASON_MODE = data.seasonMode; if (data.bgColorKey) window.BG_COLOR_KEY = data.bgColorKey;
           if (data.uiThemeKey) window.UI_THEME_KEY = data.uiThemeKey;
+          if (data.customBgHex) safeSetLocal('ahinoor_custom_bg_hex', data.customBgHex);
 
           safeSetLocal('ahinoor_suit_overrides', JSON.stringify(window.SUIT_OVERRIDES));
           safeSetLocal('ahinoor_global_discount', JSON.stringify(window.GLOBAL_DISCOUNT));
