@@ -29,11 +29,11 @@
   </script>
   <style>
     :root {
-      --adm-bg: #FDF2F4;
-      --adm-bg-dark: #1A0E12;
-      --adm-primary: #6A2338;
-      --adm-primary-dark: #2E1119;
-      --adm-accent: #9E7B3E;
+      --adm-bg: #FAF7F2;
+      --adm-bg-dark: #171311;
+      --adm-primary: #7A2E2E;
+      --adm-primary-dark: #2A1414;
+      --adm-accent: #B8863B;
       --adm-card: #FFFFFF;
       --adm-card-dark: #241A1E;
       --adm-border: #DFD7C8;
@@ -51,6 +51,7 @@
     .text-brand-maroon { color: var(--adm-primary) !important; }
     .border-brand-maroon { border-color: var(--adm-primary) !important; }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+    body[data-ui-theme="dhaaga-editorial"] .rounded-2xl, body[data-ui-theme="dhaaga-editorial"] .rounded-3xl { border-color: rgba(184, 134, 59, 0.28); }
     button, a, select, input { touch-action: manipulation; }
     #admin-anim-preview-stage { position: relative; overflow: hidden; }
     @keyframes prevFloatUp { 0% { transform: translateY(110%) scale(0.7); opacity: 0; } 25% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { transform: translateY(-20%) scale(1.15); opacity: 0; } }
@@ -513,7 +514,7 @@
     let suitOverrides = {}; let globalDiscount = { type: 'percent', value: 0 };
     let saleEvent = { name: '', type: 'percent', value: 0 };
     let spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
-    let seasonMode = 'auto'; let bgColorKey = 'velvet-rose'; let uiThemeKey = 'classic-editorial';
+    let seasonMode = 'auto'; let bgColorKey = 'dhaaga-rangrez'; let uiThemeKey = 'dhaaga-editorial';
     let knownOrderCodes = new Set(); let sharedAudioCtx = null;
     let deletedUndoStack = []; let deletedRedoStack = [];
 
@@ -1032,6 +1033,7 @@
     let customBgHex = localStorage.getItem('ahinoor_custom_bg_hex') || '#FDF2F4';
 
     const UNIFIED_THEMES = [
+      { id: 'dhaaga-rangrez', ui: 'dhaaga-editorial', name: '★ Dhaaga Rangrez Editorial (Featured)', tag: 'Linen, Ivory & Artisan Brass', bg: '#FAF7F2', bgDark: '#171311', primary: '#7A2E2E', primaryDark: '#2A1414', accent: '#B8863B', card: '#FFFFFF', text: '#1E1B18' },
       { id: 'velvet-rose', ui: 'classic-editorial', name: '1. Royal Maroon & Rose', tag: 'Signature Boutique', bg: '#FDF2F4', bgDark: '#1A0E12', primary: '#6A2338', primaryDark: '#2E1119', accent: '#9E7B3E', card: '#FFFFFF', text: '#242021' },
       { id: 'royal-gold', ui: 'royal-gold', name: '2. Champagne Gold & Ivory', tag: 'Luxury Bridal', bg: '#FDF8EC', bgDark: '#1B160C', primary: '#7A591C', primaryDark: '#3A280A', accent: '#C59B38', card: '#FFFDF7', text: '#2A2112' },
       { id: 'blush-peony', ui: 'rose-gold-chic', name: '3. Blush Peony & Plum', tag: 'Soft Feminine', bg: '#FCEEF2', bgDark: '#1E0E15', primary: '#8A2E52', primaryDark: '#3E1123', accent: '#C97B98', card: '#FFFFFF', text: '#2B1720' },
@@ -1656,28 +1658,53 @@
       };
     }
 
+    function normalizeDressTitleKey(t) {
+      return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function isDuplicateDressTitle(title) {
+      const targetKey = normalizeDressTitleKey(title);
+      if (!targetKey) return false;
+      const existingTitles = [
+        ...cloudDresses.map(d => d.title),
+        ...BASE_SUITS.map(s => s.title)
+      ];
+      return existingTitles.some(t => normalizeDressTitleKey(t) === targetKey);
+    }
+
     function renderBulkPreviewCards(items) {
       const sumEl = document.getElementById('bulk-parse-summary');
       const prevEl = document.getElementById('bulk-preview-list');
       const upBtn = document.getElementById('bulk-upload-btn');
 
-      if (sumEl) sumEl.textContent = `${items.length} dresses with photos ready.`;
+      const dupCount = items.filter(it => isDuplicateDressTitle(it.title)).length;
+      const uniqueCount = items.length - dupCount;
+
+      if (sumEl) {
+        sumEl.textContent = dupCount > 0
+          ? `${items.length} dresses parsed (${uniqueCount} new, ${dupCount} duplicates will be skipped automatically).`
+          : `${items.length} dresses with photos ready.`;
+      }
       if (upBtn) upBtn.disabled = items.length === 0;
 
       if (prevEl) {
-        prevEl.innerHTML = items.map((it, i) => `
-          <div class="p-2.5 rounded-2xl bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] flex items-center gap-2.5">
+        prevEl.innerHTML = items.map((it, i) => {
+          const isDup = isDuplicateDressTitle(it.title);
+          return `
+          <div class="p-2.5 rounded-2xl ${isDup ? 'bg-amber-50/90 dark:bg-amber-950/25 border-amber-400' : 'bg-[#F5F2EC] dark:bg-[#1A1215] border-[#DFD7C8] dark:border-[#3E2E33]'} border flex items-center gap-2.5">
             <img src="${it.image}" alt="${it.title}" class="w-12 h-16 rounded-xl object-cover shrink-0 bg-white border border-[#DFD7C8]" />
             <div class="min-w-0 flex-1 space-y-0.5">
               <div class="flex items-center justify-between gap-1">
                 <span class="font-bold text-brand-maroon dark:text-[#E5C687]">#${i + 1} • ${window.formatPKR(it.price)}</span>
-                <span class="px-1.5 py-0.5 rounded bg-white dark:bg-[#241A1E] text-[9px] font-bold uppercase">${it.category}</span>
+                ${isDup
+                  ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#242021] text-[9px] font-extrabold uppercase">⚠️ Duplicate</span>`
+                  : `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-[#241A1E] text-[9px] font-bold uppercase">${it.category}</span>`}
               </div>
               <p class="font-bold truncate">${it.title}</p>
-              <p class="text-[10px] text-brand-muted dark:text-[#B5A8A3] truncate">${it.fabric}</p>
+              <p class="text-[10px] text-brand-muted dark:text-[#B5A8A3] truncate">${isDup ? 'Already in catalog — skipped on upload' : it.fabric}</p>
             </div>
-          </div>
-        `).join('');
+          </div>`;
+        }).join('');
       }
     }
 
@@ -1736,9 +1763,20 @@
 
       const total = parsedBulkQueue.length;
       let uploadedCount = 0;
+      let skippedDupCount = 0;
+      const seenInBatch = new Set();
 
       for (let i = 0; i < total; i++) {
         const dressPayload = parsedBulkQueue[i];
+        const titleKey = normalizeDressTitleKey(dressPayload.title);
+        if (!titleKey || isDuplicateDressTitle(dressPayload.title) || seenInBatch.has(titleKey)) {
+          skippedDupCount++;
+          const pct = 60 + Math.round(((i + 1) / total) * 40);
+          setLoaderProgress(pct, `Skipped duplicate (${i + 1}/${total}): ${dressPayload.title}`);
+          continue;
+        }
+        seenInBatch.add(titleKey);
+
         const tempId = 'auto-' + Date.now() + '-' + i;
         cloudDresses.unshift({ id: tempId, cloudId: tempId, ...dressPayload });
         try {
@@ -1760,8 +1798,11 @@
       parsedBulkQueue = [];
       const fInp = document.getElementById('bulk-docx-file'); if (fInp) fInp.value = '';
       if (btn) { btn.disabled = true; btn.textContent = '🚀 Upload All Now'; }
-      setLoaderProgress(100, `Completed! ${uploadedCount} / ${total} dresses with photos uploaded 🎉`);
-      window.showToast(`${uploadedCount} dresses & photos uploaded! 🎉`);
+      const doneMsg = skippedDupCount > 0
+        ? `Completed! ${uploadedCount} new dresses uploaded (${skippedDupCount} duplicates skipped) 🎉`
+        : `Completed! ${uploadedCount} / ${total} dresses with photos uploaded 🎉`;
+      setLoaderProgress(100, doneMsg);
+      window.showToast(skippedDupCount > 0 ? `${uploadedCount} uploaded, ${skippedDupCount} duplicates skipped ✓` : `${uploadedCount} dresses & photos uploaded! 🎉`);
     };
 
     window.downloadSampleWordTemplate = function() {
