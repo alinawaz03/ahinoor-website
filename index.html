@@ -51,8 +51,8 @@
   </script>
   <style>
     body {
-      --bg-light: #FDF2F4; --bg-dark: #1A0E12;
-      --theme-primary: #6A2338; --theme-primary-dark: #2E1119; --theme-accent: #9E7B3E;
+      --bg-light: #FAF7F2; --bg-dark: #171311;
+      --theme-primary: #7A2E2E; --theme-primary-dark: #2A1414; --theme-accent: #B8863B;
       background-color: var(--bg-light); color: #242021;
       font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: clip; max-width: 100vw;
       transition: background-color 0.28s ease, color 0.24s ease;
@@ -68,6 +68,8 @@
     body[data-ui-theme="minimal-crisp"] .product-card, body[data-ui-theme="minimal-crisp"] #hero-showcase-card, body[data-ui-theme="minimal-crisp"] #review-card { border-radius: 14px !important; box-shadow: none !important; }
     body[data-ui-theme="festive-glamour"] #catalog-sale-ad-card, body[data-ui-theme="festive-glamour"] #spotlight-article-ad { border-color: #E5C687 !important; box-shadow: 0 12px 30px rgba(106, 35, 56, 0.18); }
     body[data-ui-theme="high-contrast"] p, body[data-ui-theme="high-contrast"] span, body[data-ui-theme="high-contrast"] h3 { font-weight: 600; }
+    body[data-ui-theme="dhaaga-editorial"] .product-card { border-radius: 16px !important; border-color: rgba(184, 134, 59, 0.35) !important; box-shadow: 0 6px 22px rgba(30, 27, 24, 0.06); }
+    body[data-ui-theme="dhaaga-editorial"] #hero-showcase-card, body[data-ui-theme="dhaaga-editorial"] #review-card { border-color: rgba(184, 134, 59, 0.42) !important; box-shadow: 0 10px 28px rgba(30, 27, 24, 0.08); }
 
     #theme-diagonal-sweep { position: fixed; top: -35%; right: -35%; width: 170vw; height: 170vh; z-index: 9999; pointer-events: none; opacity: 0; will-change: transform, opacity; transform: translate3d(28%, -28%, 0) rotate(-35deg) scale(1.15); }
     @keyframes diagonalTopRightToBottomLeft {
@@ -177,7 +179,7 @@
     button, a { touch-action: manipulation; }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-maroon selection:text-white  relative" data-ui-theme="classic-editorial">
+<body class="antialiased selection:bg-brand-maroon selection:text-white  relative" data-ui-theme="dhaaga-editorial">
 
   <div id="theme-diagonal-sweep" aria-hidden="true"></div>
   <div id="seasonal-bg-layer" aria-hidden="true"></div>
@@ -1043,6 +1045,7 @@
 
   <script>
     const BG_PALETTES = {
+      'dhaaga-rangrez': { light: '#FAF7F2', dark: '#171311', primary: '#7A2E2E', primaryDark: '#2A1414', accent: '#B8863B' },
       'velvet-rose': { light: '#FDF2F4', dark: '#1A0E12', primary: '#6A2338', primaryDark: '#2E1119', accent: '#9E7B3E' },
       'royal-gold': { light: '#FDF8EC', dark: '#1B160C', primary: '#7A591C', primaryDark: '#3A280A', accent: '#C59B38' },
       'emerald-garden': { light: '#EFFAF6', dark: '#0E1B17', primary: '#176B58', primaryDark: '#0B3A2F', accent: '#8FA98B' },
@@ -1120,8 +1123,8 @@
     window.SALE_EVENT = { name: '', type: 'percent', value: 0 };
     window.SPOTLIGHT_AD = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
     window.SEASON_MODE = 'auto';
-    window.BG_COLOR_KEY = 'velvet-rose';
-    window.UI_THEME_KEY = 'classic-editorial';
+    window.BG_COLOR_KEY = 'dhaaga-rangrez';
+    window.UI_THEME_KEY = 'dhaaga-editorial';
 
     const ADMIN_WHATSAPP_NUMBER = "923154124959";
     const ADMIN_WHATSAPP_WEBHOOK_URL = "";
@@ -2387,6 +2390,42 @@
       return `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 font-bold text-[10px] uppercase">Pending</span>`;
     }
 
+    window.reorderPastOrder = async function(orderCode) {
+      if (cloudOrders.length === 0) await loadOrdersOnly();
+      const target = cloudOrders.find(o => o.orderCode === orderCode);
+      if (!target || !Array.isArray(target.items) || target.items.length === 0) {
+        return window.showToast("Reorder ke liye items nahi mile.");
+      }
+
+      if (target.orderType === 'Custom Naap') {
+        window.closeHistoryModal();
+        if (target.customerName && document.getElementById('naap-name')) document.getElementById('naap-name').value = target.customerName;
+        if (target.phone && document.getElementById('naap-phone')) document.getElementById('naap-phone').value = target.phone;
+        if (target.address && document.getElementById('naap-address')) document.getElementById('naap-address').value = target.address;
+        document.getElementById('custom-naap')?.scrollIntoView({ behavior: 'smooth' });
+        window.showToast("Custom Naap details load ho gayin ✓");
+        return;
+      }
+
+      const rebuiltItems = target.items.map(it => {
+        const matchedProd = window.PRODUCTS.find(p => String(p.id) === String(it.id) || p.title === it.title);
+        const unitPrice = matchedProd ? window.getEffectivePrice(matchedProd.price, matchedProd) : Math.max(100, Number(it.price || 2650));
+        return {
+          id: matchedProd ? matchedProd.id : (it.id || Date.now()),
+          title: it.title,
+          image: matchedProd ? matchedProd.image : (it.image || '1000827972.jpg'),
+          size: it.size || 'Small (3-5 Yrs)',
+          price: unitPrice,
+          qty: Math.max(1, Number(it.qty || 1))
+        };
+      });
+
+      const total = rebuiltItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      window.closeHistoryModal();
+      openCheckoutModal(rebuiltItems, total, 'catalog');
+      window.showToast(`Reorder ready for #${orderCode} ✓`);
+    };
+
     window.renderLoggedInCustomerHistory = async function() {
       const resBox = document.getElementById('history-result'); const acc = window.getActiveCustomerSession(); if (!acc) return;
       resBox.innerHTML = `<p class="text-brand-muted">Loading order history...</p>`; await loadOrdersOnly();
@@ -2411,7 +2450,10 @@
           </div>
           <div class="space-y-1">${(o.items || []).map(it => `<div>• ${it.title} (${it.size || 'Custom'}) x${it.qty || 1}</div>`).join('')}</div>
           ${o.postexTrackingId ? `<p class="text-brand-teal dark:text-[#4ADE80] font-bold">PostEx Tracking ID: <span class="font-mono">${o.postexTrackingId}</span></p>` : ''}
-          ${(o.status === 'Pending' && !o.confirmed && !o.cancelLocked) ? `<button type="button" onclick="customerCancelOrderByCode('${o.orderCode}', false)" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-[11px]">❌ Cancel Order</button>` : ''}
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="reorderPastOrder('${o.orderCode}')" class="px-3 py-1.5 rounded-lg bg-[#176B58] hover:bg-[#115243] text-white font-bold text-[11px]">🔁 Reorder</button>
+            ${(o.status === 'Pending' && !o.confirmed && !o.cancelLocked) ? `<button type="button" onclick="customerCancelOrderByCode('${o.orderCode}', false)" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-[11px]">❌ Cancel Order</button>` : ''}
+          </div>
         </div>
       `).join('');
     };
