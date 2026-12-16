@@ -28,10 +28,35 @@
     try { if (localStorage.getItem('ahinoor_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
   </script>
   <style>
-    body { background-color: #F5F2EC; color: #242021; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
-    .dark body { background-color: #181215; color: #F3EFEA; }
+    :root {
+      --adm-bg: #FDF2F4;
+      --adm-bg-dark: #1A0E12;
+      --adm-primary: #6A2338;
+      --adm-primary-dark: #2E1119;
+      --adm-accent: #9E7B3E;
+      --adm-card: #FFFFFF;
+      --adm-card-dark: #241A1E;
+      --adm-border: #DFD7C8;
+    }
+    body {
+      background-color: var(--adm-bg);
+      color: #242021;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.25s ease;
+    }
+    .dark body { background-color: var(--adm-bg-dark); color: #F3EFEA; }
+    header.bg-brand-maroon { background: linear-gradient(135deg, var(--adm-primary), var(--adm-primary-dark)) !important; }
+    .bg-brand-maroon { background-color: var(--adm-primary) !important; }
+    .text-brand-maroon { color: var(--adm-primary) !important; }
+    .border-brand-maroon { border-color: var(--adm-primary) !important; }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
     button, a, select, input { touch-action: manipulation; }
+    #admin-anim-preview-stage { position: relative; overflow: hidden; }
+    @keyframes prevFloatUp { 0% { transform: translateY(110%) scale(0.7); opacity: 0; } 25% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { transform: translateY(-20%) scale(1.15); opacity: 0; } }
+    @keyframes prevTwinkle { 0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.2; } 50% { transform: scale(1.35) rotate(180deg); opacity: 1; } }
+    @keyframes prevWave { 0% { transform: translateX(-35%) skewX(-18deg); opacity: 0.3; } 50% { opacity: 0.85; } 100% { transform: translateX(135%) skewX(-18deg); opacity: 0.3; } }
+    @keyframes prevPetal { 0% { transform: translate(0, -15%) rotate(0deg); opacity: 0; } 20% { opacity: 0.95; } 100% { transform: translate(28px, 125%) rotate(300deg); opacity: 0; } }
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -176,95 +201,45 @@
     </section>
 
     <section id="admin-ad-view" class="hidden space-y-6">
-      <div class="bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-5">
+      <div class="bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-editorial text-xl sm:text-2xl font-bold">🎨 Background Colours &amp; Storefront Themes</h2>
-            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">7 background colours aur 7 UI themes mein se jo marzi apply karein.</p>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold">🎨 All-in-One Visual Theme Gallery (Live Preview + Instant Apply)</h2>
+            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Har theme ka live visual preview card dekhein — kisi par bhi click karein, woh foran <strong>Admin Panel</strong> aur <strong>Storefront</strong> dono par apply ho jayega!</p>
           </div>
-          <span id="visual-theme-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">Velvet Rose • Classic Editorial</span>
+          <span id="visual-theme-status" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687] border border-[#DFD7C8] dark:border-[#3E2E33]">Active: Royal Maroon &amp; Rose</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1.5">Background Colour (18 Palettes)</label>
-            <select id="admin-bg-color-select" onchange="saveVisualThemeSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
-              <option value="velvet-rose">1. Velvet Rose Mist (#FDF2F4)</option>
-              <option value="royal-gold">2. Royal Champagne Gold (#FDF8EC)</option>
-              <option value="emerald-garden">3. Emerald Garden (#EFFAF6)</option>
-              <option value="lavender-silk">4. Lavender Silk (#F6F3FD)</option>
-              <option value="peach-blossom">5. Peach Blossom (#FFF4EE)</option>
-              <option value="ice-frost">6. Ice Frost Blue (#F0F8FF)</option>
-              <option value="ivory-sand">7. Classic Ivory Sand (#F8F5EE)</option>
-              <option value="blush-peony">8. Blush Peony Pink (#FCEEF2)</option>
-              <option value="sage-mist">9. Sage Olive Mist (#F1F6F1)</option>
-              <option value="plum-velvet">10. Soft Plum Tint (#F5EFF8)</option>
-              <option value="amber-honey">11. Warm Honey Cream (#FDF6E7)</option>
-              <option value="mint-breeze">12. Fresh Mint Breeze (#ECF9F5)</option>
-              <option value="terracotta-clay">13. Soft Terracotta Clay (#FDF1EC)</option>
-              <option value="sky-azure">14. Powder Sky Blue (#EEF6FC)</option>
-              <option value="pearl-alabaster">15. Pure Pearl Alabaster (#FAF9F6)</option>
-              <option value="lilac-bloom">16. Lilac Bloom (#F4EFFC)</option>
-              <option value="espresso-latte">17. Warm Espresso Latte (#F6F1EC)</option>
-              <option value="custom">18. Custom Colour (Pick Below)</option>
-            </select>
-          </div>
+        <!-- Visual Theme Preview Grid (Rendered by JS with Miniature Storefront Mockups) -->
+        <div id="admin-visual-theme-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
 
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1.5">Storefront UI Theme (12 Styles)</label>
-            <select id="admin-ui-theme-select" onchange="saveVisualThemeSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
-              <option value="classic-editorial">1. Classic Editorial (Maroon &amp; Gold)</option>
-              <option value="royal-gold">2. Royal Gold Frame</option>
-              <option value="soft-pastel">3. Soft Pastel Boutique</option>
-              <option value="bold-couture">4. Bold Maroon Couture</option>
-              <option value="minimal-crisp">5. Minimalist Crisp Gallery</option>
-              <option value="festive-glamour">6. Festive Glamour</option>
-              <option value="high-contrast">7. High-Contrast Comfort</option>
-              <option value="plum-luxury">8. Royal Plum &amp; Lavender</option>
-              <option value="emerald-heritage">9. Emerald &amp; Ivory Heritage</option>
-              <option value="rose-gold-chic">10. Rose Gold &amp; Blush Chic</option>
-              <option value="espresso-autumn">11. Espresso &amp; Mustard Warmth</option>
-              <option value="midnight-velvet">12. Midnight Ink &amp; Champagne</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1.5">Custom Color Picker (Any Shade)</label>
-            <div class="flex items-center gap-2">
-              <input type="color" id="admin-custom-bg-hex" value="#FDF2F4" onchange="applyCustomHexColor(this.value)" class="h-10 w-14 rounded-xl border border-[#DFD7C8] cursor-pointer bg-transparent" />
-              <input type="text" id="admin-custom-bg-text" value="#FDF2F4" onchange="applyCustomHexColor(this.value)" placeholder="#FDF2F4" class="flex-1 px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-mono uppercase" />
+        <!-- Custom Color Picker Bar -->
+        <div class="p-3.5 rounded-2xl bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">🖌️</span>
+            <div>
+              <p class="text-xs font-bold">Apni Marzi Ka Custom Background Shade Banayein</p>
+              <p class="text-[10px] text-brand-muted dark:text-[#B5A8A3]">Koi bhi hex colour chunein — Admin aur Website dono ka background foran badal jayega.</p>
             </div>
           </div>
-        </div>
-
-        <div class="pt-1">
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#B5A8A3] mb-2">1-Click Quick Color Presets (Click to Preview &amp; Apply):</span>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="quickPickTheme('velvet-rose','classic-editorial','#FDF2F4')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#DFD7C8] bg-[#FDF2F4] text-[#6A2338] hover:scale-105 transition">🌸 Maroon + Rose</button>
-            <button type="button" onclick="quickPickTheme('royal-gold','royal-gold','#FDF8EC')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#DFD7C8] bg-[#FDF8EC] text-[#7A591C] hover:scale-105 transition">👑 Royal Gold + Ivory</button>
-            <button type="button" onclick="quickPickTheme('blush-peony','rose-gold-chic','#FCEEF2')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#DFD7C8] bg-[#FCEEF2] text-[#8A2E52] hover:scale-105 transition">🌷 Blush Pink + Plum</button>
-            <button type="button" onclick="quickPickTheme('sage-mist','emerald-heritage','#F1F6F1')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#DFD7C8] bg-[#F1F6F1] text-[#176B58] hover:scale-105 transition">🌿 Sage Olive + Emerald</button>
-            <button type="button" onclick="quickPickTheme('plum-velvet','plum-luxury','#F5EFF8')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#DFD7C8] bg-[#F5EFF8] text-[#582660] hover:scale-105 transition">🍇 Royal Plum + Lavender</button>
-            <button type="button" onclick="quickPickTheme('espresso-latte','espresso-autumn','#F6F1EC')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#DFD7C8] bg-[#F6F1EC] text-[#4E3024] hover:scale-105 transition">🤎 Espresso + Honey</button>
-            <button type="button" onclick="quickPickTheme('ice-frost','minimal-crisp','#F0F8FF')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#DFD7C8] bg-[#F0F8FF] text-[#1E4E79] hover:scale-105 transition">❄️ Ice Blue + Crisp</button>
-            <button type="button" onclick="quickPickTheme('peach-blossom','festive-glamour','#FFF4EE')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-[#DFD7C8] bg-[#FFF4EE] text-[#9A3B26] hover:scale-105 transition">🍑 Peach + Terracotta</button>
+          <div class="flex items-center gap-2">
+            <input type="color" id="admin-custom-bg-hex" value="#FDF2F4" onchange="applyCustomHexColor(this.value)" class="h-10 w-14 rounded-xl border border-[#DFD7C8] cursor-pointer bg-transparent" />
+            <input type="text" id="admin-custom-bg-text" value="#FDF2F4" onchange="applyCustomHexColor(this.value)" placeholder="#FDF2F4" class="w-28 px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#241A1E] text-xs font-mono uppercase" />
           </div>
         </div>
       </div>
 
-      <div class="bg-white dark:bg-[#241A1E] p-5 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
+      <!-- 5 Heavy Boutique Background Animations (Replacing old Winter/Summer seasonal animation) -->
+      <div class="bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-editorial text-xl font-bold">Seasonal Website Background Animation</h2>
-            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Auto mode mein Winter (Nov–Feb) aur Summer (Mar–Oct) khud chalta hai, ya manual chunein.</p>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold">✨ Heavy Luxury Background Animations (Har Theme Mein Visible)</h2>
+            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Purani winter/summer animation hata kar 5 heavy multi-glow animations di gayi hain jo har light aur dark theme mein chamakti hain.</p>
           </div>
-          <span id="season-status-pill" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">Mode: Auto</span>
+          <span id="season-status-pill" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687] border border-[#DFD7C8] dark:border-[#3E2E33]">Animation: Royal Gold Dust</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <button type="button" onclick="setSeasonThemeMode('auto')" class="px-4 py-2 rounded-xl bg-brand-maroon text-white text-xs font-bold">🌍 Auto</button>
-          <button type="button" onclick="setSeasonThemeMode('winter')" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">❄️ Winter</button>
-          <button type="button" onclick="setSeasonThemeMode('summer')" class="px-4 py-2 rounded-xl bg-amber-500 text-brand-maroonDark text-xs font-bold">☀️ Summer</button>
-        </div>
+
+        <div id="admin-animation-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
       <div class="bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-4">
@@ -1056,9 +1031,44 @@
 
     let customBgHex = localStorage.getItem('ahinoor_custom_bg_hex') || '#FDF2F4';
 
+    const UNIFIED_THEMES = [
+      { id: 'velvet-rose', ui: 'classic-editorial', name: '1. Royal Maroon & Rose', tag: 'Signature Boutique', bg: '#FDF2F4', bgDark: '#1A0E12', primary: '#6A2338', primaryDark: '#2E1119', accent: '#9E7B3E', card: '#FFFFFF', text: '#242021' },
+      { id: 'royal-gold', ui: 'royal-gold', name: '2. Champagne Gold & Ivory', tag: 'Luxury Bridal', bg: '#FDF8EC', bgDark: '#1B160C', primary: '#7A591C', primaryDark: '#3A280A', accent: '#C59B38', card: '#FFFDF7', text: '#2A2112' },
+      { id: 'blush-peony', ui: 'rose-gold-chic', name: '3. Blush Peony & Plum', tag: 'Soft Feminine', bg: '#FCEEF2', bgDark: '#1E0E15', primary: '#8A2E52', primaryDark: '#3E1123', accent: '#C97B98', card: '#FFFFFF', text: '#2B1720' },
+      { id: 'sage-mist', ui: 'emerald-heritage', name: '4. Sage Olive & Emerald', tag: 'Botanical Lawn', bg: '#EFFAF6', bgDark: '#0E1B17', primary: '#176B58', primaryDark: '#0B3A2F', accent: '#8FA98B', card: '#FFFFFF', text: '#162923' },
+      { id: 'plum-velvet', ui: 'plum-luxury', name: '5. Royal Plum & Lavender', tag: 'Winter Velvet', bg: '#F5EFF8', bgDark: '#190E1E', primary: '#582660', primaryDark: '#2B1030', accent: '#9D65B5', card: '#FCF9FE', text: '#231428' },
+      { id: 'espresso-latte', ui: 'espresso-autumn', name: '6. Espresso & Mustard Honey', tag: 'Warm Heritage', bg: '#F6F1EC', bgDark: '#19130F', primary: '#4E3024', primaryDark: '#27160F', accent: '#C28B2C', card: '#FFFDFB', text: '#261812' },
+      { id: 'peach-blossom', ui: 'festive-glamour', name: '7. Peach Blossom & Terracotta', tag: 'Festive Glow', bg: '#FFF4EE', bgDark: '#1E120D', primary: '#9A3B26', primaryDark: '#47180E', accent: '#D97B54', card: '#FFFFFF', text: '#2B1610' },
+      { id: 'ice-frost', ui: 'minimal-crisp', name: '8. Powder Sky & Navy Ink', tag: 'Crisp Gallery', bg: '#F0F8FF', bgDark: '#0D1720', primary: '#1E4E79', primaryDark: '#0E2840', accent: '#5A9BD5', card: '#FFFFFF', text: '#132638' },
+      { id: 'amber-honey', ui: 'royal-gold', name: '9. Saffron Amber & Maroon', tag: 'Shadi & Eid Edit', bg: '#FDF6E7', bgDark: '#1E170A', primary: '#7B1E32', primaryDark: '#3A0C16', accent: '#D49A2A', card: '#FFFDF9', text: '#291D10' },
+      { id: 'mint-breeze', ui: 'soft-pastel', name: '10. Fresh Mint & Teal', tag: 'Summer Breeze', bg: '#ECF9F5', bgDark: '#0C1C17', primary: '#115E59', primaryDark: '#073330', accent: '#34D399', card: '#FFFFFF', text: '#112A27' },
+      { id: 'lilac-bloom', ui: 'soft-pastel', name: '11. Lilac Bloom & Violet', tag: 'Girls Pret Special', bg: '#F4EFFC', bgDark: '#171122', primary: '#5B21B6', primaryDark: '#2E1065', accent: '#A78BFA', card: '#FFFFFF', text: '#1E1533' },
+      { id: 'pearl-alabaster', ui: 'high-contrast', name: '12. Pure Pearl & Charcoal', tag: 'Ultra Clean', bg: '#FAF9F6', bgDark: '#161412', primary: '#242021', primaryDark: '#110F10', accent: '#9E7B3E', card: '#FFFFFF', text: '#181516' }
+    ];
+
+    const HEAVY_ANIMATIONS = [
+      { id: 'gold-shimmer', name: '1. Royal Gold Dust & Bokeh', desc: 'Sunehri chamakte particles aur floating luxury orbs — har theme mein royal look deta hai.', previewBg: 'linear-gradient(135deg,#2E1119,#6A2338)', dotColor: '#FDE68A', animCss: 'prevFloatUp 3.2s infinite ease-in-out' },
+      { id: 'rose-petals', name: '2. Velvet Rose Petals & Sparkle', desc: 'Gulab ki pattiyan aur silk shimmer jo light aur dark dono backgrounds par khubsurat dikhti hain.', previewBg: 'linear-gradient(135deg,#4A152B,#9D3B63)', dotColor: '#FBCFE8', animCss: 'prevPetal 3.6s infinite linear' },
+      { id: 'emerald-fireflies', name: '3. Emerald & Champagne Fireflies', desc: 'Chamakti hui jugnu lights aur jewel glow jo har color combination ko zinda kar deti hain.', previewBg: 'linear-gradient(135deg,#0B3A2F,#176B58)', dotColor: '#6EE7B7', animCss: 'prevFloatUp 2.8s infinite ease-in-out' },
+      { id: 'aurora-silk', name: '4. Silk Ribbon & Aurora Waves', desc: 'Lehraati hui chamakdar silk waves aur soft glow jo poori screen par luxury feel deti hain.', previewBg: 'linear-gradient(135deg,#1E1B4B,#582660)', dotColor: '#E9D5FF', animCss: 'prevWave 3.4s infinite ease-in-out' },
+      { id: 'diamond-glitter', name: '5. Diamond Starlight Glitter', desc: 'Heere jaise chamakte stars aur shooting sparkles jo har dress card ke peeche nazar aate hain.', previewBg: 'linear-gradient(135deg,#1F2937,#4B5563)', dotColor: '#FFFFFF', animCss: 'prevTwinkle 2.2s infinite ease-in-out' },
+      { id: 'none', name: '6. Off (Static Clean)', desc: 'Bina kisi background animation ke bilkul saada aur fast mode.', previewBg: 'linear-gradient(135deg,#E5E7EB,#D1D5DB)', dotColor: '#6B7280', animCss: 'none' }
+    ];
+
+    function applyThemeToAdminPanel() {
+      const th = UNIFIED_THEMES.find(t => t.id === bgColorKey) || UNIFIED_THEMES[0];
+      const bgLight = (bgColorKey === 'custom' && /^#[0-9A-Fa-f]{6}$/.test(customBgHex)) ? customBgHex : th.bg;
+      document.documentElement.style.setProperty('--adm-bg', bgLight);
+      document.documentElement.style.setProperty('--adm-bg-dark', th.bgDark);
+      document.documentElement.style.setProperty('--adm-primary', th.primary);
+      document.documentElement.style.setProperty('--adm-primary-dark', th.primaryDark);
+      document.documentElement.style.setProperty('--adm-accent', th.accent);
+    }
+
     function persistCatalogConfigFast(toastMsg) {
       saveLocalCatalogConfig();
       try { localStorage.setItem('ahinoor_custom_bg_hex', customBgHex); } catch (_) {}
+      applyThemeToAdminPanel();
       renderAdAndSeasonTab(); renderSuitControls(); renderManageDresses();
       if (toastMsg) window.showToast(toastMsg);
       setDoc(doc(db, "settings", "catalog_config"), {
@@ -1066,10 +1076,13 @@
       }).catch(() => {});
     }
 
-    window.saveVisualThemeSettings = function() {
-      bgColorKey = document.getElementById('admin-bg-color-select')?.value || 'velvet-rose';
-      uiThemeKey = document.getElementById('admin-ui-theme-select')?.value || 'classic-editorial';
-      persistCatalogConfigFast("Storefront background & theme updated ✓");
+    window.selectUnifiedThemeCard = function(themeId) {
+      const th = UNIFIED_THEMES.find(t => t.id === themeId);
+      if (!th) return;
+      bgColorKey = th.id;
+      uiThemeKey = th.ui;
+      customBgHex = th.bg;
+      persistCatalogConfigFast(`Theme Applied: ${th.name} (Admin + Storefront) ✓`);
     };
 
     window.applyCustomHexColor = function(hexVal) {
@@ -1077,20 +1090,81 @@
       if (!/^#[0-9A-Fa-f]{6}$/.test(clean)) return;
       customBgHex = clean.toUpperCase();
       bgColorKey = 'custom';
-      const sel = document.getElementById('admin-bg-color-select'); if (sel) sel.value = 'custom';
       const cInp = document.getElementById('admin-custom-bg-hex'); if (cInp) cInp.value = customBgHex;
       const tInp = document.getElementById('admin-custom-bg-text'); if (tInp) tInp.value = customBgHex;
-      persistCatalogConfigFast(`Custom background color ${customBgHex} applied ✓`);
+      persistCatalogConfigFast(`Custom Shade ${customBgHex} Applied ✓`);
     };
 
-    window.quickPickTheme = function(bgKey, themeKey, hexPreview) {
-      bgColorKey = bgKey;
-      uiThemeKey = themeKey;
-      if (hexPreview) customBgHex = hexPreview;
-      persistCatalogConfigFast(`Applied ${bgKey} + ${themeKey} ✓`);
+    window.setSeasonThemeMode = function(mode) {
+      seasonMode = mode;
+      const found = HEAVY_ANIMATIONS.find(a => a.id === mode);
+      persistCatalogConfigFast(`Animation: ${found ? found.name : mode} ✓`);
     };
 
-    window.setSeasonThemeMode = function(mode) { seasonMode = mode; persistCatalogConfigFast(`Season background: ${mode.toUpperCase()}`); };
+    function renderVisualThemeAndAnimGrids() {
+      const grid = document.getElementById('admin-visual-theme-grid');
+      if (grid) {
+        grid.innerHTML = UNIFIED_THEMES.map(th => {
+          const isActive = bgColorKey === th.id;
+          return `<button type="button" onclick="selectUnifiedThemeCard('${th.id}')" class="text-left rounded-2xl border-2 p-3 transition-all hover:scale-[1.02] ${isActive ? 'border-brand-maroon ring-2 ring-amber-400 shadow-lg' : 'border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-gold'}" style="background:${th.bg}; color:${th.text};">
+            <!-- Miniature Storefront Visual Mockup -->
+            <div class="rounded-xl overflow-hidden border border-black/10 shadow-2xs mb-2.5" style="background:${th.bg};">
+              <div class="px-2.5 py-1.5 flex items-center justify-between text-white text-[9px] font-bold" style="background:linear-gradient(135deg, ${th.primary}, ${th.primaryDark});">
+                <span>AHINOOR</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[8px]" style="background:${th.accent};">LIVE</span>
+              </div>
+              <div class="p-2 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9px] font-extrabold" style="color:${th.primary};">Stitched &amp; Embroidered</span>
+                  <span class="text-[8px] font-bold px-1.5 py-0.5 rounded-full text-white" style="background:${th.primary};">Order</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="rounded-lg p-1 border border-black/10" style="background:${th.card};">
+                    <div class="h-7 rounded" style="background:linear-gradient(135deg, ${th.primary}33, ${th.accent}44);"></div>
+                    <div class="h-1.5 w-3/4 rounded mt-1" style="background:${th.primary};"></div>
+                  </div>
+                  <div class="rounded-lg p-1 border border-black/10" style="background:${th.card};">
+                    <div class="h-7 rounded" style="background:linear-gradient(135deg, ${th.accent}44, ${th.primary}33);"></div>
+                    <div class="h-1.5 w-2/3 rounded mt-1" style="background:${th.accent};"></div>
+                  </div>
+                  <div class="rounded-lg p-1 border border-black/10" style="background:${th.card};">
+                    <div class="h-7 rounded" style="background:linear-gradient(135deg, ${th.primary}44, ${th.primaryDark}33);"></div>
+                    <div class="h-1.5 w-4/5 rounded mt-1" style="background:${th.primaryDark};"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <div class="min-w-0">
+                <p class="font-bold text-xs truncate">${th.name}</p>
+                <p class="text-[10px] opacity-75 truncate">${th.tag}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-black/10'}">${isActive ? '✓ Active' : 'Apply'}</span>
+            </div>
+          </button>`;
+        }).join('');
+      }
+
+      const animGrid = document.getElementById('admin-animation-cards-grid');
+      if (animGrid) {
+        const activeAnim = HEAVY_ANIMATIONS.some(a => a.id === seasonMode) ? seasonMode : 'gold-shimmer';
+        animGrid.innerHTML = HEAVY_ANIMATIONS.map(an => {
+          const isSel = activeAnim === an.id;
+          return `<button type="button" onclick="setSeasonThemeMode('${an.id}')" class="text-left rounded-2xl border-2 p-3.5 transition-all hover:scale-[1.01] ${isSel ? 'border-brand-maroon ring-2 ring-amber-400 bg-[#FAF7F2] dark:bg-[#1A1215] shadow-md' : 'border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC]/60 dark:bg-[#1A1215]/60'}">
+            <div id="admin-anim-preview-stage" class="h-16 rounded-xl mb-2.5 flex items-center justify-center relative" style="background:${an.previewBg};">
+              ${an.id !== 'none' ? `
+                <span style="position:absolute;left:18%;top:35%;width:9px;height:9px;border-radius:9999px;background:${an.dotColor};box-shadow:0 0 12px ${an.dotColor};animation:${an.animCss};"></span>
+                <span style="position:absolute;left:48%;top:50%;width:12px;height:12px;border-radius:9999px;background:${an.dotColor};box-shadow:0 0 16px ${an.dotColor};animation:${an.animCss};animation-delay:0.6s;"></span>
+                <span style="position:absolute;left:76%;top:30%;width:8px;height:8px;border-radius:9999px;background:${an.dotColor};box-shadow:0 0 12px ${an.dotColor};animation:${an.animCss};animation-delay:1.1s;"></span>
+              ` : ''}
+              <span class="relative z-10 px-2.5 py-1 rounded-full bg-black/45 text-white text-[10px] font-bold backdrop-blur-xs">${isSel ? '✓ Active on Store' : 'Click to Activate'}</span>
+            </div>
+            <p class="font-bold text-xs text-brand-charcoal dark:text-[#F3EFEA]">${an.name}</p>
+            <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-snug">${an.desc}</p>
+          </button>`;
+        }).join('');
+      }
+    }
 
     window.prefillSpotlightFromSuit = function(suitKey) {
       if (!suitKey) return;
@@ -1126,12 +1200,15 @@
     };
 
     function renderAdAndSeasonTab() {
-      const bgSel = document.getElementById('admin-bg-color-select'); if (bgSel) bgSel.value = bgColorKey || 'velvet-rose';
-      const uiSel = document.getElementById('admin-ui-theme-select'); if (uiSel) uiSel.value = uiThemeKey || 'classic-editorial';
+      applyThemeToAdminPanel();
+      renderVisualThemeAndAnimGrids();
+      const th = UNIFIED_THEMES.find(t => t.id === bgColorKey);
       const vtStatus = document.getElementById('visual-theme-status');
-      if (vtStatus) vtStatus.textContent = `${bgColorKey} • ${uiThemeKey}`;
+      if (vtStatus) vtStatus.textContent = th ? `Active: ${th.name}` : `Active: Custom (${customBgHex})`;
 
-      const seasonPill = document.getElementById('season-status-pill'); if (seasonPill) seasonPill.textContent = `Active Mode: ${String(seasonMode || 'auto').toUpperCase()}`;
+      const an = HEAVY_ANIMATIONS.find(a => a.id === seasonMode) || HEAVY_ANIMATIONS[0];
+      const seasonPill = document.getElementById('season-status-pill');
+      if (seasonPill) seasonPill.textContent = `Animation: ${an.name.replace(/^\d+\.\s*/, '')}`;
       const adStatus = document.getElementById('spotlight-ad-status'); if (adStatus) adStatus.textContent = (spotlightAd && spotlightAd.active) ? `LIVE: ${spotlightAd.title}` : 'No Active Ad';
 
       const sel = document.getElementById('ad-article-select');
@@ -1760,7 +1837,7 @@
     };
 
     async function syncCatalogConfigFromCloud() {
-      loadLocalCatalogConfig();
+      loadLocalCatalogConfig(); applyThemeToAdminPanel();
       try { const snap = await getDocs(query(collection(db, "dresses"), orderBy("createdAt", "desc"))); cloudDresses = snap.docs.map(d => ({ id: d.id, cloudId: d.id, ...d.data() })); } catch (e) {}
       try {
         const discDoc = await getDoc(doc(db, "settings", "catalog_config"));
