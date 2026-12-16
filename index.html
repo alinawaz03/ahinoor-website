@@ -52,11 +52,15 @@
   <style>
     body {
       --bg-light: #FDF2F4; --bg-dark: #1A0E12;
+      --theme-primary: #6A2338; --theme-primary-dark: #2E1119; --theme-accent: #9E7B3E;
       background-color: var(--bg-light); color: #242021;
       font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: clip; max-width: 100vw;
       transition: background-color 0.28s ease, color 0.24s ease;
     }
     .dark body, body.dark-mode { background-color: var(--bg-dark) !important; color: #F3EFEA !important; }
+    .bg-brand-maroon { background-color: var(--theme-primary) !important; }
+    .text-brand-maroon { color: var(--theme-primary) !important; }
+    .border-brand-maroon { border-color: var(--theme-primary) !important; }
 
     body[data-ui-theme="royal-gold"] .product-card, body[data-ui-theme="royal-gold"] #hero-showcase-card { border-color: rgba(182, 141, 64, 0.55) !important; box-shadow: 0 10px 28px rgba(158, 123, 62, 0.14); }
     body[data-ui-theme="soft-pastel"] .product-card, body[data-ui-theme="soft-pastel"] #hero-showcase-card, body[data-ui-theme="soft-pastel"] #review-card { border-radius: 30px !important; box-shadow: 0 8px 24px rgba(106, 35, 56, 0.06); }
@@ -88,11 +92,60 @@
     .btn-sheen::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent); transform: skewX(-20deg); transition: left 0.55s ease; }
     .btn-sheen:hover::after { left: 140%; }
 
-    #seasonal-bg-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-    @keyframes winterSnowFall { 0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; } 15% { opacity: 0.65; } 85% { opacity: 0.65; } 100% { transform: translate3d(24px, 108vh, 0) rotate(360deg); opacity: 0; } }
-    @keyframes summerPetalDrift { 0% { transform: translate3d(-12px, -10vh, 0) rotate(0deg) scale(0.9); opacity: 0; } 20% { opacity: 0.55; } 80% { opacity: 0.55; } 100% { transform: translate3d(36px, 108vh, 0) rotate(240deg) scale(1.1); opacity: 0; } }
-    .season-particle-winter { position: absolute; top: -5%; border-radius: 9999px; background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(191,219,254,0.4) 70%, transparent 100%); animation: winterSnowFall linear infinite; }
-    .season-particle-summer { position: absolute; top: -5%; border-radius: 60% 40% 60% 40%; background: radial-gradient(circle, rgba(253,230,138,0.8) 0%, rgba(244,114,182,0.3) 70%, transparent 100%); animation: summerPetalDrift linear infinite; }
+    #seasonal-bg-layer { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+    @keyframes luxuryFloatUp {
+      0% { transform: translate3d(0, 106vh, 0) scale(0.75) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.92; }
+      85% { opacity: 0.88; }
+      100% { transform: translate3d(38px, -12vh, 0) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+    @keyframes luxuryPetalGlide {
+      0% { transform: translate3d(-25px, -10vh, 0) rotate(0deg) scale(0.85); opacity: 0; }
+      18% { opacity: 0.92; }
+      50% { transform: translate3d(35px, 48vh, 0) rotate(180deg) scale(1.1); }
+      85% { opacity: 0.88; }
+      100% { transform: translate3d(-15px, 108vh, 0) rotate(360deg) scale(0.95); opacity: 0; }
+    }
+    @keyframes luxuryAuroraSweep {
+      0% { transform: translate3d(-35%, -10%, 0) rotate(-18deg) scale(1); opacity: 0.28; }
+      50% { transform: translate3d(25%, 8%, 0) rotate(-12deg) scale(1.18); opacity: 0.62; }
+      100% { transform: translate3d(-35%, -10%, 0) rotate(-18deg) scale(1); opacity: 0.28; }
+    }
+    @keyframes luxuryStarPulse {
+      0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.22; }
+      50% { transform: scale(1.45) rotate(180deg); opacity: 1; }
+    }
+    .anim-gold-orb {
+      position: absolute; border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #FFFBEB 0%, #F59E0B 45%, #B45309 80%, transparent 100%);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.75), 0 0 34px rgba(180, 83, 9, 0.45);
+      animation: luxuryFloatUp linear infinite;
+    }
+    .anim-rose-petal {
+      position: absolute; border-radius: 70% 30% 70% 30%;
+      background: linear-gradient(135deg, #FB7185 0%, #BE123C 65%, #881337 100%);
+      box-shadow: 0 0 14px rgba(225, 29, 72, 0.6), inset 0 0 6px rgba(255, 228, 230, 0.7);
+      animation: luxuryPetalGlide ease-in-out infinite;
+    }
+    .anim-emerald-firefly {
+      position: absolute; border-radius: 9999px;
+      background: radial-gradient(circle, #ECFDF5 0%, #10B981 50%, #047857 85%, transparent 100%);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.85), 0 0 32px rgba(245, 158, 11, 0.55);
+      animation: luxuryFloatUp ease-in-out infinite;
+    }
+    .anim-aurora-ribbon {
+      position: absolute; width: 130vw; height: 240px; border-radius: 9999px;
+      filter: blur(36px);
+      background: linear-gradient(90deg, rgba(168,85,247,0.35), rgba(236,72,153,0.42), rgba(245,158,11,0.35), rgba(16,185,129,0.35));
+      animation: luxuryAuroraSweep ease-in-out infinite;
+    }
+    .anim-diamond-star {
+      position: absolute;
+      clip-path: polygon(50% 0%, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0% 50%, 37% 37%);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDE68A 50%, #C084FC 100%);
+      filter: drop-shadow(0 0 8px rgba(217, 119, 6, 0.85)) drop-shadow(0 0 14px rgba(147, 51, 234, 0.65));
+      animation: luxuryStarPulse ease-in-out infinite;
+    }
     @media (prefers-reduced-motion: reduce) { #seasonal-bg-layer, #theme-diagonal-sweep { animation: none !important; } }
 
     .v10-desktop-pill { background: rgba(46, 17, 25, 0.88); backdrop-filter: blur(14px); border: 1px solid rgba(229, 198, 135, 0.28); box-shadow: 0 8px 24px rgba(24, 10, 15, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
@@ -990,23 +1043,23 @@
 
   <script>
     const BG_PALETTES = {
-      'velvet-rose': { light: '#FDF2F4', dark: '#1A0E12' },
-      'royal-gold': { light: '#FDF8EC', dark: '#1B160C' },
-      'emerald-garden': { light: '#EFFAF6', dark: '#0E1B17' },
-      'lavender-silk': { light: '#F6F3FD', dark: '#15111E' },
-      'peach-blossom': { light: '#FFF4EE', dark: '#1E120D' },
-      'ice-frost': { light: '#F0F8FF', dark: '#0D1720' },
-      'ivory-sand': { light: '#F8F5EE', dark: '#181410' },
-      'blush-peony': { light: '#FCEEF2', dark: '#1E0E15' },
-      'sage-mist': { light: '#F1F6F1', dark: '#101A12' },
-      'plum-velvet': { light: '#F5EFF8', dark: '#190E1E' },
-      'amber-honey': { light: '#FDF6E7', dark: '#1E170A' },
-      'mint-breeze': { light: '#ECF9F5', dark: '#0C1C17' },
-      'terracotta-clay': { light: '#FDF1EC', dark: '#1F110C' },
-      'sky-azure': { light: '#EEF6FC', dark: '#0D1822' },
-      'pearl-alabaster': { light: '#FAF9F6', dark: '#161412' },
-      'lilac-bloom': { light: '#F4EFFC', dark: '#171122' },
-      'espresso-latte': { light: '#F6F1EC', dark: '#19130F' }
+      'velvet-rose': { light: '#FDF2F4', dark: '#1A0E12', primary: '#6A2338', primaryDark: '#2E1119', accent: '#9E7B3E' },
+      'royal-gold': { light: '#FDF8EC', dark: '#1B160C', primary: '#7A591C', primaryDark: '#3A280A', accent: '#C59B38' },
+      'emerald-garden': { light: '#EFFAF6', dark: '#0E1B17', primary: '#176B58', primaryDark: '#0B3A2F', accent: '#8FA98B' },
+      'lavender-silk': { light: '#F6F3FD', dark: '#15111E', primary: '#582660', primaryDark: '#2B1030', accent: '#9D65B5' },
+      'peach-blossom': { light: '#FFF4EE', dark: '#1E120D', primary: '#9A3B26', primaryDark: '#47180E', accent: '#D97B54' },
+      'ice-frost': { light: '#F0F8FF', dark: '#0D1720', primary: '#1E4E79', primaryDark: '#0E2840', accent: '#5A9BD5' },
+      'ivory-sand': { light: '#F8F5EE', dark: '#181410', primary: '#6A2338', primaryDark: '#2E1119', accent: '#9E7B3E' },
+      'blush-peony': { light: '#FCEEF2', dark: '#1E0E15', primary: '#8A2E52', primaryDark: '#3E1123', accent: '#C97B98' },
+      'sage-mist': { light: '#EFFAF6', dark: '#0E1B17', primary: '#176B58', primaryDark: '#0B3A2F', accent: '#8FA98B' },
+      'plum-velvet': { light: '#F5EFF8', dark: '#190E1E', primary: '#582660', primaryDark: '#2B1030', accent: '#9D65B5' },
+      'amber-honey': { light: '#FDF6E7', dark: '#1E170A', primary: '#7B1E32', primaryDark: '#3A0C16', accent: '#D49A2A' },
+      'mint-breeze': { light: '#ECF9F5', dark: '#0C1C17', primary: '#115E59', primaryDark: '#073330', accent: '#34D399' },
+      'terracotta-clay': { light: '#FDF1EC', dark: '#1F110C', primary: '#9A3B26', primaryDark: '#47180E', accent: '#D97B54' },
+      'sky-azure': { light: '#EEF6FC', dark: '#0D1822', primary: '#1E4E79', primaryDark: '#0E2840', accent: '#5A9BD5' },
+      'pearl-alabaster': { light: '#FAF9F6', dark: '#161412', primary: '#242021', primaryDark: '#110F10', accent: '#9E7B3E' },
+      'lilac-bloom': { light: '#F4EFFC', dark: '#171122', primary: '#5B21B6', primaryDark: '#2E1065', accent: '#A78BFA' },
+      'espresso-latte': { light: '#F6F1EC', dark: '#19130F', primary: '#4E3024', primaryDark: '#27160F', accent: '#C28B2C' }
     };
 
     function computeDarkShadeFromHex(hex) {
@@ -1028,6 +1081,9 @@
       if (!pal) pal = BG_PALETTES['velvet-rose'];
       document.body.style.setProperty('--bg-light', pal.light);
       document.body.style.setProperty('--bg-dark', pal.dark);
+      document.body.style.setProperty('--theme-primary', pal.primary || '#6A2338');
+      document.body.style.setProperty('--theme-primary-dark', pal.primaryDark || '#2E1119');
+      document.body.style.setProperty('--theme-accent', pal.accent || '#9E7B3E');
       document.body.setAttribute('data-ui-theme', uiThemeKey || 'classic-editorial');
     };
 
@@ -1171,26 +1227,66 @@
       const badge = document.getElementById('season-badge-pill');
       if (!layer) return;
 
-      const mode = modeOverride || window.SEASON_MODE || 'auto';
-      let activeSeason = 'winter';
-      if (mode === 'winter' || mode === 'summer') activeSeason = mode;
-      else {
-        const m = new Date().getMonth();
-        activeSeason = (m === 10 || m === 11 || m === 0 || m === 1) ? 'winter' : 'summer';
-      }
+      const rawMode = modeOverride || window.SEASON_MODE || 'gold-shimmer';
+      const validModes = ['gold-shimmer', 'rose-petals', 'emerald-fireflies', 'aurora-silk', 'diamond-glitter', 'none'];
+      const activeMode = validModes.includes(rawMode) ? rawMode : 'gold-shimmer';
 
-      if (badge) badge.textContent = activeSeason === 'winter' ? '❄️ Winter Collection' : '☀️ Summer Breeze';
+      const labels = {
+        'gold-shimmer': '✨ Royal Gold Dust',
+        'rose-petals': '🌹 Velvet Rose Petals',
+        'emerald-fireflies': '🌿 Emerald Fireflies',
+        'aurora-silk': '🌈 Silk Aurora Glow',
+        'diamond-glitter': '💎 Diamond Starlight',
+        'none': '🌸 Luxury Boutique'
+      };
+      if (badge) badge.textContent = labels[activeMode] || '✨ Royal Edit';
 
       layer.innerHTML = '';
-      for (let i = 0; i < 16; i++) {
+      if (activeMode === 'none') return;
+
+      if (activeMode === 'aurora-silk') {
+        for (let i = 0; i < 4; i++) {
+          const rib = document.createElement('div');
+          rib.className = 'anim-aurora-ribbon';
+          rib.style.top = `${10 + i * 22}%`;
+          rib.style.left = `${-15 + (i % 2) * 10}%`;
+          rib.style.animationDuration = `${11 + i * 3}s`;
+          rib.style.animationDelay = `${-i * 2.5}s`;
+          layer.appendChild(rib);
+        }
+        return;
+      }
+
+      const count = activeMode === 'diamond-glitter' ? 28 : 24;
+      for (let i = 0; i < count; i++) {
         const p = document.createElement('span');
-        p.className = activeSeason === 'winter' ? 'season-particle-winter' : 'season-particle-summer';
-        const size = activeSeason === 'winter' ? (5 + (i % 5) * 2) : (7 + (i % 4) * 2);
-        const left = ((i * 6.2) % 98) + 1;
-        const duration = 12 + (i % 6) * 2.4;
-        const delay = -(i * 1.4);
-        p.style.width = `${size}px`; p.style.height = `${size}px`; p.style.left = `${left}%`;
-        p.style.animationDuration = `${duration}s`; p.style.animationDelay = `${delay}s`;
+        const left = ((i * 4.1) % 97) + 1;
+        const duration = 9 + (i % 6) * 2.1;
+        const delay = -(i * 1.1);
+
+        if (activeMode === 'gold-shimmer') {
+          p.className = 'anim-gold-orb';
+          const sz = 8 + (i % 5) * 3;
+          p.style.width = `${sz}px`; p.style.height = `${sz}px`;
+        } else if (activeMode === 'rose-petals') {
+          p.className = 'anim-rose-petal';
+          const sz = 11 + (i % 4) * 3;
+          p.style.width = `${sz}px`; p.style.height = `${Math.round(sz * 0.72)}px`;
+        } else if (activeMode === 'emerald-fireflies') {
+          p.className = 'anim-emerald-firefly';
+          const sz = 9 + (i % 4) * 3;
+          p.style.width = `${sz}px`; p.style.height = `${sz}px`;
+        } else {
+          p.className = 'anim-diamond-star';
+          const sz = 10 + (i % 5) * 3;
+          p.style.width = `${sz}px`; p.style.height = `${sz}px`;
+          p.style.top = `${(i * 7.3) % 94}%`;
+          p.style.animationDuration = `${2.2 + (i % 4) * 0.8}s`;
+        }
+
+        p.style.left = `${left}%`;
+        if (activeMode !== 'diamond-glitter') p.style.animationDuration = `${duration}s`;
+        p.style.animationDelay = `${delay}s`;
         layer.appendChild(p);
       }
     };
