@@ -690,6 +690,8 @@
         const sm = localStorage.getItem('ahinoor_season_mode'); if (sm) seasonMode = sm;
         const bgK = localStorage.getItem('ahinoor_bg_color_key'); if (bgK) bgColorKey = bgK;
         const uiK = localStorage.getItem('ahinoor_ui_theme_key'); if (uiK) uiThemeKey = uiK;
+        const cachedD = JSON.parse(localStorage.getItem('ahinoor_cached_dresses') || '[]');
+        if (Array.isArray(cachedD) && cachedD.length > 0 && cloudDresses.length === 0) cloudDresses = cachedD;
       } catch (e) {}
     }
 
@@ -702,6 +704,9 @@
         localStorage.setItem('ahinoor_season_mode', seasonMode);
         localStorage.setItem('ahinoor_bg_color_key', bgColorKey);
         localStorage.setItem('ahinoor_ui_theme_key', uiThemeKey);
+        if (Array.isArray(cloudDresses) && cloudDresses.length > 0) {
+          localStorage.setItem('ahinoor_cached_dresses', JSON.stringify(cloudDresses.slice(0, 60)));
+        }
       } catch (e) {}
     }
 
@@ -1930,7 +1935,17 @@
 
     async function syncCatalogConfigFromCloud() {
       loadLocalCatalogConfig(); applyThemeToAdminPanel();
-      try { const snap = await getDocs(query(collection(db, "dresses"), orderBy("createdAt", "desc"))); cloudDresses = snap.docs.map(d => ({ id: d.id, cloudId: d.id, ...d.data() })); } catch (e) {}
+      try {
+        const snap = await getDocs(query(collection(db, "dresses"), orderBy("createdAt", "desc")));
+        cloudDresses = snap.docs.map(d => ({ id: d.id, cloudId: d.id, ...d.data() }));
+        try { localStorage.setItem('ahinoor_cached_dresses', JSON.stringify(cloudDresses.slice(0, 60))); } catch (_) {}
+      } catch (e) {
+        try {
+          const snapFallback = await getDocs(collection(db, "dresses"));
+          cloudDresses = snapFallback.docs.map(d => ({ id: d.id, cloudId: d.id, ...d.data() }));
+          try { localStorage.setItem('ahinoor_cached_dresses', JSON.stringify(cloudDresses.slice(0, 60))); } catch (_) {}
+        } catch (_) {}
+      }
       try {
         const discDoc = await getDoc(doc(db, "settings", "catalog_config"));
         if (discDoc.exists()) {
