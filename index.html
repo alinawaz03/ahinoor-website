@@ -657,7 +657,7 @@
         <p id="catalog-sale-ad-sub" class="text-xs sm:text-sm text-white/85">Live price drops on stitched &amp; embroidered suits + Free Delivery across Pakistan.</p>
       </div>
       <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0">
-        <div class="inline-flex items-center gap-1.5 rounded-xl bg-[#022c22]/60 px-3 py-2 ring-1 ring-[#a16207]/50">
+        <div id="dr-flash-timer-wrap" class="inline-flex items-center gap-1.5 rounded-xl bg-[#022c22]/60 px-3 py-2 ring-1 ring-[#a16207]/50">
           <div class="min-w-11 rounded-md bg-white px-2 py-1 text-center">
             <span id="dr-flash-days" class="block text-base sm:text-lg font-extrabold text-[#065f46] tabular-nums leading-none">00</span>
             <span class="mt-0.5 block text-[8px] font-bold uppercase tracking-wider text-[#525252]">Days</span>
@@ -1431,7 +1431,7 @@
     window.PRODUCTS = [...BASE_PRODUCTS].map(p => ({ ...p, configKey: String(p.id) }));
     window.SUIT_OVERRIDES = {};
     window.GLOBAL_DISCOUNT = { type: 'percent', value: 0 };
-    window.SALE_EVENT = { name: '', type: 'percent', value: 0 };
+    window.SALE_EVENT = { name: '', type: 'percent', value: 0, timerEnabled: true, timerEndTs: 0 };
     window.SPOTLIGHT_AD = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
     window.SEASON_MODE = 'none';
     window.BG_COLOR_KEY = 'dhaaga-rangrez';
@@ -1475,6 +1475,8 @@
     } catch (_) {}
 
     let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('ahinoor_cart') || '[]'); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
+    function saveCartLocal() { try { localStorage.setItem('ahinoor_cart', JSON.stringify(cart)); } catch (e) {} }
     let wishlist = [];
     try { wishlist = JSON.parse(localStorage.getItem('ahinoor_wishlist') || '[]'); } catch (e) {}
     let showOnlyWishlist = false;
@@ -1544,11 +1546,21 @@
       }
     }
 
-    // Live Flash Countdown Ticker
-    (function startFlashTimer() {
-      const endTs = Date.now() + (19 * 3600 + 45 * 60) * 1000;
-      setInterval(() => {
-        const diff = Math.max(0, Math.floor((endTs - Date.now()) / 1000));
+    // Live Flash Countdown Ticker (Synced with Admin Panel Sale Event)
+    let drFlashInterval = null;
+    window.syncFlashTimerUI = function() {
+      const se = window.SALE_EVENT || {};
+      const timerWrap = document.getElementById('dr-flash-timer-wrap');
+      const isEnabled = se.timerEnabled !== false;
+      if (timerWrap) timerWrap.classList.toggle('hidden', !isEnabled);
+      if (drFlashInterval) { clearInterval(drFlashInterval); drFlashInterval = null; }
+      if (!isEnabled) return;
+
+      const fallbackEndTs = Date.now() + (19 * 3600 + 45 * 60) * 1000;
+      const targetEndTs = Number(se.timerEndTs) > 0 ? Number(se.timerEndTs) : fallbackEndTs;
+
+      const tick = () => {
+        const diff = Math.max(0, Math.floor((targetEndTs - Date.now()) / 1000));
         const d = String(Math.floor(diff / 86400)).padStart(2, '0');
         const h = String(Math.floor((diff % 86400) / 3600)).padStart(2, '0');
         const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
@@ -1557,8 +1569,11 @@
         const eh = document.getElementById('dr-flash-hrs'); if (eh) eh.textContent = h;
         const em = document.getElementById('dr-flash-min'); if (em) em.textContent = m;
         const es = document.getElementById('dr-flash-sec'); if (es) es.textContent = s;
-      }, 1000);
-    })();
+      };
+      tick();
+      drFlashInterval = setInterval(tick, 1000);
+    };
+    window.syncFlashTimerUI();
 
     window.copyTextToClipboard = function(txt, label = 'Copied ✓') {
       if (!txt) return;
@@ -1921,7 +1936,12 @@
       map.forEach(([elId, prod]) => { const imgEl = document.getElementById(elId); if (imgEl && prod && prod.image) imgEl.src = prod.image; });
     };
 
-    function findTierRangeForItems(items) { if (!Array.isArray(items) || items.length === 0) return null; return KIDS_SIZE_TIERS.find(t => String(items[0].size || '').includes(t.label)) || null; }
+    function findTierRangeForItems(items) {
+      if (!Array.isArray(items) || items.length === 0) return null;
+      const firstSize = String(items[0].size || '');
+      if (/Women/i.test(firstSize)) return null;
+      return KIDS_SIZE_TIERS.find(t => firstSize.includes(t.label)) || null;
+    }
 
     function redirectMismatchToCustomNaap(ageText, tierObj) {
       const primaryItem = pendingCheckoutItems[0] || {};
@@ -2025,6 +2045,7 @@
       const leadText = `${saleName.toUpperCase()} (${offLabel})`;
       if (mLead1) { mLead1.textContent = leadText; mLead1.classList.remove('hidden'); }
       if (mLead2) { mLead2.textContent = leadText; mLead2.classList.remove('hidden'); }
+      if (window.syncFlashTimerUI) window.syncFlashTimerUI();
     };
 
     function resolveDiscountRule(product) {
@@ -2389,6 +2410,7 @@
     window.changeItemQty = (idx, delta) => { if (!cart[idx]) return; cart[idx].qty += delta; if (cart[idx].qty <= 0) cart.splice(idx, 1); updateCartUI(); };
 
     function updateCartUI() {
+      saveCartLocal();
       const badge = document.getElementById('cart-badge'); const itemsContainer = document.getElementById('cart-items'); const totalEl = document.getElementById('cart-total');
       badge.textContent = cart.reduce((s, i) => s + i.qty, 0); totalEl.textContent = formatPKR(cart.reduce((s, i) => s + (i.price * i.qty), 0));
       if (cart.length === 0) { itemsContainer.innerHTML = `<div class="text-center py-16 space-y-2"><p class="font-display text-2xl font-bold">Your cart is empty</p><p class="text-xs text-[#525252]">Catalog se koi bhi stitched suit add karein.</p></div>`; return; }
@@ -2642,6 +2664,7 @@
         id: 'local-' + Date.now(), orderCode, customerName: orderData.customerName, customerEmail: emailVal, phone: phoneVal, exactAge: orderData.exactAge || null,
         address: orderData.address, items: orderData.items || [], total: orderData.total || 0, orderType: orderData.orderType || 'catalog',
         status: 'Pending', confirmed: false, cancelLocked: false, postexTrackingId: '',
+        statusHistory: [{ status: 'Pending', note: 'Order placed online', at: now.toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) }],
         createdAtStr: orderData.createdAtStr || now.toLocaleDateString('en-PK'),
         timeStr: orderData.timeStr || now.toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit', hour12: true })
       };
