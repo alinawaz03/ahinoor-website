@@ -288,16 +288,16 @@
       will-change: transform, opacity;
     }
     @keyframes heroCfSlideCenter {
-      0% { transform: translateX(34%) scale(0.84); opacity: 0.55; }
-      100% { transform: translateX(0%) scale(1.06); opacity: 1; }
+      0% { transform: translateX(34%) scale(0.95); opacity: 0.55; }
+      100% { transform: translateX(0%) scale(1.08); opacity: 1; }
     }
     @keyframes heroCfSlideLeft {
       0% { transform: translateX(34%) scale(1.02); opacity: 1; }
-      100% { transform: translateX(0%) scale(0.84); opacity: 0.68; }
+      100% { transform: translateX(0%) scale(0.95); opacity: 0.68; }
     }
     @keyframes heroCfSlideRight {
       0% { transform: translateX(42%) scale(0.72); opacity: 0; }
-      100% { transform: translateX(0%) scale(0.84); opacity: 0.68; }
+      100% { transform: translateX(0%) scale(0.95); opacity: 0.68; }
     }
     .hero-cf-enter-center { animation: heroCfSlideCenter 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .hero-cf-enter-left { animation: heroCfSlideLeft 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -463,44 +463,46 @@
                 </button>
               </div>
             </div>
-            <div id="hero-slide0-dresses" class="hidden sm:flex lg:col-span-6 flex-col items-center justify-center gap-3">
-              <div class="grid grid-cols-3 gap-2 sm:gap-3 items-center w-full">
+            <div id="hero-slide0-dresses" class="hidden sm:flex lg:col-span-6 flex-col items-center justify-center gap-3.5 w-full">
+              <div class="grid grid-cols-3 gap-3 sm:gap-4 items-center w-full max-w-2xl">
                 <!-- Left (Previous Article) -->
-                <div id="hero-slot-card-0" onclick="stepHeroDressCarousel(-1)" class="hero-cf-card cursor-pointer group rounded-2xl overflow-hidden border border-white/25 bg-white/10 p-1 shadow-lg scale-[0.84] opacity-70 hover:opacity-95 transition">
+                <div id="hero-slot-card-0" onclick="stepHeroDressCarousel(-1)" class="hero-cf-card cursor-pointer group rounded-2xl overflow-hidden border border-white/30 bg-white/10 p-1.5 shadow-xl scale-[0.95] opacity-90 hover:opacity-100 transition">
                   <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white relative">
                     <img id="hero-slot-img-0" src="1000827979.jpg" alt="Previous Dress" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                    <span id="hero-slot-label-0" class="absolute bottom-1.5 inset-x-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[9px] font-bold text-white/90 truncate text-center">Previous</span>
+                    <span id="hero-slot-label-0" class="absolute bottom-1.5 inset-x-1.5 rounded-md bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-white/95 truncate text-center">Previous</span>
                   </div>
                 </div>
                 <!-- Center (Active Focus Article) -->
-                <div id="hero-slot-card-1" onclick="openHeroSlotProduct(1)" class="hero-cf-card cursor-pointer group rounded-2xl overflow-hidden border-2 border-[#f0d48a] bg-white/15 p-1.5 shadow-2xl scale-[1.06] z-10 hover:scale-[1.09] transition">
+                <div id="hero-slot-card-1" onclick="openHeroSlotProduct(1)" class="hero-cf-card cursor-pointer group rounded-2xl overflow-hidden border-2 border-[#f0d48a] bg-white/15 p-2 shadow-2xl scale-[1.08] z-10 hover:scale-[1.11] transition">
                   <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white relative">
                     <img id="hero-slot-img-1" src="1000827972.jpg" alt="Active Dress" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                    <span id="hero-slot-label-1" class="absolute bottom-1.5 inset-x-1.5 rounded-md bg-[#022c22]/90 px-1.5 py-0.5 text-[9px] font-bold text-[#f0d48a] truncate text-center">Signature</span>
+                    <span id="hero-slot-label-1" class="absolute bottom-1.5 inset-x-1.5 rounded-md bg-[#022c22]/90 px-2 py-0.5 text-[10px] font-bold text-[#f0d48a] truncate text-center">Signature</span>
                   </div>
                 </div>
                 <!-- Right (Next Article) -->
-                <div id="hero-slot-card-2" onclick="stepHeroDressCarousel(1)" class="hero-cf-card cursor-pointer group rounded-2xl overflow-hidden border border-white/25 bg-white/10 p-1 shadow-lg scale-[0.84] opacity-70 hover:opacity-95 transition">
+                <div id="hero-slot-card-2" onclick="stepHeroDressCarousel(1)" class="hero-cf-card cursor-pointer group rounded-2xl overflow-hidden border border-white/30 bg-white/10 p-1.5 shadow-xl scale-[0.95] opacity-90 hover:opacity-100 transition">
                   <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white relative">
                     <img id="hero-slot-img-2" src="1000827973.jpg" alt="Next Dress" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                    <span id="hero-slot-label-2" class="absolute bottom-1.5 inset-x-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[9px] font-bold text-white/90 truncate text-center">Next</span>
+                    <span id="hero-slot-label-2" class="absolute bottom-1.5 inset-x-1.5 rounded-md bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-white/95 truncate text-center">Next</span>
                   </div>
                 </div>
               </div>
-              <!-- Active Center Article Caption Bar (matching video style) -->
-              <div class="w-full max-w-md rounded-xl bg-white/12 backdrop-blur-xs border border-[#f0d48a]/35 px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+              <!-- Active Center Article Caption Bar -->
+              <div class="w-full max-w-xl rounded-xl bg-white/12 backdrop-blur-xs border border-[#f0d48a]/35 px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
                 <div class="min-w-0">
-                  <p id="hero-cf-active-title" class="font-bold text-white truncate">Rose Pink Daisy Co-ord</p>
-                  <p id="hero-cf-active-price" class="text-[11px] font-extrabold text-[#f0d48a]">Rs 2,650 · COD</p>
+                  <p id="hero-cf-active-title" class="font-bold text-white text-sm truncate">Rose Pink Daisy Co-ord</p>
+                  <p id="hero-cf-active-price" class="text-[11px] font-extrabold text-[#f0d48a]">Rs 2,650 · Free Delivery · COD</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="stepHeroDressCarousel(-1)" aria-label="Previous dress" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 text-white font-bold flex items-center justify-center">‹</button>
-                  <button type="button" onclick="stepHeroDressCarousel(1)" aria-label="Next dress" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 text-white font-bold flex items-center justify-center">›</button>
-                  <button type="button" onclick="openHeroSlotProduct(1)" class="px-3 py-1.5 rounded-lg bg-[#f0d48a] text-[#022c22] font-extrabold text-[10px] uppercase tracking-wider hover:bg-white transition">Shop</button>
+                  <button type="button" onclick="stepHeroDressCarousel(-1)" aria-label="Previous dress" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 text-white font-bold flex items-center justify-center">‹</button>
+                  <button type="button" onclick="stepHeroDressCarousel(1)" aria-label="Next dress" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 text-white font-bold flex items-center justify-center">›</button>
+                  <button type="button" onclick="openHeroSlotProduct(1)" class="px-3.5 py-1.5 rounded-lg bg-[#f0d48a] text-[#022c22] font-extrabold text-[11px] uppercase tracking-wider hover:bg-white transition">Shop</button>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
         </div>
       </div>
         </div>
@@ -2249,15 +2251,11 @@
     window.showHeroBanner = function(index) {
       const totalSlides = 3;
       currentHeroIndex = ((index % totalSlides) + totalSlides) % totalSlides;
+      heroCopyIdx = currentHeroIndex;
+      renderHeroLeftCopy(true);
       for (let i = 0; i < totalSlides; i++) {
-        const slideEl = document.getElementById('hero-banner-slide-' + i);
         const dotEl = document.getElementById('hero-dot-' + i);
         const isActive = i === currentHeroIndex;
-        if (slideEl) {
-          slideEl.classList.toggle('opacity-100', isActive);
-          slideEl.classList.toggle('opacity-0', !isActive);
-          slideEl.classList.toggle('pointer-events-none', !isActive);
-        }
         if (dotEl) {
           dotEl.classList.toggle('w-7', isActive);
           dotEl.classList.toggle('bg-[#f0d48a]', isActive);
@@ -2772,9 +2770,20 @@
       heroCopyTimer = setInterval(() => {
         if (!isHeroPaused) {
           heroCopyIdx = (heroCopyIdx + 1) % HERO_COPY_SLIDES.length;
+          currentHeroIndex = heroCopyIdx;
           renderHeroLeftCopy(true);
+          for (let i = 0; i < 3; i++) {
+            const dotEl = document.getElementById('hero-dot-' + i);
+            const isActive = i === currentHeroIndex;
+            if (dotEl) {
+              dotEl.classList.toggle('w-7', isActive);
+              dotEl.classList.toggle('bg-[#f0d48a]', isActive);
+              dotEl.classList.toggle('w-2', !isActive);
+              dotEl.classList.toggle('bg-white/70', !isActive);
+            }
+          }
         }
-      }, 10000);
+      }, 7000);
     }
 
     hydrateFromLocalCacheFirst();
