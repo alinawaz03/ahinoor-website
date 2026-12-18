@@ -332,7 +332,19 @@
     </section>
 
     <section id="admin-manage-view" class="hidden space-y-4">
-      <div><h2 class="font-editorial text-xl sm:text-2xl font-bold">Manage Dresses, Urgency Badges &amp; Extra Photos</h2><p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Stock status, Limited Stock badge, aur extra gallery photos manage karein.</p></div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div><h2 class="font-editorial text-xl sm:text-2xl font-bold">Manage Dresses, Urgency Badges &amp; Extra Photos</h2><p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Stock status, Limited Stock badge, aur extra gallery photos manage karein.</p></div>
+        <button type="button" onclick="exportCatalogBackupJSON()" class="px-3.5 py-2 rounded-xl bg-brand-teal text-white text-xs font-bold shadow-xs hover:opacity-90 transition">💾 Backup Catalog (JSON)</button>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 bg-white dark:bg-[#18221e] p-3 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
+        <input type="text" id="admin-manage-search" oninput="renderManageDresses()" placeholder="Search dress by name or category..." class="flex-1 px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
+        <select id="admin-manage-filter" onchange="renderManageDresses()" class="px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold">
+          <option value="all">All Dresses</option>
+          <option value="missing-gallery">⚠️ Missing Extra Photos</option>
+          <option value="sold-out">🚫 Sold Out Only</option>
+          <option value="low-price">⚠️ Price 0 / Low (&lt;500)</option>
+        </select>
+      </div>
       <div id="admin-manage-dresses-list" class="space-y-4 text-xs"></div>
     </section>
 
@@ -427,7 +439,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCl1OcFNYv-7-iB4Gf2WbQO3Jw-1ipE4ww",
@@ -1361,7 +1373,20 @@
 
     function renderManageDresses() {
       const listEl = document.getElementById('admin-manage-dresses-list'); if (!listEl) return;
-      listEl.innerHTML = getAllCombinedSuits().map(s => `<div class="bg-white dark:bg-[#18221e] p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.src='https://placehold.co/96x120/fafafa/065f46?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#fafafa] border border-[#e5e5e5]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>${s.gallery && s.gallery.length ? `<span class="mt-1 block text-center text-[9px] font-bold text-brand-gold">+${s.gallery.length} Gallery</span>` : ''}</div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Urgency Badge</label><select id="edit-urg-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="" ${!s.urgencyTag ? 'selected' : ''}>None</option><option value="Only 2 Left" ${s.urgencyTag === 'Only 2 Left' ? 'selected' : ''}>Only 2 Left</option><option value="Only 3 Left" ${s.urgencyTag === 'Only 3 Left' ? 'selected' : ''}>Only 3 Left</option><option value="Fast Selling" ${s.urgencyTag === 'Fast Selling' ? 'selected' : ''}>Fast Selling</option><option value="Limited Edition" ${s.urgencyTag === 'Limited Edition' ? 'selected' : ''}>Limited Edition</option></select></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Main Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Extra Close-Up Photos (Up to 3)</label><input type="file" id="edit-gal-${s.key}" accept="image/*" multiple class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
+      const q = (document.getElementById('admin-manage-search')?.value || '').trim().toLowerCase();
+      const f = document.getElementById('admin-manage-filter')?.value || 'all';
+      const filtered = getAllCombinedSuits().filter(s => {
+        if (q && !`${s.title} ${s.category}`.toLowerCase().includes(q)) return false;
+        if (f === 'missing-gallery' && s.gallery && s.gallery.length > 0) return false;
+        if (f === 'sold-out' && !s.soldOut) return false;
+        if (f === 'low-price' && Number(s.price) >= 500) return false;
+        return true;
+      });
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white dark:bg-[#18221e] p-6 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] text-center text-brand-muted">Koi matching dress nahi mila.</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(s => `<div class="bg-white dark:bg-[#18221e] p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.src='https://placehold.co/96x120/fafafa/065f46?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#fafafa] border border-[#e5e5e5]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>${s.gallery && s.gallery.length ? `<span class="mt-1 block text-center text-[9px] font-bold text-brand-gold">+${s.gallery.length} Gallery</span>` : ''}</div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Urgency Badge</label><select id="edit-urg-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="" ${!s.urgencyTag ? 'selected' : ''}>None</option><option value="Only 2 Left" ${s.urgencyTag === 'Only 2 Left' ? 'selected' : ''}>Only 2 Left</option><option value="Only 3 Left" ${s.urgencyTag === 'Only 3 Left' ? 'selected' : ''}>Only 3 Left</option><option value="Fast Selling" ${s.urgencyTag === 'Fast Selling' ? 'selected' : ''}>Fast Selling</option><option value="Limited Edition" ${s.urgencyTag === 'Limited Edition' ? 'selected' : ''}>Limited Edition</option></select></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Main Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Extra Close-Up Photos (Up to 3)</label><input type="file" id="edit-gal-${s.key}" accept="image/*" multiple class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
     }
 
     let parsedBulkQueue = [];
@@ -2004,9 +2029,36 @@
     function showAdminWorkspace() {
       document.getElementById('admin-login-view').classList.add('hidden'); document.getElementById('admin-workspace-view').classList.remove('hidden');
       document.getElementById('admin-logout-btn').classList.remove('hidden'); window.refreshAllAdminData();
+      // Real-time Firestore listeners (orders & notifications)
+      try {
+        onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+          const remoteOrders = snap.docs.map(d => ({ id: d.id, isCloud: true, ...d.data() }));
+          const remoteCodes = new Set(remoteOrders.map(o => o.orderCode));
+          const localList = getLocalOrders();
+          const combined = [...remoteOrders, ...localList.filter(o => !remoteCodes.has(o.orderCode))];
+          if (knownOrderCodes.size > 0) {
+            const brandNew = combined.find(o => o.orderCode && !knownOrderCodes.has(o.orderCode) && o.status === 'Pending');
+            if (brandNew) window.triggerStickyOrderPopup(brandNew);
+          }
+          combined.forEach(o => { if (o.orderCode) knownOrderCodes.add(o.orderCode); });
+          cloudOrders = combined;
+          renderAdminOrders();
+        }, () => {});
+        onSnapshot(query(collection(db, "admin_notifications"), orderBy("createdAt", "desc")), (snap) => {
+          const remoteNotifs = snap.docs.map(d => {
+            const data = d.data();
+            const tStr = data.createdAt && typeof data.createdAt.toDate === 'function' ? data.createdAt.toDate().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : (data.timeStr || '');
+            return { id: d.id, isCloud: true, ...data, timeStr: tStr };
+          });
+          const localList = getLocalNotifs();
+          const remoteKeys = new Set(remoteNotifs.map(n => `${n.type}-${n.orderCode}`));
+          cloudNotifications = [...remoteNotifs, ...localList.filter(n => !remoteKeys.has(`${n.type}-${n.orderCode}`))];
+          renderNotifications();
+        }, () => {});
+      } catch (_) {}
       setInterval(() => {
         if (document.getElementById('admin-workspace-view') && !document.getElementById('admin-workspace-view').classList.contains('hidden')) { syncOrdersFromCloud(); syncNotificationsFromCloud(); }
-      }, 10000);
+      }, 25000);
     }
 
     window.logoutAdmin = function() { try { sessionStorage.removeItem('ahinoor_admin_unlocked'); } catch (e) {} document.getElementById('admin-workspace-view').classList.add('hidden'); document.getElementById('admin-logout-btn').classList.add('hidden'); document.getElementById('admin-login-view').classList.remove('hidden'); };
@@ -2029,6 +2081,52 @@
     };
 
     try { if (sessionStorage.getItem('ahinoor_admin_unlocked') === 'true') showAdminWorkspace(); } catch (e) {}
+  
+    function safeLocalSetQuota(key, valStr) {
+      try { localStorage.setItem(key, valStr); return true; }
+      catch (e) {
+        try {
+          if (key === 'ahinoor_cached_dresses') {
+            const arr = JSON.parse(valStr || '[]');
+            localStorage.setItem(key, JSON.stringify(arr.slice(0, 15)));
+          }
+        } catch (_) {}
+        return false;
+      }
+    }
+
+    window.exportCatalogBackupJSON = function() {
+      const data = {
+        exportedAt: new Date().toISOString(),
+        cloudDresses: cloudDresses,
+        suitOverrides: suitOverrides,
+        saleEvent: saleEvent,
+        globalDiscount: globalDiscount,
+        spotlightAd: spotlightAd
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Ahinoor_Catalog_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      window.showToast("Catalog backup JSON downloaded! 💾");
+    };
+
+    // Idle Auto-Lock Timer (30 minutes inactivity)
+    let adminIdleTimer = null;
+    function resetAdminIdleTimer() {
+      if (adminIdleTimer) clearTimeout(adminIdleTimer);
+      adminIdleTimer = setTimeout(() => {
+        if (sessionStorage.getItem('ahinoor_admin_unlocked') === 'true') {
+          window.logoutAdmin();
+          window.showToast("Session auto-locked due to inactivity 🔒");
+        }
+      }, 30 * 60 * 1000);
+    }
+    ['click', 'keydown', 'scroll'].forEach(ev => document.addEventListener(ev, resetAdminIdleTimer, { passive: true }));
+
   </script>
 </body>
 </html>
