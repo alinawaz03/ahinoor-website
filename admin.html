@@ -1070,7 +1070,247 @@
       const dtLabel = formatOrderDateTime(order); const gmailAddr = getOrderGmail(order); const ageNum = extractOrderExactAge(order);
       const itemsHtml = (order.items || []).map((it, idx) => `<tr><td style="padding:8px;border:1px solid #ddd;">${idx + 1}</td><td style="padding:8px;border:1px solid #ddd;"><img src="${resolveItemImage(it)}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td><td style="padding:8px;border:1px solid #ddd;"><strong>${it.title}</strong></td><td style="padding:8px;border:1px solid #ddd;">${it.size || 'Custom'}${ageNum ? ` (Age: ${ageNum} Yrs)` : ''}</td><td style="padding:8px;border:1px solid #ddd;text-align:center;">${it.qty || 1}</td><td style="padding:8px;border:1px solid #ddd;text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td></tr>`).join('');
       const printWin = window.open('', '_blank', 'width=800,height=700'); if (!printWin) return window.showToast("Allow pop-ups to print.");
-      printWin.document.write(`<!DOCTYPE html><html><head><title>Packing Slip - ${order.orderCode}</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #065f46;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#065f46;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#065f46;">${order.orderCode}</strong><br><small>${dtLabel}</small></div></div><p><strong>Ship To:</strong> ${order.customerName} (${order.phone})${ageNum ? ` • <strong>Exact Age:</strong> ${ageNum} Years` : ''}${gmailAddr ? `<br><strong>Gmail:</strong> ${gmailAddr}` : ''}<br><strong>Address:</strong> ${order.address}<br><strong>PostEx Tracking ID:</strong> ${order.postexTrackingId || 'Pending'}</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#065f46;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size / Age</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>${itemsHtml}</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#ecfdf5;border:1px solid #065f46;">FREE DELIVERY | Total COD: ${order.total ? window.formatPKR(order.total) : 'Custom Quote'}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
+      printWin.document.write(`<!DOCTYPE html><html><head><title>Packing Slip - ${order.orderCode}</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #065f46;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#065f46;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#065f46;">${order.orderCode}</strong><br><small>${dtLabel}</small></div></div><p><strong>Ship To:</strong> ${order.customerName} (${order.phone})${ageNum ? ` • <strong>Exact Age:</strong> ${ageNum} Years` : ''}${gmailAddr ? `<br><strong>Gmail:</strong> ${gmailAddr}` : ''}<br><strong>Address:</strong> ${order.address}<br><strong>PostEx Tracking ID:</strong> ${order.postexTrackingId || 'Pending'}</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#065f46;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size / Age</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>${itemsHtml}</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#ecfdf5;border:1px solid #065f46;">FREE DELIVERY | Total COD: ${order.total ? window.formatPKR(order.total) : 'Custom Quote'}</div><script>window.onload=function(){window.print();};<\/script>
+    <section id="panel-recycle" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-brand-maroon/15 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-brand-maroon">Recycle Bin (30-Day Auto Cleanup)</h2>
+          <p class="text-xs text-brand-muted">Deleted orders aur articles yahan 30 din tak rehte hain. Aap restore kar sakte hain ya permanently delete kar sakte hain.</p>
+        </div>
+        <button type="button" onclick="purgeExpiredRecycleBin()" class="px-4 py-2 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold hover:bg-amber-200 transition">Clean 30d+ Old</button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-brand-maroon/15 p-5 space-y-3">
+          <h3 class="font-bold text-sm text-brand-maroon uppercase tracking-wider">Deleted Orders</h3>
+          <div id="recycle-orders-list" class="space-y-3 text-xs"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-brand-maroon/15 p-5 space-y-3">
+          <h3 class="font-bold text-sm text-brand-maroon uppercase tracking-wider">Deleted Articles</h3>
+          <div id="recycle-dresses-list" class="space-y-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+    
+
+<script>
+(function() {
+  const RECYCLE_ORDERS_KEY = 'ahinoor_recycle_orders_v1';
+  const RECYCLE_DRESSES_KEY = 'ahinoor_recycle_dresses_v1';
+  const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+  function readRecycle(key) {
+    try {
+      const arr = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function writeRecycle(key, arr) {
+    try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {}
+  }
+
+  window.purgeExpiredRecycleBin = function() {
+    const cutoff = Date.now() - THIRTY_DAYS_MS;
+    const ord = readRecycle(RECYCLE_ORDERS_KEY).filter(x => (x.deletedAt || 0) >= cutoff);
+    const drs = readRecycle(RECYCLE_DRESSES_KEY).filter(x => (x.deletedAt || 0) >= cutoff);
+    writeRecycle(RECYCLE_ORDERS_KEY, ord);
+    writeRecycle(RECYCLE_DRESSES_KEY, drs);
+    renderRecycleBinUI();
+  };
+
+  window.moveOrderToRecycleBin = function(orderObj, reason) {
+    const list = readRecycle(RECYCLE_ORDERS_KEY);
+    list.unshift({
+      ...orderObj,
+      deleteReason: reason || 'No reason provided',
+      deletedAt: Date.now()
+    });
+    writeRecycle(RECYCLE_ORDERS_KEY, list.slice(0, 200));
+    renderRecycleBinUI();
+  };
+
+  window.moveDressToRecycleBin = function(dressObj, reason) {
+    const list = readRecycle(RECYCLE_DRESSES_KEY);
+    list.unshift({
+      ...dressObj,
+      deleteReason: reason || 'No reason provided',
+      deletedAt: Date.now()
+    });
+    writeRecycle(RECYCLE_DRESSES_KEY, list.slice(0, 200));
+    renderRecycleBinUI();
+  };
+
+  window.restoreFromRecycleBin = function(kind, index) {
+    const key = kind === 'order' ? RECYCLE_ORDERS_KEY : RECYCLE_DRESSES_KEY;
+    const list = readRecycle(key);
+    const item = list[index];
+    if (!item) return;
+    list.splice(index, 1);
+    writeRecycle(key, list);
+    try {
+      const ev = new CustomEvent('ahinoor:restore-item', { detail: { kind, item } });
+      window.dispatchEvent(ev);
+    } catch (_) {}
+    renderRecycleBinUI();
+    alert((kind === 'order' ? 'Order' : 'Article') + ' Recycle Bin se restore ho gaya.');
+  };
+
+  window.permanentDeleteRecycleItem = function(kind, index) {
+    if (!confirm('Kya aap isay permanently delete karna chahte hain? Yeh wapas nahi aayega.')) return;
+    const key = kind === 'order' ? RECYCLE_ORDERS_KEY : RECYCLE_DRESSES_KEY;
+    const list = readRecycle(key);
+    list.splice(index, 1);
+    writeRecycle(key, list);
+    renderRecycleBinUI();
+  };
+
+  window.renderRecycleBinUI = function() {
+    window.purgeExpiredRecycleBin();
+    const ordBox = document.getElementById('recycle-orders-list');
+    const drsBox = document.getElementById('recycle-dresses-list');
+    if (ordBox) {
+      const orders = readRecycle(RECYCLE_ORDERS_KEY);
+      ordBox.innerHTML = orders.length ? orders.map((o, i) => {
+        const daysLeft = Math.max(0, Math.ceil(((o.deletedAt || Date.now()) + THIRTY_DAYS_MS - Date.now()) / 86400000));
+        return `<div class="p-3 rounded-xl border border-brand-maroon/15 bg-brand-sand/60 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-brand-maroon">${o.orderCode || o.id || 'Order'}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">${daysLeft}d left</span>
+          </div>
+          <p class="text-brand-charcoal">${o.customerName || ''} · ${o.phone || ''}</p>
+          <p class="text-[11px] text-brand-muted">Reason: ${o.deleteReason || '-'}</p>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="restoreFromRecycleBin('order', ${i})" class="px-2.5 py-1 rounded bg-emerald-700 text-white font-bold">Restore</button>
+            <button type="button" onclick="permanentDeleteRecycleItem('order', ${i})" class="px-2.5 py-1 rounded bg-red-700 text-white font-bold">Delete Forever</button>
+          </div>
+        </div>`;
+      }).join('') : '<p class="text-brand-muted">Recycle Bin mein koi order nahi.</p>';
+    }
+    if (drsBox) {
+      const dresses = readRecycle(RECYCLE_DRESSES_KEY);
+      drsBox.innerHTML = dresses.length ? dresses.map((d, i) => {
+        const daysLeft = Math.max(0, Math.ceil(((d.deletedAt || Date.now()) + THIRTY_DAYS_MS - Date.now()) / 86400000));
+        return `<div class="p-3 rounded-xl border border-brand-maroon/15 bg-brand-sand/60 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-brand-maroon">${d.title || d.name || 'Article'}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">${daysLeft}d left</span>
+          </div>
+          <p class="text-[11px] text-brand-muted">Reason: ${d.deleteReason || '-'}</p>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="restoreFromRecycleBin('dress', ${i})" class="px-2.5 py-1 rounded bg-emerald-700 text-white font-bold">Restore</button>
+            <button type="button" onclick="permanentDeleteRecycleItem('dress', ${i})" class="px-2.5 py-1 rounded bg-red-700 text-white font-bold">Delete Forever</button>
+          </div>
+        </div>`;
+      }).join('') : '<p class="text-brand-muted">Recycle Bin mein koi article nahi.</p>';
+    }
+  };
+
+  // Ask delete reason before any delete action
+  window.askDeleteReason = function(targetLabel) {
+    const reason = prompt(`"${targetLabel}" ko delete karne ki wajah (reason) likhein:`);
+    if (reason === null) return null;
+    const clean = reason.trim();
+    if (!clean) {
+      alert('Delete karne se pehle wajah likhna zaroori hai.');
+      return null;
+    }
+    return clean;
+  };
+
+  // Live PostEx tracking fetch (with CORS/proxy fallback + API token support)
+  window.fetchPostExShipmentStatus = async function(trackingId) {
+    const tid = String(trackingId || '').trim();
+    if (!tid) return null;
+    const apiToken = (localStorage.getItem('ahinoor_postex_api_token') || '').trim();
+    const endpoints = [
+      `https://api.postex.pk/services/integration/api/order/v1/track-order/${encodeURIComponent(tid)}`,
+      `https://postex.pk/api/order/track/${encodeURIComponent(tid)}`
+    ];
+    for (const url of endpoints) {
+      try {
+        const headers = apiToken ? { 'token': apiToken, 'Accept': 'application/json' } : { 'Accept': 'application/json' };
+        const res = await fetch(url, { headers });
+        if (!res.ok) continue;
+        const json = await res.json();
+        const dist = json?.dist || json?.data || json;
+        const history = Array.isArray(dist?.transactionStatusHistory)
+          ? dist.transactionStatusHistory.map(h => ({
+              status: h.status || h.orderStatus || 'Update',
+              location: h.location || h.hub || '',
+              time: h.updatedAt || h.createdAt || ''
+            }))
+          : [];
+        if (history.length || dist?.orderStatus) {
+          return {
+            trackingId: tid,
+            currentStatus: dist?.orderStatus || history[0]?.status || 'In Transit',
+            timeline: history,
+            syncedAt: new Date().toLocaleString('en-PK')
+          };
+        }
+      } catch (_) {}
+    }
+    return null;
+  };
+
+  window.renderPostExTimelineHtml = function(order) {
+    const tid = (order && order.postexTrackingId) ? String(order.postexTrackingId).trim() : '';
+    if (!tid) return '';
+    const tl = Array.isArray(order.postexTimeline) ? order.postexTimeline : [];
+    const itemsHtml = tl.length
+      ? tl.map(step => `<li class="flex items-start gap-2 text-[11px]">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 mt-1.5 shrink-0"></span>
+          <div>
+            <p class="font-bold text-brand-charcoal">${step.status || 'Update'}${step.location ? ' — ' + step.location : ''}</p>
+            ${step.time ? `<p class="text-[10px] text-brand-muted">${step.time}</p>` : ''}
+          </div>
+        </li>`).join('')
+      : `<li class="text-[11px] text-brand-muted">Tracking ID <strong>${tid}</strong> attached. Live sync ke liye "Sync PostEx" dabayein (ya PostEx API token set karein).</li>`;
+    return `<div class="mt-2 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold text-emerald-900">PostEx Live Timeline (${tid})</span>
+        <button type="button" onclick="syncOrderPostExTimeline('${order.id || order.orderCode}', '${tid}')" class="px-2.5 py-1 rounded bg-emerald-700 text-white text-[10px] font-bold hover:bg-emerald-800">Sync PostEx</button>
+      </div>
+      <ul class="space-y-1.5 border-l-2 border-emerald-300 pl-3">${itemsHtml}</ul>
+    </div>`;
+  };
+
+  // Enforce strict order action button visibility:
+  // - Once Dispatched/Confirmed: NO Cancel button
+  // - Once Delivered: ONLY Delete button (NO Confirm, NO Cancel)
+  window.enforceOrderRowButtons = function() {
+    document.querySelectorAll('[data-order-row], .order-card, tr[data-order-id]').forEach(row => {
+      const statusText = (row.getAttribute('data-status') || row.textContent || '').toLowerCase();
+      const isDelivered = statusText.includes('delivered');
+      const isDispatched = statusText.includes('dispatched') || statusText.includes('confirmed');
+      row.querySelectorAll('button').forEach(btn => {
+        const lbl = (btn.textContent || '').toLowerCase();
+        if (isDelivered) {
+          if (!lbl.includes('delete')) btn.style.display = 'none';
+        } else if (isDispatched) {
+          if (lbl.includes('cancel')) btn.style.display = 'none';
+        }
+      });
+    });
+  };
+
+  const origSwitchTab = window.switchTab;
+  if (typeof origSwitchTab === 'function') {
+    window.switchTab = function(tab) {
+      origSwitchTab(tab);
+      const recPanel = document.getElementById('panel-recycle');
+      if (recPanel) recPanel.classList.toggle('hidden', tab !== 'recycle');
+      if (tab === 'recycle') renderRecycleBinUI();
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    window.purgeExpiredRecycleBin();
+    window.enforceOrderRowButtons();
+  });
+})();
+</script>
+
+</body></html>`);
       printWin.document.close();
     };
 
