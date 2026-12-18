@@ -928,7 +928,17 @@
         const remoteOrders = snap.docs.map(d => ({ id: d.id, isCloud: true, ...d.data() }));
         const remoteCodes = new Set(remoteOrders.map(o => o.orderCode));
         combined = [...remoteOrders, ...localList.filter(o => !remoteCodes.has(o.orderCode))];
-      } catch (err) { combined = localList; }
+      } catch (err) {
+        try {
+          const snapFallback = await getDocs(collection(db, "orders"));
+          const remoteOrders = snapFallback.docs.map(d => ({ id: d.id, isCloud: true, ...d.data() }));
+          const remoteCodes = new Set(remoteOrders.map(o => o.orderCode));
+          combined = [...remoteOrders, ...localList.filter(o => !remoteCodes.has(o.orderCode))];
+        } catch (_) {
+          combined = localList;
+          if (combined.length === 0) window.showToast("Cloud orders sync issue — check Firestore rules/network");
+        }
+      }
 
       if (knownOrderCodes.size > 0) {
         const brandNew = combined.find(o => o.orderCode && !knownOrderCodes.has(o.orderCode) && o.status === 'Pending');
