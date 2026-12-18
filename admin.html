@@ -301,7 +301,12 @@
           <input type="text" id="sale-event-name" list="sale-presets" required placeholder="Sale Name (e.g., 11.11 Sale, New Year Sale)" class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
           <datalist id="sale-presets"><option value="11.11 Sale"></option><option value="New Year Sale"></option><option value="Winter Clearance Sale"></option><option value="Weekend Flash Sale"></option></datalist>
           <select id="sale-disc-type" class="px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select>
-          <input type="number" id="sale-disc-val" min="0" placeholder="Discount" class="w-28 px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
+          <input type="number" id="sale-disc-val" min="0" placeholder="Discount" class="w-24 px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] text-xs font-bold cursor-pointer">
+            <input type="checkbox" id="sale-timer-enabled" checked class="rounded text-brand-maroon" />
+            <span>⏱️ Timer ON</span>
+          </label>
+          <input type="number" id="sale-timer-hours" min="1" max="720" value="24" placeholder="Hours" title="Timer duration in hours" class="w-20 px-2.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold" />
           <button type="submit" class="px-4 py-2 rounded-xl bg-brand-teal hover:bg-[#022c22] text-white text-xs font-bold">Launch Sale</button>
           <button type="button" onclick="clearSaleEvent()" class="px-4 py-2 rounded-xl bg-red-600/10 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800 hover:bg-red-600 hover:text-white text-xs font-bold transition">Clear Sale</button>
         </form>
@@ -513,7 +518,7 @@
 
     let cloudOrders = []; let cloudNotifications = []; let cloudDresses = [];
     let suitOverrides = {}; let globalDiscount = { type: 'percent', value: 0 };
-    let saleEvent = { name: '', type: 'percent', value: 0 };
+    let saleEvent = { name: '', type: 'percent', value: 0, timerEnabled: true, timerEndTs: 0 };
     let spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
     let seasonMode = 'none'; let bgColorKey = 'dhaaga-rangrez'; let uiThemeKey = 'dhaaga-editorial';
     let knownOrderCodes = new Set(); let sharedAudioCtx = null;
@@ -994,7 +999,21 @@
       updateOrderLocalAndCloud(docId, { status: 'Delivered', trackingStageIdx: 4, trackingLocation: 'Customer Doorstep', trackingUpdatedAt: nowStr });
       window.showToast("Delivered ✓");
     };
-    window.adminCancelOrder = function(docId) { updateOrderLocalAndCloud(docId, { status: 'Cancelled' }); window.showToast("Cancelled ❌"); };
+    window.adminCancelOrder = function(docId) {
+      const target = cloudOrders.find(o => o.id === docId);
+      if (!target) return;
+      const isLocked = Boolean(target.confirmed || target.cancelLocked);
+      const warnMsg = isLocked
+        ? `Yeh order #${target.orderCode} pehle se CONFIRMED (Cancel Locked) hai! Kya aap phir bhi cancel karna chahte hain?`
+        : `Order #${target.orderCode} ko cancel karna chahte hain?`;
+      if (!confirm(warnMsg)) return;
+      const reason = prompt('Cancellation reason (optional):', '') || 'Cancelled by Admin';
+      const nowStr = new Date().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+      const hist = Array.isArray(target.statusHistory) ? [...target.statusHistory] : [];
+      hist.push({ status: 'Cancelled', note: reason, at: nowStr });
+      updateOrderLocalAndCloud(docId, { status: 'Cancelled', cancelReason: reason, statusHistory: hist });
+      window.showToast(`Cancelled #${target.orderCode} ❌`);
+    };
 
     window.adminDeleteOrder = function(docId) {
       const target = cloudOrders.find(o => o.id === docId); if (!target) return;
@@ -1229,8 +1248,22 @@
       }
     }
 
-    window.applySaleEvent = function(e) { e.preventDefault(); saleEvent = { name: document.getElementById('sale-event-name').value.trim(), type: document.getElementById('sale-disc-type').value, value: Math.max(0, Number(document.getElementById('sale-disc-val').value || 0)) }; persistCatalogConfigFast(`${saleEvent.name} active!`); };
-    window.clearSaleEvent = function() { saleEvent = { name: '', type: 'percent', value: 0 }; const inp = document.getElementById('sale-event-name'); if (inp) inp.value = ''; persistCatalogConfigFast("Sale cleared!"); };
+    window.applySaleEvent = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('sale-event-name').value.trim();
+      const type = document.getElementById('sale-disc-type').value;
+      const value = Math.max(0, Number(document.getElementById('sale-disc-val').value || 0));
+      const timerEnabled = document.getElementById('sale-timer-enabled')?.checked !== false;
+      const hours = Math.max(1, Number(document.getElementById('sale-timer-hours')?.value || 24));
+      const timerEndTs = timerEnabled ? (Date.now() + hours * 3600 * 1000) : 0;
+      saleEvent = { name, type, value, timerEnabled, timerEndTs };
+      persistCatalogConfigFast(`${saleEvent.name} active!${timerEnabled ? ` (Timer: ${hours}h ON)` : ' (Timer OFF)'}`);
+    };
+    window.clearSaleEvent = function() {
+      saleEvent = { name: '', type: 'percent', value: 0, timerEnabled: false, timerEndTs: 0 };
+      const inp = document.getElementById('sale-event-name'); if (inp) inp.value = '';
+      persistCatalogConfigFast("Sale & Timer cleared!");
+    };
     window.applyGlobalDiscount = function(e) { e.preventDefault(); globalDiscount = { type: document.getElementById('global-disc-type').value, value: Math.max(0, Number(document.getElementById('global-disc-val').value || 0)) }; persistCatalogConfigFast("Global discount applied! 🏷️"); };
     window.removeGlobalDiscount = function() { globalDiscount = { type: 'percent', value: 0 }; Object.keys(suitOverrides).forEach(k => { if (suitOverrides[k]) suitOverrides[k].discount = null; }); persistCatalogConfigFast("All discounts removed!"); };
 
@@ -1293,7 +1326,14 @@
 
     function renderSuitControls() {
       const saleEl = document.getElementById('sale-event-status');
-      if (saleEl) saleEl.textContent = saleEvent && saleEvent.name ? `Active: ${saleEvent.name}${saleEvent.value > 0 ? ` (${saleEvent.value}${saleEvent.type === 'percent' ? '% Off' : ' Rs. Off'})` : ''}` : 'No Active Sale';
+      if (saleEl) {
+        if (saleEvent && saleEvent.name) {
+          const timerTxt = saleEvent.timerEnabled !== false ? ' • ⏱️ Timer ON' : ' • Timer OFF';
+          saleEl.textContent = `Active: ${saleEvent.name}${saleEvent.value > 0 ? ` (${saleEvent.value}${saleEvent.type === 'percent' ? '% Off' : ' Rs. Off'})` : ''}${timerTxt}`;
+        } else {
+          saleEl.textContent = 'No Active Sale';
+        }
+      }
       const statusEl = document.getElementById('global-discount-status');
       if (statusEl) statusEl.textContent = globalDiscount && globalDiscount.value > 0 ? `Active: ${globalDiscount.value}${globalDiscount.type === 'percent' ? '% Off' : ' Rs. Off'} All` : 'No Global Discount';
 
