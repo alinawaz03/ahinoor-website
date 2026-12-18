@@ -3059,26 +3059,55 @@
     loadCloudCatalogData();
   
     window.ALERT_EMAIL_CONFIG = { enabled: false, toEmail: '', serviceId: '', templateId: '', publicKey: '' };
+    window.FALLBACK_ALERT_EMAIL_CONFIG = { enabled: false, toEmail: '', serviceId: '', templateId: '', publicKey: '' };
+
+    function normalizeAlertCfg(raw) {
+      const c = (raw && typeof raw === 'object') ? raw : {};
+      const fb = window.FALLBACK_ALERT_EMAIL_CONFIG || {};
+      const merged = {
+        enabled: c.enabled !== undefined ? Boolean(c.enabled) : Boolean(fb.enabled),
+        toEmail: (c.toEmail || fb.toEmail || '').trim(),
+        serviceId: (c.serviceId || fb.serviceId || '').trim(),
+        templateId: (c.templateId || fb.templateId || '').trim(),
+        publicKey: (c.publicKey || fb.publicKey || '').trim()
+      };
+      if (!merged.enabled && merged.toEmail && merged.serviceId && merged.templateId && merged.publicKey) {
+        merged.enabled = true;
+      }
+      return merged;
+    }
+
     try {
       const cachedAlert = JSON.parse(localStorage.getItem('ahinoor_alert_email_cfg') || 'null');
-      if (cachedAlert && typeof cachedAlert === 'object') window.ALERT_EMAIL_CONFIG = { ...window.ALERT_EMAIL_CONFIG, ...cachedAlert };
-    } catch (_) {}
+      window.ALERT_EMAIL_CONFIG = normalizeAlertCfg(cachedAlert);
+    } catch (_) {
+      window.ALERT_EMAIL_CONFIG = normalizeAlertCfg(null);
+    }
 
     async function loadAlertEmailConfig() {
       try {
         const snap = await getDoc(doc(db, "settings", "alert_config"));
         if (snap.exists()) {
-          window.ALERT_EMAIL_CONFIG = { ...window.ALERT_EMAIL_CONFIG, ...snap.data() };
+          window.ALERT_EMAIL_CONFIG = normalizeAlertCfg({ ...window.ALERT_EMAIL_CONFIG, ...snap.data() });
           try { localStorage.setItem('ahinoor_alert_email_cfg', JSON.stringify(window.ALERT_EMAIL_CONFIG)); } catch (_) {}
+        } else {
+          window.ALERT_EMAIL_CONFIG = normalizeAlertCfg(window.ALERT_EMAIL_CONFIG);
         }
-      } catch (_) {}
+      } catch (_) {
+        window.ALERT_EMAIL_CONFIG = normalizeAlertCfg(window.ALERT_EMAIL_CONFIG);
+      }
     }
     loadAlertEmailConfig();
 
     window.sendOrderAlertEmail = async function(orderObj) {
-      const cfg = window.ALERT_EMAIL_CONFIG || {};
+      let cfg = normalizeAlertCfg(window.ALERT_EMAIL_CONFIG);
+      if (!cfg.toEmail || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) {
+        await loadAlertEmailConfig();
+        cfg = normalizeAlertCfg(window.ALERT_EMAIL_CONFIG);
+      }
       if (!cfg.enabled || !cfg.toEmail || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) return;
       const itemsText = (orderObj.items || []).map(i => `${i.title} (${i.size || 'Standard'}) x${i.qty || 1}`).join(', ');
+      const safeAddress = String(orderObj.address || '').slice(0, 500);
       const payload = {
         service_id: cfg.serviceId,
         template_id: cfg.templateId,
@@ -3089,7 +3118,7 @@
           customer_name: orderObj.customerName || '',
           customer_phone: orderObj.phone || '',
           customer_email: orderObj.customerEmail || '',
-          address: orderObj.address || '',
+          address: safeAddress,
           items: itemsText,
           total: orderObj.total ? window.formatPKR(orderObj.total) : 'Price Via WhatsApp',
           order_type: orderObj.orderType || 'catalog',
@@ -3097,13 +3126,18 @@
         }
       };
       try {
-        await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
           keepalive: true
         });
-      } catch (_) {}
+        if (!res.ok) {
+          console.warn('EmailJS order alert failed:', res.status);
+        }
+      } catch (err) {
+        console.warn('EmailJS order alert error:', err);
+      }
     };
 
   </script>
