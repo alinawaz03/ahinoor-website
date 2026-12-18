@@ -2733,7 +2733,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, doc, query, where, limit, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, doc, query, where, limit, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCl1OcFNYv-7-iB4Gf2WbQO3Jw-1ipE4ww",
@@ -2858,6 +2858,7 @@
       if (onSuccess) onSuccess();
       window.showOrderReceipt(orderCode, orderData.customerName, phoneVal, orderData.address, orderData.items, orderData.total);
       if (window.sendSilentAdminWhatsAppAlert) window.sendSilentAdminWhatsAppAlert(orderCode, { ...orderData, customerEmail: emailVal });
+      if (window.sendOrderAlertEmail) window.sendOrderAlertEmail(newOrderObj);
       Promise.allSettled([
         addDoc(collection(db, "orders"), {
           orderCode: newOrderObj.orderCode, customerName: newOrderObj.customerName, customerEmail: newOrderObj.customerEmail,
@@ -3056,6 +3057,55 @@
     }
 
     loadCloudCatalogData();
+  
+    window.ALERT_EMAIL_CONFIG = { enabled: false, toEmail: '', serviceId: '', templateId: '', publicKey: '' };
+    try {
+      const cachedAlert = JSON.parse(localStorage.getItem('ahinoor_alert_email_cfg') || 'null');
+      if (cachedAlert && typeof cachedAlert === 'object') window.ALERT_EMAIL_CONFIG = { ...window.ALERT_EMAIL_CONFIG, ...cachedAlert };
+    } catch (_) {}
+
+    async function loadAlertEmailConfig() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "alert_config"));
+        if (snap.exists()) {
+          window.ALERT_EMAIL_CONFIG = { ...window.ALERT_EMAIL_CONFIG, ...snap.data() };
+          try { localStorage.setItem('ahinoor_alert_email_cfg', JSON.stringify(window.ALERT_EMAIL_CONFIG)); } catch (_) {}
+        }
+      } catch (_) {}
+    }
+    loadAlertEmailConfig();
+
+    window.sendOrderAlertEmail = async function(orderObj) {
+      const cfg = window.ALERT_EMAIL_CONFIG || {};
+      if (!cfg.enabled || !cfg.toEmail || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) return;
+      const itemsText = (orderObj.items || []).map(i => `${i.title} (${i.size || 'Standard'}) x${i.qty || 1}`).join(', ');
+      const payload = {
+        service_id: cfg.serviceId,
+        template_id: cfg.templateId,
+        user_id: cfg.publicKey,
+        template_params: {
+          to_email: cfg.toEmail,
+          order_id: orderObj.orderCode || '',
+          customer_name: orderObj.customerName || '',
+          customer_phone: orderObj.phone || '',
+          customer_email: orderObj.customerEmail || '',
+          address: orderObj.address || '',
+          items: itemsText,
+          total: orderObj.total ? window.formatPKR(orderObj.total) : 'Price Via WhatsApp',
+          order_type: orderObj.orderType || 'catalog',
+          time_str: orderObj.timeStr || ''
+        }
+      };
+      try {
+        await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        });
+      } catch (_) {}
+    };
+
   </script>
 </body>
 </html>
