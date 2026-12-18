@@ -134,8 +134,7 @@
       <button type="button" id="admin-tab-manage" onclick="switchAdminTab('manage')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">🛠️ Manage</button>
       <button type="button" id="admin-tab-dress" onclick="switchAdminTab('dress')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">👗 Add Dress</button>
       <button type="button" id="admin-tab-bulk" onclick="switchAdminTab('bulk')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">⚡ Auto Loader</button>
-      <button type="button" id="admin-tab-alerts" onclick="switchAdminTab('alerts')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">✉️ Email Alerts</button>
-      <button type="button" id="admin-tab-password" onclick="switchAdminTab('password')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">🔑 Password</button>
+<button type="button" id="admin-tab-password" onclick="switchAdminTab('password')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">🔑 Password</button>
     </div>
 
     <section id="admin-notifications-view" class="space-y-4">
@@ -170,7 +169,10 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-editorial text-xl sm:text-2xl font-bold">Booked Customer Orders</h2>
+        <div>
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold">Booked Customer Orders</h2>
+          <p id="admin-catalog-summary" class="text-[11px] text-brand-muted dark:text-[#a3b8b0]"></p>
+        </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="panel-undo-btn" onclick="undoDeletedOrder()" disabled class="px-3 py-2 rounded-xl bg-amber-400/20 text-amber-900 dark:text-amber-300 border border-amber-400/50 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">↩️ Undo</button>
           <button type="button" id="panel-redo-btn" onclick="redoDeletedOrder()" disabled class="px-3 py-2 rounded-xl bg-brand-teal/15 text-brand-teal dark:text-[#4ADE80] border border-brand-teal/40 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">↪️ Redo</button>
@@ -424,45 +426,7 @@
 
       <div id="bulk-preview-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
     </section>
-
-    
-    <section id="admin-alerts-wrap" class="hidden bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] max-w-xl space-y-4">
-      <div>
-        <h2 class="font-editorial text-xl sm:text-2xl font-bold">New Order Email Alerts (EmailJS)</h2>
-        <p class="text-xs text-brand-muted dark:text-[#a3b8b0] mt-1">Apni email aur EmailJS keys save karein — jaise hi koi order aayega, aapko email aa jayegi.</p>
-      </div>
-      <form id="admin-alerts-form" onsubmit="saveAlertEmailConfig(event)" class="space-y-3">
-        <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-          <input type="checkbox" id="alert-email-enabled" class="rounded text-brand-maroon" />
-          <span>Enable Email Alerts on New Order</span>
-        </label>
-        <div>
-          <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Your Alert Email (Inbox) *</label>
-          <input type="email" id="alert-to-email" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Service ID *</label>
-            <input type="text" id="alert-service-id" required placeholder="service_xxxxx" class="w-full px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-mono" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Template ID *</label>
-            <input type="text" id="alert-template-id" required placeholder="template_xxxxx" class="w-full px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-mono" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Public Key *</label>
-            <input type="text" id="alert-public-key" required placeholder="public_xxxxx" class="w-full px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-mono" />
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider">💾 Save Email Settings</button>
-          <button type="button" onclick="sendTestAlertEmail()" class="px-4 py-2.5 rounded-xl bg-brand-teal text-white text-xs font-bold">✉️ Send Test Email</button>
-          <button type="button" onclick="downloadEmailFallbackSnippet()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#262626] text-xs font-extrabold">⚡ 1-Click Fallback File</button>
-        </div>
-      </form>
-    </section>
-
-    <section id="admin-password-wrap" class="hidden bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] max-w-md">
+<section id="admin-password-wrap" class="hidden bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] max-w-md">
       <form id="admin-password-form" onsubmit="updateAdminPassword(event)" class="space-y-4">
         <h2 class="font-editorial text-xl font-bold">Change Admin Password</h2>
         <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Current Password *</label><input type="password" id="pw-current" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
@@ -2103,7 +2067,7 @@
 
     window.switchAdminTab = function(tab) {
       requestAnimationFrame(() => {
-        ['notifications', 'orders', 'ad', 'discounts', 'manage', 'dress', 'bulk', 'alerts', 'password'].forEach(t => {
+        ['notifications', 'orders', 'ad', 'discounts', 'manage', 'dress', 'bulk', 'password'].forEach(t => {
           const b = document.getElementById('admin-tab-' + t);
           if (b) { b.classList.toggle('bg-brand-maroon', t === tab); b.classList.toggle('text-white', t === tab); b.classList.toggle('bg-white', t !== tab); }
         });
@@ -2114,8 +2078,7 @@
         document.getElementById('admin-manage-view').classList.toggle('hidden', tab !== 'manage');
         document.getElementById('admin-dress-form-wrap').classList.toggle('hidden', tab !== 'dress');
         document.getElementById('admin-bulk-view').classList.toggle('hidden', tab !== 'bulk');
-        document.getElementById('admin-alerts-wrap').classList.toggle('hidden', tab !== 'alerts');
-        document.getElementById('admin-password-wrap').classList.toggle('hidden', tab !== 'password');
+document.getElementById('admin-password-wrap').classList.toggle('hidden', tab !== 'password');
       });
     };
 
@@ -2166,116 +2129,16 @@
     }
     ['click', 'keydown', 'scroll'].forEach(ev => document.addEventListener(ev, resetAdminIdleTimer, { passive: true }));
 
-  
-    let alertEmailConfig = { enabled: false, toEmail: '', serviceId: '', templateId: '', publicKey: '' };
-
-    function hydrateAlertEmailUI() {
-      try {
-        const c = JSON.parse(localStorage.getItem('ahinoor_alert_email_cfg') || 'null');
-        if (c) alertEmailConfig = { ...alertEmailConfig, ...c };
-      } catch (_) {}
-      const en = document.getElementById('alert-email-enabled');
-      const to = document.getElementById('alert-to-email');
-      const sv = document.getElementById('alert-service-id');
-      const tm = document.getElementById('alert-template-id');
-      const pk = document.getElementById('alert-public-key');
-      if (en) en.checked = Boolean(alertEmailConfig.enabled);
-      if (to) to.value = alertEmailConfig.toEmail || '';
-      if (sv) sv.value = alertEmailConfig.serviceId || '';
-      if (tm) tm.value = alertEmailConfig.templateId || '';
-      if (pk) pk.value = alertEmailConfig.publicKey || '';
+    function refreshCatalogSummaryBar() {
+      const el = document.getElementById('admin-catalog-summary');
+      if (!el) return;
+      const all = getAllCombinedSuits();
+      const sold = all.filter(s => s.soldOut).length;
+      const newCount = all.filter(s => s.isNew).length;
+      el.textContent = `Catalog: ${all.length} suits · ${newCount} New Arrivals · ${sold} Sold Out`;
     }
-
-    async function syncAlertEmailFromCloud() {
-      hydrateAlertEmailUI();
-      try {
-        const snap = await getDoc(doc(db, "settings", "alert_config"));
-        if (snap.exists()) {
-          alertEmailConfig = { ...alertEmailConfig, ...snap.data() };
-          try { localStorage.setItem('ahinoor_alert_email_cfg', JSON.stringify(alertEmailConfig)); } catch (_) {}
-          hydrateAlertEmailUI();
-        }
-      } catch (_) {}
-    }
-
-    window.saveAlertEmailConfig = async function(e) {
-      e.preventDefault();
-      alertEmailConfig = {
-        enabled: Boolean(document.getElementById('alert-email-enabled')?.checked),
-        toEmail: (document.getElementById('alert-to-email')?.value || '').trim(),
-        serviceId: (document.getElementById('alert-service-id')?.value || '').trim(),
-        templateId: (document.getElementById('alert-template-id')?.value || '').trim(),
-        publicKey: (document.getElementById('alert-public-key')?.value || '').trim()
-      };
-      try { localStorage.setItem('ahinoor_alert_email_cfg', JSON.stringify(alertEmailConfig)); } catch (_) {}
-      try {
-        await setDoc(doc(db, "settings", "alert_config"), { ...alertEmailConfig, updatedAt: serverTimestamp() }, { merge: true });
-        window.showToast("Email alert settings saved! ✉️");
-      } catch (_) {
-        window.showToast("Saved locally (check Firestore rules for cloud sync)");
-      }
-    };
-
-    window.downloadEmailFallbackSnippet = function() {
-      const cfg = {
-        enabled: Boolean(document.getElementById('alert-email-enabled')?.checked ?? true),
-        toEmail: (document.getElementById('alert-to-email')?.value || alertEmailConfig.toEmail || '').trim(),
-        serviceId: (document.getElementById('alert-service-id')?.value || alertEmailConfig.serviceId || '').trim(),
-        templateId: (document.getElementById('alert-template-id')?.value || alertEmailConfig.templateId || '').trim(),
-        publicKey: (document.getElementById('alert-public-key')?.value || alertEmailConfig.publicKey || '').trim()
-      };
-      if (!cfg.toEmail || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) {
-        return window.showToast("Pehle Email, Service ID, Template ID aur Public Key bharein.");
-      }
-      const snippet = `window.FALLBACK_ALERT_EMAIL_CONFIG = ${JSON.stringify(cfg, null, 2)};
-window.ALERT_EMAIL_CONFIG = { ...window.FALLBACK_ALERT_EMAIL_CONFIG };
-`;
-      const blob = new Blob([snippet], { type: 'application/javascript;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'ahinoor_email_fallback_config.js';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      window.showToast("1-click fallback config downloaded ✓");
-    };
-
-    window.sendTestAlertEmail = async function() {
-      const cfg = {
-        enabled: true,
-        toEmail: (document.getElementById('alert-to-email')?.value || alertEmailConfig.toEmail || '').trim(),
-        serviceId: (document.getElementById('alert-service-id')?.value || alertEmailConfig.serviceId || '').trim(),
-        templateId: (document.getElementById('alert-template-id')?.value || alertEmailConfig.templateId || '').trim(),
-        publicKey: (document.getElementById('alert-public-key')?.value || alertEmailConfig.publicKey || '').trim()
-      };
-      if (!cfg.toEmail || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) {
-        return window.showToast("Pehle Email, Service ID, Template ID aur Public Key bharein.");
-      }
-      try {
-        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service_id: cfg.serviceId,
-            template_id: cfg.templateId,
-            user_id: cfg.publicKey,
-            template_params: {
-              to_email: cfg.toEmail,
-              order_id: 'AHN-TEST',
-              customer_name: 'Test Customer',
-              customer_phone: '03000000000',
-              items: 'Test Suit x1',
-              total: 'Rs 2,650'
-            }
-          })
-        });
-        window.showToast(res.ok ? "Test email sent! Inbox/Spam check karein ✓" : "EmailJS error — keys check karein.");
-      } catch (_) {
-        window.showToast("Network error sending test email.");
-      }
-    };
-
-    syncAlertEmailFromCloud();
+    const _origRenderSuit = renderSuitControls;
+    renderSuitControls = function() { _origRenderSuit(); refreshCatalogSummaryBar(); };
 
   </script>
 </body>
