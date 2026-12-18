@@ -265,6 +265,22 @@
       100% { transform: translate3d(-50%, 0, 0); }
     }
 
+  
+    @keyframes heroDressEnter {
+      0% { opacity: 0; transform: translate3d(26px, 8px, 0) scale(0.95); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes heroCopyEnter {
+      0% { opacity: 0; transform: translate3d(-14px, 6px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero-dress-anim {
+      animation: heroDressEnter 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-copy-anim {
+      animation: heroCopyEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-[#065f46] selection:text-white relative pb-16 lg:pb-0" data-ui-theme="dhaaga-editorial">
@@ -398,7 +414,7 @@
         <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_32%,rgba(240,212,138,0.22),transparent_55%)]" aria-hidden="true"></div>
         <div class="relative mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 py-8 pb-12 sm:py-10 flex items-center">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center w-full">
-            <div class="lg:col-span-6 space-y-3 sm:space-y-4">
+            <div id="hero-slide0-copy" class="lg:col-span-6 space-y-3 sm:space-y-4">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="hero-promo-pill" class="inline-flex items-center gap-1.5 rounded-full bg-white/15 backdrop-blur-xs border border-[#f0d48a]/40 px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#f0d48a]">
                   Handcrafted Stitched Suits · Free Delivery Pakistan
@@ -407,10 +423,10 @@
                   Royal Edit
                 </span>
               </div>
-              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.06] tracking-tight">
+              <h1 id="hero-slide0-title" class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.06] tracking-tight">
                 AHINOOR Stitched &amp; <span class="text-[#f0d48a] italic">Embroidered Suits</span>
               </h1>
-              <p class="text-white/85 text-xs sm:text-[15px] max-w-lg leading-relaxed">
+              <p id="hero-slide0-desc" class="text-white/85 text-xs sm:text-[15px] max-w-lg leading-relaxed">
                 Ladies aur choti bacchiyon ke liye high-grade fabric par behtareen silai aur delicate floral embroidery. Ready-to-wear stitched suits, custom naap &amp; 100% Free Delivery across Pakistan.
               </p>
               <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -425,20 +441,23 @@
                 </button>
               </div>
             </div>
-            <div class="hidden sm:grid lg:col-span-6 grid-cols-3 gap-3 items-center">
-              <div onclick="openProductModal(101)" class="cursor-pointer group rounded-2xl overflow-hidden border border-[#f0d48a]/35 bg-white/10 p-1.5 shadow-xl -rotate-2 hover:rotate-0 transition duration-300">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white">
-                  <img src="1000827972.jpg" alt="Rose Pink Daisy Embroidered Co-ord" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div id="hero-slide0-dresses" class="hidden sm:grid lg:col-span-6 grid-cols-3 gap-3 items-center">
+              <div id="hero-slot-card-0" onclick="openHeroSlotProduct(0)" class="cursor-pointer group rounded-2xl overflow-hidden border border-[#f0d48a]/35 bg-white/10 p-1.5 shadow-xl -rotate-2 hover:rotate-0 transition duration-300">
+                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white relative">
+                  <img id="hero-slot-img-0" src="1000827972.jpg" alt="Featured Dress 1" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <span id="hero-slot-label-0" class="absolute bottom-1.5 inset-x-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[9px] font-bold text-[#f0d48a] truncate text-center">Co-ord</span>
                 </div>
               </div>
-              <div onclick="openProductModal(105)" class="cursor-pointer group rounded-2xl overflow-hidden border border-[#f0d48a]/60 bg-white/15 p-1.5 shadow-2xl scale-105 z-10 hover:scale-[1.08] transition duration-300">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white">
-                  <img src="1000827976.jpg" alt="Olive Green Pleated Collar Co-ord" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <div id="hero-slot-card-1" onclick="openHeroSlotProduct(1)" class="cursor-pointer group rounded-2xl overflow-hidden border border-[#f0d48a]/60 bg-white/15 p-1.5 shadow-2xl scale-105 z-10 hover:scale-[1.08] transition duration-300">
+                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white relative">
+                  <img id="hero-slot-img-1" src="1000827976.jpg" alt="Featured Dress 2" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <span id="hero-slot-label-1" class="absolute bottom-1.5 inset-x-1.5 rounded-md bg-[#022c22]/85 px-1.5 py-0.5 text-[9px] font-bold text-[#f0d48a] truncate text-center">Signature</span>
                 </div>
               </div>
-              <div onclick="openProductModal(104)" class="cursor-pointer group rounded-2xl overflow-hidden border border-[#f0d48a]/35 bg-white/10 p-1.5 shadow-xl rotate-2 hover:rotate-0 transition duration-300">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white">
-                  <img src="1000827975.jpg" alt="Pastel Pink Blossom Embroidered Frock" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <div id="hero-slot-card-2" onclick="openHeroSlotProduct(2)" class="cursor-pointer group rounded-2xl overflow-hidden border border-[#f0d48a]/35 bg-white/10 p-1.5 shadow-xl rotate-2 hover:rotate-0 transition duration-300">
+                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white relative">
+                  <img id="hero-slot-img-2" src="1000827975.jpg" alt="Featured Dress 3" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <span id="hero-slot-label-2" class="absolute bottom-1.5 inset-x-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[9px] font-bold text-[#f0d48a] truncate text-center">Frock</span>
                 </div>
               </div>
             </div>
@@ -2592,32 +2611,114 @@
       } catch (_) {}
     }
 
+    const HERO_COPY_SLIDES = [
+      {
+        title: 'AHINOOR Stitched &amp; <span class="text-[#f0d48a] italic">Embroidered Suits</span>',
+        desc: 'Ladies aur choti bacchiyon ke liye high-grade fabric par behtareen silai aur delicate floral embroidery. Ready-to-wear stitched suits, custom naap &amp; 100% Free Delivery across Pakistan.'
+      },
+      {
+        title: 'Handcrafted <span class="text-[#f0d48a] italic">Pret &amp; Co-ords</span>',
+        desc: 'Har dress piece-by-piece check ho kar tayyar hota hai. Soft Cotton, Lawn, Khaddar aur Dhanak mein neat finishing aur Cash on Delivery.'
+      },
+      {
+        title: 'Bespoke Naap &amp; <span class="text-[#f0d48a] italic">Festive Edit</span>',
+        desc: 'Apni marzi ki age, fabric aur embroidery ke sath custom stitching book karein ya ready articles mein se pasandeeda suit foran order karein.'
+      }
+    ];
+
+    let heroDressBatchIdx = 0;
+    let heroCopyIdx = 0;
+    let heroDressBatchIds = [101, 105, 104];
+    let heroDressTimer = null;
+    let heroCopyTimer = null;
+
+    function getHeroDressBatches() {
+      const list = Array.isArray(window.PRODUCTS) && window.PRODUCTS.length > 0 ? window.PRODUCTS : BASE_PRODUCTS;
+      const batches = [];
+      for (let i = 0; i < list.length; i += 3) {
+        const chunk = list.slice(i, i + 3);
+        if (chunk.length < 3 && list.length >= 3) {
+          for (let j = 0; chunk.length < 3; j++) chunk.push(list[j % list.length]);
+        }
+        batches.push(chunk);
+      }
+      return batches.length ? batches : [[BASE_PRODUCTS[0], BASE_PRODUCTS[1], BASE_PRODUCTS[2]]];
+    }
+
+    window.openHeroSlotProduct = function(slotIdx) {
+      const pid = heroDressBatchIds[slotIdx];
+      if (pid !== undefined && pid !== null) openProductModal(pid);
+    };
+
+    function renderHeroDressBatch(animate = true) {
+      const batches = getHeroDressBatches();
+      heroDressBatchIdx = heroDressBatchIdx % batches.length;
+      const batch = batches[heroDressBatchIdx];
+      heroDressBatchIds = batch.map(p => p.id);
+
+      for (let i = 0; i < 3; i++) {
+        const item = batch[i] || batch[0];
+        const card = document.getElementById('hero-slot-card-' + i);
+        const img = document.getElementById('hero-slot-img-' + i);
+        const lbl = document.getElementById('hero-slot-label-' + i);
+        if (img && item && item.image) {
+          img.src = item.image;
+          img.alt = item.title || 'AHINOOR Dress';
+        }
+        if (lbl && item) {
+          lbl.textContent = item.title || 'AHINOOR';
+        }
+        if (card && animate) {
+          card.classList.remove('hero-dress-anim');
+          void card.offsetWidth;
+          card.classList.add('hero-dress-anim');
+        }
+      }
+    }
+
+    function renderHeroLeftCopy(animate = true) {
+      const slide = HERO_COPY_SLIDES[heroCopyIdx % HERO_COPY_SLIDES.length];
+      const titleEl = document.getElementById('hero-slide0-title');
+      const descEl = document.getElementById('hero-slide0-desc');
+      const copyWrap = document.getElementById('hero-slide0-copy');
+      if (titleEl) titleEl.innerHTML = slide.title;
+      if (descEl) descEl.innerHTML = slide.desc;
+      if (copyWrap && animate) {
+        copyWrap.classList.remove('hero-copy-anim');
+        void copyWrap.offsetWidth;
+        copyWrap.classList.add('hero-copy-anim');
+      }
+    }
+
     function syncHeroSlideThumbnails() {
-      const heroMap = [
-        ['#hero-banner-slide-0 img[alt*="Rose Pink"]', 101],
-        ['#hero-banner-slide-0 img[alt*="Olive Green"]', 105],
-        ['#hero-banner-slide-0 img[alt*="Pastel Pink"]', 104],
-        ['#hero-banner-slide-1 img[alt*="Deep Maroon"]', 102],
-        ['#hero-banner-slide-1 img[alt*="Mustard Yellow"]', 107],
-        ['#hero-banner-slide-1 img[alt*="Blossom Pink"]', 2],
-        ['#hero-banner-slide-2 img[alt*="Lavender Mist"]', 3],
-        ['#hero-banner-slide-2 img[alt*="Festive Threadwork"]', 7],
-        ['#hero-banner-slide-2 img[alt*="Beige Sand"]', 9]
-      ];
-      heroMap.forEach(([sel, id]) => {
-        const img = document.querySelector(sel);
-        const prod = window.PRODUCTS.find(p => String(p.id) === String(id));
-        if (img && prod && prod.image) img.src = prod.image;
-      });
+      renderHeroDressBatch(false);
+      renderHeroLeftCopy(false);
     }
     window.syncHeroSlideThumbnails = syncHeroSlideThumbnails;
+
+    function startIndependentHeroRotators() {
+      if (heroDressTimer) clearInterval(heroDressTimer);
+      if (heroCopyTimer) clearInterval(heroCopyTimer);
+      heroDressTimer = setInterval(() => {
+        if (!isHeroPaused) {
+          heroDressBatchIdx += 1;
+          renderHeroDressBatch(true);
+        }
+      }, 3600);
+      heroCopyTimer = setInterval(() => {
+        if (!isHeroPaused) {
+          heroCopyIdx = (heroCopyIdx + 1) % HERO_COPY_SLIDES.length;
+          renderHeroLeftCopy(true);
+        }
+      }, 10000);
+    }
 
     hydrateFromLocalCacheFirst();
     window.applyStoreVisualThemes(window.BG_COLOR_KEY, window.UI_THEME_KEY);
     window.applySeasonalAnimation();
     renderProducts('all'); populateCustomArticleSelect(); syncCategoryCircleImages(); syncHeroSlideThumbnails();
     renderSaleAdvertisement(); renderSpotlightArticleAd(); updateCartUI(); updateWishlistUI();
-    showReview(0, false); startReviewAutoFlip(); window.showHeroBanner(0); startHeroBannerAuto();
+    showReview(0, false); startReviewAutoFlip(); window.showHeroBanner(0); startHeroBannerAuto(); startIndependentHeroRotators();
   </script>
 
   <script type="module">
