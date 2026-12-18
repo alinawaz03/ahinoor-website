@@ -9,7 +9,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -17,11 +17,11 @@
         extend: {
           colors: {
             brand: {
-              maroon: '#6A2338', maroonDark: '#2E1119', cream: '#F5F2EC', sand: '#EBE6DC',
-              gold: '#9E7B3E', charcoal: '#242021', muted: '#6B6365', teal: '#176B58'
+              maroon: '#065f46', maroonDark: '#022c22', cream: '#ffffff', sand: '#fafafa',
+              gold: '#a16207', goldLight: '#f0d48a', charcoal: '#262626', muted: '#525252', teal: '#166534'
             }
           },
-          fontFamily: { serif: ['"Playfair Display"', 'Georgia', 'serif'], sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+          fontFamily: { serif: ['"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['"Inter"', '"Plus Jakarta Sans"', 'sans-serif'] }
         }
       }
     };
@@ -29,19 +29,19 @@
   </script>
   <style>
     :root {
-      --adm-bg: #FAF7F2;
-      --adm-bg-dark: #171311;
-      --adm-primary: #7A2E2E;
-      --adm-primary-dark: #2A1414;
-      --adm-accent: #B8863B;
-      --adm-card: #FFFFFF;
-      --adm-card-dark: #241A1E;
-      --adm-border: #DFD7C8;
+      --adm-bg: #ffffff;
+      --adm-bg-dark: #0f1715;
+      --adm-primary: #065f46;
+      --adm-primary-dark: #022c22;
+      --adm-accent: #a16207;
+      --adm-card: #ffffff;
+      --adm-card-dark: #18221e;
+      --adm-border: #e5e5e5;
     }
     body {
       background-color: var(--adm-bg);
-      color: #242021;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #262626;
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       transition: background-color 0.3s ease, color 0.25s ease;
     }
@@ -50,8 +50,9 @@
     .bg-brand-maroon { background-color: var(--adm-primary) !important; }
     .text-brand-maroon { color: var(--adm-primary) !important; }
     .border-brand-maroon { border-color: var(--adm-primary) !important; }
-    .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
-    body[data-ui-theme="dhaaga-editorial"] .rounded-2xl, body[data-ui-theme="dhaaga-editorial"] .rounded-3xl { border-color: rgba(184, 134, 59, 0.28); }
+    .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    body[data-ui-theme="dhaaga-editorial"] .rounded-2xl, body[data-ui-theme="dhaaga-editorial"] .rounded-3xl { border-color: #e5e5e5; box-shadow: 0 1px 2px #1c19170d, 0 10px 30px -18px #064e3b24; }
+    .dark body[data-ui-theme="dhaaga-editorial"] .rounded-2xl, .dark body[data-ui-theme="dhaaga-editorial"] .rounded-3xl { border-color: #1f332c; }
     button, a, select, input { touch-action: manipulation; }
     #admin-anim-preview-stage { position: relative; overflow: hidden; }
     @keyframes prevFloatUp { 0% { transform: translateY(110%) scale(0.7); opacity: 0; } 25% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { transform: translateY(-20%) scale(1.15); opacity: 0; } }
@@ -60,22 +61,22 @@
     @keyframes prevPetal { 0% { transform: translate(0, -15%) rotate(0deg); opacity: 0; } 20% { opacity: 0.95; } 100% { transform: translate(28px, 125%) rotate(300deg); opacity: 0; } }
   </style>
 </head>
-<body class="min-h-screen antialiased">
+<body class="min-h-screen antialiased" data-ui-theme="dhaaga-editorial">
 
-  <header class="bg-brand-maroon text-white shadow-md sticky top-0 z-30">
+  <header class="bg-brand-maroon text-white shadow-md sticky top-0 z-30 border-b border-white/10">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <a href="../index.html" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0">
-          <img src="../1000827919.jpg" onerror="this.src='https://placehold.co/80x80/6A2338/FFFFFF?text=A'" alt="Ahinoor" class="w-full h-full rounded-full object-contain" />
+        <a href="../index.html" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0 ring-2 ring-[#f0d48a]/60">
+          <img src="../1000827919.jpg" onerror="this.src='https://placehold.co/80x80/065f46/FFFFFF?text=A'" alt="Ahinoor" class="w-full h-full rounded-full object-contain" />
         </a>
         <div class="min-w-0">
-          <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#E5C687] block truncate">AHINOOR.ONLINE/ADMIN</span>
-          <h1 class="font-editorial text-base sm:text-xl font-bold leading-none truncate">Admin Center</h1>
+          <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-[#f0d48a] block truncate">AHINOOR.ONLINE/ADMIN</span>
+          <h1 class="font-editorial text-lg sm:text-2xl font-bold leading-none truncate">Admin Center</h1>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button type="button" onclick="playNewOrderTone(true)" class="px-2 sm:px-2.5 py-1.5 rounded-full bg-amber-400 text-brand-maroonDark hover:bg-amber-300 text-[11px] font-extrabold">🔊</button>
+        <button type="button" onclick="playNewOrderTone(true)" class="px-2 sm:px-2.5 py-1.5 rounded-full bg-[#f0d48a] text-brand-maroonDark hover:bg-amber-300 text-[11px] font-extrabold">🔊</button>
         <button type="button" onclick="toggleAdminTheme()" class="px-2 sm:px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold">🌙</button>
         <a href="../index.html" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold">← Store</a>
         <button type="button" id="admin-logout-btn" onclick="logoutAdmin()" class="hidden px-2.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-[11px] font-bold">Logout</button>
@@ -83,39 +84,39 @@
     </div>
   </header>
 
-  <div id="sticky-order-popup" class="hidden fixed bottom-4 left-4 right-4 sm:left-5 sm:right-auto z-50 max-w-sm bg-[#2E1119] text-white rounded-2xl border-2 border-[#E5C687] shadow-2xl p-4 space-y-3">
+  <div id="sticky-order-popup" class="hidden fixed bottom-4 left-4 right-4 sm:left-5 sm:right-auto z-50 max-w-sm bg-[#022c22] text-white rounded-2xl border-2 border-[#f0d48a] shadow-2xl p-4 space-y-3">
     <div class="flex items-start justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="text-xl animate-bounce">🔔</span>
-        <div><span class="text-[10px] font-extrabold uppercase tracking-widest text-[#E5C687] block">NEW ORDER ALERT</span><h4 id="popup-order-title" class="font-bold text-sm text-white">Order #AHN-0000</h4></div>
+        <div><span class="text-[10px] font-extrabold uppercase tracking-widest text-[#f0d48a] block">NEW ORDER ALERT</span><h4 id="popup-order-title" class="font-bold text-sm text-white">Order #AHN-0000</h4></div>
       </div>
       <button type="button" onclick="dismissStickyOrderPopup()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">✓ Seen</button>
     </div>
-    <p id="popup-order-desc" class="text-xs text-[#F5F2EC]/90 leading-snug"></p>
+    <p id="popup-order-desc" class="text-xs text-white/90 leading-snug"></p>
     <div class="flex gap-2 pt-1">
       <button type="button" onclick="openOrdersFromPopup()" class="flex-1 py-2 rounded-xl bg-[#25D366] text-white font-bold text-xs">View Order</button>
       <button type="button" onclick="dismissStickyOrderPopup()" class="px-3 py-2 rounded-xl bg-white/15 text-white font-bold text-xs">Dismiss</button>
     </div>
   </div>
 
-  <div id="undo-redo-toast-bar" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-auto z-50 bg-[#242021] text-white border border-[#E5C687]/60 rounded-2xl shadow-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+  <div id="undo-redo-toast-bar" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-auto z-50 bg-[#262626] text-white border border-[#f0d48a]/60 rounded-2xl shadow-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
     <span id="undo-redo-msg" class="font-semibold">Order deleted.</span>
     <div class="flex items-center gap-2">
-      <button type="button" id="toast-undo-btn" onclick="undoDeletedOrder()" class="hidden px-3 py-1.5 rounded-lg bg-amber-400 text-[#242021] font-extrabold hover:bg-amber-300 transition">↩️ Undo</button>
+      <button type="button" id="toast-undo-btn" onclick="undoDeletedOrder()" class="hidden px-3 py-1.5 rounded-lg bg-[#f0d48a] text-[#262626] font-extrabold hover:bg-amber-300 transition">↩️ Undo</button>
       <button type="button" id="toast-redo-btn" onclick="redoDeletedOrder()" class="hidden px-3 py-1.5 rounded-lg bg-brand-teal text-white font-extrabold hover:opacity-90 transition">↪️ Redo</button>
       <button type="button" onclick="hideUndoRedoToast()" class="text-white/60 hover:text-white font-bold px-1">✕</button>
     </div>
   </div>
 
   <main id="admin-login-view" class="max-w-md mx-auto px-4 py-12 sm:py-16">
-    <div class="bg-white dark:bg-[#241A1E] rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] p-6 sm:p-8 shadow-xl text-center space-y-5">
-      <div class="w-14 h-14 rounded-full bg-brand-maroon/10 dark:bg-[#322429] text-brand-maroon dark:text-[#E5C687] flex items-center justify-center mx-auto text-2xl">🔒</div>
+    <div class="bg-white dark:bg-[#18221e] rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] p-6 sm:p-8 shadow-xl text-center space-y-5">
+      <div class="w-14 h-14 rounded-full bg-brand-maroon/10 dark:bg-[#0f2922] text-brand-maroon dark:text-[#f0d48a] flex items-center justify-center mx-auto text-2xl">🔒</div>
       <div>
         <h2 class="font-editorial text-2xl font-bold">Admin Login</h2>
-        <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Authorized store owner access only.</p>
+        <p class="text-xs text-brand-muted dark:text-[#a3b8b0] mt-1">Authorized store owner access only.</p>
       </div>
       <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
-        <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm text-center focus:outline-none focus:border-brand-maroon" />
+        <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm text-center focus:outline-none focus:border-brand-maroon" />
         <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold">Incorrect admin password.</p>
         <button type="submit" id="admin-unlock-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">UNLOCK ADMIN DASHBOARD</button>
       </form>
@@ -123,25 +124,25 @@
   </main>
 
   <main id="admin-workspace-view" class="hidden max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
-    <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#DFD7C8] dark:border-[#3E2E33]">
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#e5e5e5] dark:border-[#1f332c]">
       <button type="button" id="admin-tab-notifications" onclick="switchAdminTab('notifications')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-brand-maroon text-white transition inline-flex items-center gap-1.5 shrink-0">
-        <span>🔔 Alerts</span><span id="notif-unread-badge" class="bg-amber-400 text-brand-maroonDark px-2 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
+        <span>🔔 Alerts</span><span id="notif-unread-badge" class="bg-[#f0d48a] text-brand-maroonDark px-2 py-0.5 rounded-full text-[10px] font-extrabold">0</span>
       </button>
-      <button type="button" id="admin-tab-orders" onclick="switchAdminTab('orders')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">📦 Orders</button>
-      <button type="button" id="admin-tab-ad" onclick="switchAdminTab('ad')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">📢 Ad &amp; Themes</button>
-      <button type="button" id="admin-tab-discounts" onclick="switchAdminTab('discounts')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">🏷️ Discounts</button>
-      <button type="button" id="admin-tab-manage" onclick="switchAdminTab('manage')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">🛠️ Manage</button>
-      <button type="button" id="admin-tab-dress" onclick="switchAdminTab('dress')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">👗 Add Dress</button>
-      <button type="button" id="admin-tab-bulk" onclick="switchAdminTab('bulk')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">⚡ Auto Loader</button>
-      <button type="button" id="admin-tab-password" onclick="switchAdminTab('password')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] transition shrink-0">🔑 Password</button>
+      <button type="button" id="admin-tab-orders" onclick="switchAdminTab('orders')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">📦 Orders</button>
+      <button type="button" id="admin-tab-ad" onclick="switchAdminTab('ad')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">📢 Ad &amp; Themes</button>
+      <button type="button" id="admin-tab-discounts" onclick="switchAdminTab('discounts')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">🏷️ Discounts</button>
+      <button type="button" id="admin-tab-manage" onclick="switchAdminTab('manage')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">🛠️ Manage</button>
+      <button type="button" id="admin-tab-dress" onclick="switchAdminTab('dress')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">👗 Add Dress</button>
+      <button type="button" id="admin-tab-bulk" onclick="switchAdminTab('bulk')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">⚡ Auto Loader</button>
+      <button type="button" id="admin-tab-password" onclick="switchAdminTab('password')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">🔑 Password</button>
     </div>
 
     <section id="admin-notifications-view" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div><h2 class="font-editorial text-xl sm:text-2xl font-bold">Order &amp; Cancellation Notifications</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Naye orders aur cancel kiye gaye orders yahan alag show hote hain.</p></div>
+        <div><h2 class="font-editorial text-xl sm:text-2xl font-bold">Order &amp; Cancellation Notifications</h2><p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Naye orders aur cancel kiye gaye orders yahan alag show hote hain.</p></div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="refreshAllAdminData()" class="px-3 py-1.5 rounded-xl bg-brand-teal/15 text-brand-teal dark:text-[#4ADE80] text-xs font-bold">↻ Refresh</button>
-          <button type="button" onclick="markAllNotificationsRead()" class="px-3 py-1.5 rounded-xl bg-brand-maroon/10 text-brand-maroon dark:text-[#E5C687] text-xs font-bold">✓ Read All</button>
+          <button type="button" onclick="markAllNotificationsRead()" class="px-3 py-1.5 rounded-xl bg-brand-maroon/10 text-brand-maroon dark:text-[#f0d48a] text-xs font-bold">✓ Read All</button>
         </div>
       </div>
       <div id="admin-notifications-list" class="space-y-3 text-xs"><p class="text-brand-muted">Loading notifications...</p></div>
@@ -149,20 +150,20 @@
 
     <section id="admin-orders-view" class="hidden space-y-5">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-white dark:bg-[#241A1E] p-3.5 sm:p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#B5A8A3]">Today's Orders</span>
-          <p id="stat-today-orders" class="font-editorial text-xl sm:text-2xl font-bold text-brand-maroon dark:text-[#E5C687] mt-1">0</p>
+        <div class="bg-white dark:bg-[#18221e] p-3.5 sm:p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0]">Today's Orders</span>
+          <p id="stat-today-orders" class="font-editorial text-xl sm:text-2xl font-bold text-brand-maroon dark:text-[#f0d48a] mt-1">0</p>
         </div>
-        <div class="bg-white dark:bg-[#241A1E] p-3.5 sm:p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#B5A8A3]">Pending Dispatch</span>
+        <div class="bg-white dark:bg-[#18221e] p-3.5 sm:p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0]">Pending Dispatch</span>
           <p id="stat-pending-orders" class="font-editorial text-xl sm:text-2xl font-bold text-amber-600 mt-1">0</p>
         </div>
-        <div class="bg-white dark:bg-[#241A1E] p-3.5 sm:p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#B5A8A3]">Active Orders</span>
+        <div class="bg-white dark:bg-[#18221e] p-3.5 sm:p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0]">Active Orders</span>
           <p id="stat-total-orders" class="font-editorial text-xl sm:text-2xl font-bold text-brand-charcoal dark:text-[#F3EFEA] mt-1">0</p>
         </div>
-        <div class="bg-white dark:bg-[#241A1E] p-3.5 sm:p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#B5A8A3]">Delivered Revenue</span>
+        <div class="bg-white dark:bg-[#18221e] p-3.5 sm:p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0]">Delivered Revenue</span>
           <p id="stat-delivered-revenue" class="font-editorial text-xl sm:text-2xl font-bold text-brand-teal dark:text-[#4ADE80] mt-1">Rs. 0</p>
         </div>
       </div>
@@ -172,14 +173,14 @@
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="panel-undo-btn" onclick="undoDeletedOrder()" disabled class="px-3 py-2 rounded-xl bg-amber-400/20 text-amber-900 dark:text-amber-300 border border-amber-400/50 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">↩️ Undo</button>
           <button type="button" id="panel-redo-btn" onclick="redoDeletedOrder()" disabled class="px-3 py-2 rounded-xl bg-brand-teal/15 text-brand-teal dark:text-[#4ADE80] border border-brand-teal/40 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">↪️ Redo</button>
-          <button type="button" onclick="exportOrdersToExcel()" class="px-3.5 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white text-xs font-bold shadow-xs transition">📊 Excel (.csv)</button>
-          <button type="button" onclick="refreshAllAdminData()" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-xs font-bold text-brand-teal hover:underline">↻ Refresh</button>
+          <button type="button" onclick="exportOrdersToExcel()" class="px-3.5 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white text-xs font-bold shadow-xs transition">📊 Excel (.csv)</button>
+          <button type="button" onclick="refreshAllAdminData()" class="px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] text-xs font-bold text-brand-teal hover:underline">↻ Refresh</button>
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-white dark:bg-[#241A1E] p-3 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33]">
-        <input type="text" id="admin-order-search" oninput="renderAdminOrders()" placeholder="Search Order ID (AHN-xxxx), Name, Phone, ya Age (e.g. 7)..." class="flex-1 px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-        <select id="admin-order-age-filter" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-white dark:bg-[#18221e] p-3 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
+        <input type="text" id="admin-order-search" oninput="renderAdminOrders()" placeholder="Search Order ID (AHN-xxxx), Name, Phone, ya Age (e.g. 7)..." class="flex-1 px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
+        <select id="admin-order-age-filter" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold">
           <option value="all">🎂 All Ages</option>
           <option value="1-3">Age 1–3 Yrs</option>
           <option value="4-6">Age 4–6 Yrs</option>
@@ -188,7 +189,7 @@
           <option value="13-16">Age 13–16 Yrs</option>
           <option value="17+">Age 17+ / Adult</option>
         </select>
-        <select id="admin-order-status-filter" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold">
+        <select id="admin-order-status-filter" onchange="renderAdminOrders()" class="px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold">
           <option value="all">All Statuses</option>
           <option value="Pending">Pending</option>
           <option value="Confirmed">Confirmed ✓</option>
@@ -202,84 +203,84 @@
     </section>
 
     <section id="admin-ad-view" class="hidden space-y-6">
-      <div class="bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-5 shadow-sm">
+      <div class="bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-editorial text-xl sm:text-2xl font-bold">🎨 All-in-One Visual Theme Gallery (Live Preview + Instant Apply)</h2>
-            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Har theme ka live visual preview card dekhein — kisi par bhi click karein, woh foran <strong>Admin Panel</strong> aur <strong>Storefront</strong> dono par apply ho jayega!</p>
+            <p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Har theme ka live visual preview card dekhein — kisi par bhi click karein, woh foran <strong>Admin Panel</strong> aur <strong>Storefront</strong> dono par apply ho jayega!</p>
           </div>
-          <span id="visual-theme-status" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687] border border-[#DFD7C8] dark:border-[#3E2E33]">Active: Royal Maroon &amp; Rose</span>
+          <span id="visual-theme-status" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#fafafa] dark:bg-[#0f1715] text-brand-maroon dark:text-[#f0d48a] border border-[#e5e5e5] dark:border-[#1f332c]">Active: ★ Dhaaga Rangrez (Emerald &amp; Gold)</span>
         </div>
 
         <!-- Visual Theme Preview Grid (Rendered by JS with Miniature Storefront Mockups) -->
         <div id="admin-visual-theme-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
 
         <!-- Custom Color Picker Bar -->
-        <div class="p-3.5 rounded-2xl bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-wrap items-center justify-between gap-3">
+        <div class="p-3.5 rounded-2xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <span class="text-lg">🖌️</span>
             <div>
               <p class="text-xs font-bold">Apni Marzi Ka Custom Background Shade Banayein</p>
-              <p class="text-[10px] text-brand-muted dark:text-[#B5A8A3]">Koi bhi hex colour chunein — Admin aur Website dono ka background foran badal jayega.</p>
+              <p class="text-[10px] text-brand-muted dark:text-[#a3b8b0]">Koi bhi hex colour chunein — Admin aur Website dono ka background foran badal jayega.</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <input type="color" id="admin-custom-bg-hex" value="#FDF2F4" onchange="applyCustomHexColor(this.value)" class="h-10 w-14 rounded-xl border border-[#DFD7C8] cursor-pointer bg-transparent" />
-            <input type="text" id="admin-custom-bg-text" value="#FDF2F4" onchange="applyCustomHexColor(this.value)" placeholder="#FDF2F4" class="w-28 px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#241A1E] text-xs font-mono uppercase" />
+            <input type="color" id="admin-custom-bg-hex" value="#FFFFFF" onchange="applyCustomHexColor(this.value)" class="h-10 w-14 rounded-xl border border-[#e5e5e5] cursor-pointer bg-transparent" />
+            <input type="text" id="admin-custom-bg-text" value="#FFFFFF" onchange="applyCustomHexColor(this.value)" placeholder="#FFFFFF" class="w-28 px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-white dark:bg-[#18221e] text-xs font-mono uppercase" />
           </div>
         </div>
       </div>
 
-      <!-- 5 Heavy Boutique Background Animations (Replacing old Winter/Summer seasonal animation) -->
-      <div class="bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-4 shadow-sm">
+      <!-- 5 Heavy Boutique Background Animations -->
+      <div class="bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-editorial text-xl sm:text-2xl font-bold">✨ Heavy Luxury Background Animations (Har Theme Mein Visible)</h2>
-            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Purani winter/summer animation hata kar 5 heavy multi-glow animations di gayi hain jo har light aur dark theme mein chamakti hain.</p>
+            <p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Purani winter/summer animation hata kar 5 heavy multi-glow animations di gayi hain jo har light aur dark theme mein chamakti hain.</p>
           </div>
-          <span id="season-status-pill" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687] border border-[#DFD7C8] dark:border-[#3E2E33]">Animation: Royal Gold Dust</span>
+          <span id="season-status-pill" class="px-3.5 py-1.5 rounded-full text-[11px] font-extrabold bg-[#fafafa] dark:bg-[#0f1715] text-brand-maroon dark:text-[#f0d48a] border border-[#e5e5e5] dark:border-[#1f332c]">Animation: Off (Static Clean)</span>
         </div>
 
         <div id="admin-animation-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <div class="bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-4">
+      <div class="bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-editorial text-xl sm:text-2xl font-bold">📢 Run Article Spotlight Ad on Storefront</h2>
-            <p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Naye ya special article ki picture, details aur discount lagayein.</p>
+            <p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Naye ya special article ki picture, details aur discount lagayein.</p>
           </div>
-          <span id="spotlight-ad-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">No Active Ad</span>
+          <span id="spotlight-ad-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#fafafa] dark:bg-[#0f1715] text-brand-maroon dark:text-[#f0d48a]">No Active Ad</span>
         </div>
 
         <form onsubmit="publishSpotlightAd(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Select Article From Catalog</label>
-              <select id="ad-article-select" onchange="prefillSpotlightFromSuit(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-semibold">
+              <select id="ad-article-select" onchange="prefillSpotlightFromSuit(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-semibold">
                 <option value="">-- Choose Article --</option>
               </select>
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Or Upload Custom Ad Picture</label>
-              <input type="file" id="ad-custom-pic" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+              <input type="file" id="ad-custom-pic" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="sm:col-span-2">
               <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Ad Headline / Title *</label>
-              <input type="text" id="ad-title" required placeholder="e.g., New Winter Launch: Rose Pink Daisy Co-ord" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+              <input type="text" id="ad-title" required placeholder="e.g., New Winter Launch: Rose Pink Daisy Co-ord" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Type</label><select id="ad-disc-type" class="w-full px-2.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select></div>
-              <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount</label><input type="number" id="ad-disc-val" min="0" placeholder="15" class="w-full px-3 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
+              <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Type</label><select id="ad-disc-type" class="w-full px-2.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select></div>
+              <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount</label><input type="number" id="ad-disc-val" min="0" placeholder="15" class="w-full px-3 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div>
             </div>
           </div>
 
           <div>
             <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Short Details / Offer Line *</label>
-            <input type="text" id="ad-desc" required placeholder="e.g., Delicate floral embroidery with limited-time launch discount + Free Delivery" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+            <input type="text" id="ad-desc" required placeholder="e.g., Delicate floral embroidery with limited-time launch discount + Free Delivery" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
@@ -291,29 +292,29 @@
     </section>
 
     <section id="admin-discounts-view" class="hidden space-y-6">
-      <div class="bg-white dark:bg-[#241A1E] p-5 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
+      <div class="bg-white dark:bg-[#18221e] p-5 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div><h2 class="font-editorial text-xl font-bold">Special Sale Event</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Sale ka naam aur discount set karein ya Clear Sale se khatam karein.</p></div>
-          <span id="sale-event-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">No Active Sale</span>
+          <div><h2 class="font-editorial text-xl font-bold">Special Sale Event</h2><p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Sale ka naam aur discount set karein ya Clear Sale se khatam karein.</p></div>
+          <span id="sale-event-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#fafafa] dark:bg-[#0f1715] text-brand-maroon dark:text-[#f0d48a]">No Active Sale</span>
         </div>
         <form onsubmit="applySaleEvent(event)" class="flex flex-wrap items-center gap-2.5 pt-1">
-          <input type="text" id="sale-event-name" list="sale-presets" required placeholder="Sale Name (e.g., 11.11 Sale, New Year Sale)" class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+          <input type="text" id="sale-event-name" list="sale-presets" required placeholder="Sale Name (e.g., 11.11 Sale, New Year Sale)" class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
           <datalist id="sale-presets"><option value="11.11 Sale"></option><option value="New Year Sale"></option><option value="Winter Clearance Sale"></option><option value="Weekend Flash Sale"></option></datalist>
-          <select id="sale-disc-type" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select>
-          <input type="number" id="sale-disc-val" min="0" placeholder="Discount" class="w-28 px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-teal hover:bg-[#115243] text-white text-xs font-bold">Launch Sale</button>
+          <select id="sale-disc-type" class="px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select>
+          <input type="number" id="sale-disc-val" min="0" placeholder="Discount" class="w-28 px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-teal hover:bg-[#022c22] text-white text-xs font-bold">Launch Sale</button>
           <button type="button" onclick="clearSaleEvent()" class="px-4 py-2 rounded-xl bg-red-600/10 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800 hover:bg-red-600 hover:text-white text-xs font-bold transition">Clear Sale</button>
         </form>
       </div>
 
-      <div class="bg-white dark:bg-[#241A1E] p-5 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3">
+      <div class="bg-white dark:bg-[#18221e] p-5 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div><h2 class="font-editorial text-xl font-bold">Global Store Discount</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Poore catalog par discount lagayein ya aik click mein khatam karein.</p></div>
-          <span id="global-discount-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-maroon dark:text-[#E5C687]">No Global Discount</span>
+          <div><h2 class="font-editorial text-xl font-bold">Global Store Discount</h2><p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Poore catalog par discount lagayein ya aik click mein khatam karein.</p></div>
+          <span id="global-discount-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#fafafa] dark:bg-[#0f1715] text-brand-maroon dark:text-[#f0d48a]">No Global Discount</span>
         </div>
         <form onsubmit="applyGlobalDiscount(event)" class="flex flex-wrap items-center gap-2.5 pt-1">
-          <select id="global-disc-type" class="px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select>
-          <input type="number" id="global-disc-val" min="1" required placeholder="e.g., 15 or 300" class="w-28 px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" />
+          <select id="global-disc-type" class="px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select>
+          <input type="number" id="global-disc-val" min="1" required placeholder="e.g., 15 or 300" class="w-28 px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
           <button type="submit" class="px-4 py-2 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold">Apply All</button>
           <button type="button" onclick="removeGlobalDiscount()" class="px-4 py-2 rounded-xl bg-red-600/10 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800 hover:bg-red-600 hover:text-white text-xs font-bold transition">Remove</button>
         </form>
@@ -326,92 +327,92 @@
     </section>
 
     <section id="admin-manage-view" class="hidden space-y-4">
-      <div><h2 class="font-editorial text-xl sm:text-2xl font-bold">Manage Dresses, Urgency Badges &amp; Extra Photos</h2><p class="text-xs text-brand-muted dark:text-[#B5A8A3]">Stock status, Limited Stock badge, aur extra gallery photos manage karein.</p></div>
+      <div><h2 class="font-editorial text-xl sm:text-2xl font-bold">Manage Dresses, Urgency Badges &amp; Extra Photos</h2><p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Stock status, Limited Stock badge, aur extra gallery photos manage karein.</p></div>
       <div id="admin-manage-dresses-list" class="space-y-4 text-xs"></div>
     </section>
 
-    <section id="admin-dress-form-wrap" class="hidden bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33]">
+    <section id="admin-dress-form-wrap" class="hidden bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c]">
       <h2 class="font-editorial text-xl sm:text-2xl font-bold mb-4">Add New Dress to Catalog</h2>
       <form id="admin-dress-form" onsubmit="publishNewDress(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Dress Name *</label><input type="text" id="dress-title" required placeholder="e.g., Peach Floral Embroidered Suit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Price (PKR) *</label><input type="number" id="dress-price" required placeholder="2750" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Dress Name *</label><input type="text" id="dress-title" required placeholder="e.g., Peach Floral Embroidered Suit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Price (PKR) *</label><input type="number" id="dress-price" required placeholder="2750" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Category</label><select id="dress-category" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm"><option value="girls">Girls Co-ords</option><option value="women">Women Kurtis &amp; Suits</option><option value="frocks">Frocks &amp; Peplums</option></select></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Urgency Badge</label><select id="dress-urgency" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm"><option value="">None</option><option value="Only 2 Left">Only 2 Left</option><option value="Only 3 Left">Only 3 Left</option><option value="Fast Selling">Fast Selling</option><option value="Limited Edition">Limited Edition</option></select></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Type</label><select id="dress-disc-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Value</label><input type="number" id="dress-disc-val" min="0" placeholder="e.g., 10 or 250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Category</label><select id="dress-category" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm"><option value="girls">Girls Co-ords</option><option value="women">Women Kurtis &amp; Suits</option><option value="frocks">Frocks &amp; Peplums</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Urgency Badge</label><select id="dress-urgency" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm"><option value="">None</option><option value="Only 2 Left">Only 2 Left</option><option value="Only 3 Left">Only 3 Left</option><option value="Fast Selling">Fast Selling</option><option value="Limited Edition">Limited Edition</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Type</label><select id="dress-disc-type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Discount Value</label><input type="number" id="dress-disc-val" min="0" placeholder="e.g., 10 or 250" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
         </div>
         <div class="flex items-center">
           <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer"><input type="checkbox" id="dress-is-new" checked class="rounded text-brand-maroon" /><span>Mark as "New Arrival"</span></label>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Main Front Photo *</label><input type="file" id="dress-image-file" accept="image/*" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Extra Close-Up Photos (Multiple)</label><input type="file" id="dress-gallery-files" accept="image/*" multiple class="w-full px-3.5 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Main Front Photo *</label><input type="file" id="dress-image-file" accept="image/*" required class="w-full px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Extra Close-Up Photos (Multiple)</label><input type="file" id="dress-gallery-files" accept="image/*" multiple class="w-full px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Fabric Details</label><input type="text" id="dress-fabric" placeholder="Soft Cotton Lawn Two-Piece" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
-          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Embroidery Details</label><input type="text" id="dress-embroidery" placeholder="Floral Neckline & Sleeves Work" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Fabric Details</label><input type="text" id="dress-fabric" placeholder="Soft Cotton Lawn Two-Piece" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
+          <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Embroidery Details</label><input type="text" id="dress-embroidery" placeholder="Floral Neckline & Sleeves Work" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
         </div>
         <button type="submit" id="dress-submit-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">✨ ADD DRESS TO LIVE CATALOG</button>
       </form>
     </section>
 
-    <section id="admin-bulk-view" class="hidden bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-5">
+    <section id="admin-bulk-view" class="hidden bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="font-editorial text-xl sm:text-2xl font-bold">⚡ Auto Catalog Loader (.docx With Photos / .zip)</h2>
-          <p class="text-xs text-brand-muted dark:text-[#B5A8A3] mt-1">Apni Word file (<strong>.docx</strong>) ya <strong>.zip</strong> package select karein — yeh khud hi saare dresses aur unki har tasveer nikaal kar, compress kar ke, aur store par auto-upload kar dega!</p>
+          <p class="text-xs text-brand-muted dark:text-[#a3b8b0] mt-1">Apni Word file (<strong>.docx</strong>) ya <strong>.zip</strong> package select karein — yeh khud hi saare dresses aur unki har tasveer nikaal kar, compress kar ke, aur store par auto-upload kar dega!</p>
         </div>
         <button type="button" onclick="downloadSampleWordTemplate()" class="px-3.5 py-2 rounded-xl bg-brand-teal/15 text-brand-teal dark:text-[#4ADE80] border border-brand-teal/30 text-xs font-bold hover:bg-brand-teal hover:text-white transition">⬇️ Sample Template</button>
       </div>
 
-      <div class="p-4 rounded-2xl bg-[#F5F2EC] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-4">
+      <div class="p-4 rounded-2xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex-1">
             <label class="block text-[10px] font-bold uppercase tracking-wider mb-1.5">Select Word (.docx) ya ZIP (.zip) File *</label>
-            <input type="file" id="bulk-docx-file" accept=".docx,.zip,.txt,.csv" onchange="handleAutoLoaderFile(this)" class="w-full px-3 py-2.5 rounded-xl border-2 border-dashed border-brand-maroon/50 dark:border-[#E5C687]/40 bg-white dark:bg-[#241A1E] text-xs font-semibold cursor-pointer" />
+            <input type="file" id="bulk-docx-file" accept=".docx,.zip,.txt,.csv" onchange="handleAutoLoaderFile(this)" class="w-full px-3 py-2.5 rounded-xl border-2 border-dashed border-brand-maroon/50 dark:border-[#f0d48a]/40 bg-white dark:bg-[#18221e] text-xs font-semibold cursor-pointer" />
           </div>
           <div class="flex flex-wrap items-end gap-2">
-            <label class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#241A1E] border border-[#DFD7C8] dark:border-[#3E2E33] text-xs font-bold cursor-pointer">
+            <label class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] text-xs font-bold cursor-pointer">
               <input type="checkbox" id="auto-upload-immediately" checked class="rounded text-brand-maroon" />
               <span>⚡ Auto-Upload Immediately</span>
             </label>
-            <button type="button" id="bulk-upload-btn" onclick="uploadParsedBulkDresses()" disabled class="px-5 py-2.5 rounded-xl bg-[#176B58] hover:bg-[#115243] disabled:opacity-40 text-white text-xs font-bold uppercase tracking-wider shadow-sm">🚀 Upload All Now</button>
+            <button type="button" id="bulk-upload-btn" onclick="uploadParsedBulkDresses()" disabled class="px-5 py-2.5 rounded-xl bg-[#065f46] hover:bg-[#022c22] disabled:opacity-40 text-white text-xs font-bold uppercase tracking-wider shadow-sm">🚀 Upload All Now</button>
           </div>
         </div>
 
-        <div id="auto-loader-progress-wrap" class="hidden space-y-1.5 bg-white dark:bg-[#241A1E] p-3.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33]">
+        <div id="auto-loader-progress-wrap" class="hidden space-y-1.5 bg-white dark:bg-[#18221e] p-3.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c]">
           <div class="flex items-center justify-between text-xs font-bold">
-            <span id="auto-loader-status-text" class="text-brand-maroon dark:text-[#E5C687]">Processing file...</span>
+            <span id="auto-loader-status-text" class="text-brand-maroon dark:text-[#f0d48a]">Processing file...</span>
             <span id="auto-loader-percent" class="font-mono">0%</span>
           </div>
-          <div class="w-full h-2.5 rounded-full bg-[#EBE6DC] dark:bg-[#1A1215] overflow-hidden">
+          <div class="w-full h-2.5 rounded-full bg-[#e5e5e5] dark:bg-[#0f1715] overflow-hidden">
             <div id="auto-loader-bar" class="h-full bg-gradient-to-r from-brand-maroon via-brand-gold to-brand-teal transition-all duration-200" style="width: 0%"></div>
           </div>
         </div>
 
         <details class="text-xs">
-          <summary class="cursor-pointer font-bold text-brand-muted dark:text-[#B5A8A3] hover:text-brand-maroon">Manual Text / Copy-Paste Editor (Optional)</summary>
+          <summary class="cursor-pointer font-bold text-brand-muted dark:text-[#a3b8b0] hover:text-brand-maroon">Manual Text / Copy-Paste Editor (Optional)</summary>
           <div class="mt-2 space-y-2">
-            <textarea id="bulk-raw-editor" rows="5" oninput="parseBulkRawText(true)" placeholder="Title | Price | Category | Fabric | Embroidery | Badge" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#241A1E] text-xs font-mono"></textarea>
+            <textarea id="bulk-raw-editor" rows="5" oninput="parseBulkRawText(true)" placeholder="Title | Price | Category | Fabric | Embroidery | Badge" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-white dark:bg-[#18221e] text-xs font-mono"></textarea>
             <button type="button" onclick="parseBulkRawText()" class="px-3.5 py-1.5 rounded-lg bg-brand-charcoal text-white text-[11px] font-bold">🔍 Parse Text Rows</button>
           </div>
         </details>
 
-        <p id="bulk-parse-summary" class="text-xs font-bold text-brand-maroon dark:text-[#E5C687]">0 items ready.</p>
+        <p id="bulk-parse-summary" class="text-xs font-bold text-brand-maroon dark:text-[#f0d48a]">0 items ready.</p>
       </div>
 
       <div id="bulk-preview-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
     </section>
 
-    <section id="admin-password-wrap" class="hidden bg-white dark:bg-[#241A1E] p-5 sm:p-6 rounded-3xl border border-[#DFD7C8] dark:border-[#3E2E33] max-w-md">
+    <section id="admin-password-wrap" class="hidden bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] max-w-md">
       <form id="admin-password-form" onsubmit="updateAdminPassword(event)" class="space-y-4">
         <h2 class="font-editorial text-xl font-bold">Change Admin Password</h2>
-        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Current Password *</label><input type="password" id="pw-current" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
-        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">New Password *</label><input type="password" id="pw-new" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
-        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Confirm New Password *</label><input type="password" id="pw-confirm" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-sm" /></div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Current Password *</label><input type="password" id="pw-current" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">New Password *</label><input type="password" id="pw-new" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
+        <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Confirm New Password *</label><input type="password" id="pw-confirm" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
         <button type="submit" id="pw-submit-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">🔑 UPDATE ADMIN PASSWORD</button>
       </form>
     </section>
@@ -514,7 +515,7 @@
     let suitOverrides = {}; let globalDiscount = { type: 'percent', value: 0 };
     let saleEvent = { name: '', type: 'percent', value: 0 };
     let spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
-    let seasonMode = 'auto'; let bgColorKey = 'dhaaga-rangrez'; let uiThemeKey = 'dhaaga-editorial';
+    let seasonMode = 'none'; let bgColorKey = 'dhaaga-rangrez'; let uiThemeKey = 'dhaaga-editorial';
     let knownOrderCodes = new Set(); let sharedAudioCtx = null;
     let deletedUndoStack = []; let deletedRedoStack = [];
 
@@ -745,30 +746,30 @@
       const stepsHtml = TRACKING_STAGES.map((st, i) => {
         const done = i <= activeIdx;
         const isCurrent = i === activeIdx;
-        return `<button type="button" onclick="setOrderTrackingStage('${o.id}', ${i})" class="flex-1 min-w-[115px] text-left p-2 rounded-xl border transition ${isCurrent ? 'bg-brand-maroon text-white border-brand-maroon shadow-xs' : (done ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-[#F5F2EC] dark:bg-[#1A1215] border-[#DFD7C8] dark:border-[#3E2E33] text-brand-muted')}">
+        return `<button type="button" onclick="setOrderTrackingStage('${o.id}', ${i})" class="flex-1 min-w-[115px] text-left p-2 rounded-xl border transition ${isCurrent ? 'bg-brand-maroon text-white border-brand-maroon shadow-xs' : (done ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-[#fafafa] dark:bg-[#0f1715] border-[#e5e5e5] dark:border-[#1f332c] text-brand-muted')}">
           <div class="flex items-center justify-between text-[10px] font-extrabold">
             <span>${done ? '✓' : '○'} Step ${i + 1}</span>
-            ${isCurrent ? `<span class="px-1.5 py-0.2 rounded bg-amber-400 text-[#242021] text-[9px]">NOW</span>` : ''}
+            ${isCurrent ? `<span class="px-1.5 py-0.2 rounded bg-[#f0d48a] text-[#262626] text-[9px]">NOW</span>` : ''}
           </div>
           <p class="font-bold text-[11px] mt-0.5 truncate">${st.label.replace(/^\d+\.\s*/, '')}</p>
           <p class="text-[9px] opacity-80 truncate">📍 ${i === activeIdx ? currentLoc : st.city}</p>
         </button>`;
       }).join('');
 
-      return `<div class="p-3 rounded-2xl bg-[#FAF7F2] dark:bg-[#1A1215] border border-[#DFD7C8] dark:border-[#3E2E33] space-y-2.5">
+      return `<div class="p-3 rounded-2xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold text-brand-maroon dark:text-[#E5C687]">📍 Live Step-by-Step Tracking</span>
+            <span class="text-xs font-extrabold text-brand-maroon dark:text-[#f0d48a]">📍 Live Step-by-Step Tracking</span>
             ${o.postexTrackingId ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 font-mono font-bold text-[10px]">ID: ${o.postexTrackingId}</span>` : ''}
           </div>
           <div class="flex items-center gap-1.5">
-            <input type="text" id="track-loc-${o.id}" value="${currentLoc.replace(/"/g, '&quot;')}" placeholder="Current City / Hub..." class="px-2.5 py-1 rounded-lg border border-[#DFD7C8] dark:border-[#3E2E33] bg-white dark:bg-[#241A1E] text-[11px] w-36" />
+            <input type="text" id="track-loc-${o.id}" value="${currentLoc.replace(/"/g, '&quot;')}" placeholder="Current City / Hub..." class="px-2.5 py-1 rounded-lg border border-[#e5e5e5] dark:border-[#1f332c] bg-white dark:bg-[#18221e] text-[11px] w-36" />
             <button type="button" onclick="saveOrderTrackingLocation('${o.id}')" class="px-2.5 py-1 rounded-lg bg-brand-teal text-white font-bold text-[10px]">Update Location</button>
             ${o.postexTrackingId ? `<a href="https://postex.pk/tracking?trackingNumber=${encodeURIComponent(o.postexTrackingId)}" target="_blank" class="px-2.5 py-1 rounded-lg bg-brand-charcoal text-white font-bold text-[10px]">PostEx ↗</a>` : ''}
           </div>
         </div>
         <div class="flex flex-wrap gap-1.5">${stepsHtml}</div>
-        <p class="text-[10px] text-brand-muted dark:text-[#B5A8A3]">Current Status: <strong>${TRACKING_STAGES[activeIdx].desc}</strong> • Location: <strong>${currentLoc}</strong> (${updatedAt})</p>
+        <p class="text-[10px] text-brand-muted dark:text-[#a3b8b0]">Current Status: <strong>${TRACKING_STAGES[activeIdx].desc}</strong> • Location: <strong>${currentLoc}</strong> (${updatedAt})</p>
       </div>`;
     }
 
@@ -811,11 +812,11 @@
       const listEl = document.getElementById('admin-notifications-list'); const badgeEl = document.getElementById('notif-unread-badge');
       if (badgeEl) badgeEl.textContent = cloudNotifications.filter(n => !n.read).length;
       if (!listEl) return;
-      if (cloudNotifications.length === 0) { listEl.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Abhi tak koi notification nahi hai.</div>`; return; }
+      if (cloudNotifications.length === 0) { listEl.innerHTML = `<div class="bg-white dark:bg-[#18221e] p-6 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] text-center text-brand-muted">Abhi tak koi notification nahi hai.</div>`; return; }
       listEl.innerHTML = cloudNotifications.map(n => {
         const isCancel = n.type === 'cancelled_order';
-        const tag = isCancel ? `<span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold text-[10px] uppercase">❌ Order Cancelled</span>` : `<span class="px-2.5 py-0.5 rounded-full bg-[#176B58] text-white font-bold text-[10px] uppercase">🛍️ New Order</span>`;
-        return `<div class="p-4 rounded-2xl border transition flex flex-wrap items-center justify-between gap-3 ${n.read ? 'bg-white/70 dark:bg-[#241A1E]/70 border-[#DFD7C8] dark:border-[#3E2E33]' : 'bg-white dark:bg-[#241A1E] border-brand-maroon shadow-sm'}"><div class="space-y-1"><div class="flex items-center gap-2">${tag}<span class="font-bold text-brand-maroon dark:text-[#E5C687]">${n.orderCode || ''}</span>${n.timeStr ? `<span class="text-[10px] text-brand-muted dark:text-[#B5A8A3]">• ${n.timeStr}</span>` : ''}${!n.read ? `<span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>` : ''}</div><p class="font-semibold text-brand-charcoal dark:text-[#F3EFEA]">${n.message}</p><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Customer: ${n.customerName || ''} • ${n.phone || ''}</p></div><div class="flex items-center gap-2"><button type="button" onclick="openOrderFromNotification('${n.id}', '${n.orderCode}')" class="px-3 py-1.5 rounded-xl bg-brand-maroon text-white font-bold text-[11px]">View Order</button><button type="button" onclick="deleteNotification('${n.id}')" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] text-brand-muted hover:text-red-600 font-bold text-[11px]">✕</button></div></div>`;
+        const tag = isCancel ? `<span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold text-[10px] uppercase">❌ Order Cancelled</span>` : `<span class="px-2.5 py-0.5 rounded-full bg-[#065f46] text-white font-bold text-[10px] uppercase">🛍️ New Order</span>`;
+        return `<div class="p-4 rounded-2xl border transition flex flex-wrap items-center justify-between gap-3 ${n.read ? 'bg-white/70 dark:bg-[#18221e]/70 border-[#e5e5e5] dark:border-[#1f332c]' : 'bg-white dark:bg-[#18221e] border-brand-maroon shadow-sm'}"><div class="space-y-1"><div class="flex items-center gap-2">${tag}<span class="font-bold text-brand-maroon dark:text-[#f0d48a]">${n.orderCode || ''}</span>${n.timeStr ? `<span class="text-[10px] text-brand-muted dark:text-[#a3b8b0]">• ${n.timeStr}</span>` : ''}${!n.read ? `<span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>` : ''}</div><p class="font-semibold text-brand-charcoal dark:text-[#F3EFEA]">${n.message}</p><p class="text-[11px] text-brand-muted dark:text-[#a3b8b0]">Customer: ${n.customerName || ''} • ${n.phone || ''}</p></div><div class="flex items-center gap-2"><button type="button" onclick="openOrderFromNotification('${n.id}', '${n.orderCode}')" class="px-3 py-1.5 rounded-xl bg-brand-maroon text-white font-bold text-[11px]">View Order</button><button type="button" onclick="deleteNotification('${n.id}')" class="px-2.5 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] text-brand-muted hover:text-red-600 font-bold text-[11px]">✕</button></div></div>`;
       }).join('');
     }
 
@@ -884,7 +885,7 @@
         return `${ord.orderCode || ''} ${ord.customerName || ''} ${ord.phone || ''} ${getOrderGmail(ord)} ${ageStr}`.toLowerCase().includes(qTerm);
       });
 
-      if (visibleOrders.length === 0) { container.innerHTML = `<div class="bg-white dark:bg-[#241A1E] p-6 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] text-center text-brand-muted">Koi matching order nahi mila.</div>`; return; }
+      if (visibleOrders.length === 0) { container.innerHTML = `<div class="bg-white dark:bg-[#18221e] p-6 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] text-center text-brand-muted">Koi matching order nahi mila.</div>`; return; }
 
       container.innerHTML = visibleOrders.map(o => {
         const pk = String(o.phone || '').replace(/\D/g, '').slice(-10);
@@ -900,18 +901,18 @@
           ? `<button type="button" onclick="adminDeleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-wider transition">🗑️ Delete</button>${getStatusBadge(o.status, isConfirmed)}`
           : `<button type="button" onclick="confirmOrderOnWhatsApp('${o.id}')" class="px-2.5 py-1 rounded-lg ${isConfirmed ? 'bg-sky-700 hover:bg-sky-800' : 'bg-[#25D366] hover:bg-[#1EBE5D]'} text-white font-bold text-[10px] uppercase tracking-wider transition">${isConfirmed ? '🔒 Confirmed (Cancel Locked)' : '💬 Confirm Order'}</button>
             ${isCustomOrder ? `<button type="button" onclick="toggleOrderAdvance('${o.id}')" class="px-2.5 py-1 rounded-lg ${o.advanceReceived ? 'bg-indigo-600 text-white' : 'bg-indigo-600/15 text-indigo-800 dark:text-indigo-300'} font-bold text-[10px] uppercase tracking-wider transition">${o.advanceReceived ? '✓ Advance Paid' : '💰 Mark Advance'}</button>` : ''}
-            <button type="button" onclick="printOrderSlip('${o.id}')" class="px-2.5 py-1 rounded-lg bg-[#242021] dark:bg-[#3E2E33] hover:bg-brand-maroon text-white font-bold text-[10px] uppercase tracking-wider transition">🖨️ Print Slip</button>
+            <button type="button" onclick="printOrderSlip('${o.id}')" class="px-2.5 py-1 rounded-lg bg-[#262626] dark:bg-[#1f332c] hover:bg-brand-maroon text-white font-bold text-[10px] uppercase tracking-wider transition">🖨️ Print Slip</button>
             <button type="button" onclick="adminCancelOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600/10 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-800 hover:bg-rose-600 hover:text-white font-bold text-[10px] uppercase tracking-wider transition">❌ Cancel</button>
             <button type="button" onclick="adminDeleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-[10px] uppercase tracking-wider transition">🗑️ Delete</button>
             ${advanceBadge}${getStatusBadge(o.status, isConfirmed)}`;
 
         const dispatchBar = isCancelled
-          ? `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] text-red-600 dark:text-red-400 font-semibold">This order was cancelled. Dispatch, Notify, Delivered &amp; Print Slip actions are hidden.</div>`
-          : `<div class="pt-2 border-t border-[#EFECE4] dark:border-[#3E2E33] flex flex-col sm:flex-row items-stretch sm:items-center gap-2"><input type="text" id="postex-input-${o.id}" value="${o.postexTrackingId || ''}" placeholder="PostEx Tracking ID likhein..." class="flex-1 px-3 py-2 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /><button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">🚚 Mark Dispatched</button><button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">📲 Notify Dispatch</button><button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs transition">✓ Delivered</button></div>`;
+          ? `<div class="pt-2 border-t border-[#e5e5e5] dark:border-[#1f332c] text-red-600 dark:text-red-400 font-semibold">This order was cancelled. Dispatch, Notify, Delivered &amp; Print Slip actions are hidden.</div>`
+          : `<div class="pt-2 border-t border-[#e5e5e5] dark:border-[#1f332c] flex flex-col sm:flex-row items-stretch sm:items-center gap-2"><input type="text" id="postex-input-${o.id}" value="${o.postexTrackingId || ''}" placeholder="PostEx Tracking ID likhein..." class="flex-1 px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /><button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">🚚 Mark Dispatched</button><button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">📲 Notify Dispatch</button><button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-xs transition">✓ Delivered</button></div>`;
 
-        const itemsWithPics = (o.items || []).map(it => `<div class="flex items-center gap-3 bg-[#F5F2EC] dark:bg-[#241A1E] p-2 rounded-xl border border-[#EFECE4] dark:border-[#3E2E33]"><img src="${resolveItemImage(it)}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" /><div class="min-w-0 flex-1"><p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p><p class="text-[11px] text-brand-muted dark:text-[#B5A8A3]">Size: ${it.size || 'Custom'} ${ageNum ? `• Age: ${ageNum} Yrs` : ''} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p></div></div>`).join('');
+        const itemsWithPics = (o.items || []).map(it => `<div class="flex items-center gap-3 bg-[#fafafa] dark:bg-[#0f1715] p-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c]"><img src="${resolveItemImage(it)}" onerror="this.src='https://placehold.co/64x80/fafafa/065f46?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" /><div class="min-w-0 flex-1"><p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p><p class="text-[11px] text-brand-muted dark:text-[#a3b8b0]">Size: ${it.size || 'Custom'} ${ageNum ? `• Age: ${ageNum} Yrs` : ''} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p></div></div>`).join('');
 
-        return `<div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-bold text-sm text-brand-maroon dark:text-[#E5C687]">${o.orderCode}</span><span class="mx-1.5 text-brand-muted">•</span><span class="font-bold">${o.customerName}</span><span class="text-brand-muted dark:text-[#B5A8A3]">(${o.phone})</span>${repeatTag}${agePill}${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}<span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span></div><div class="flex flex-wrap items-center gap-1.5">${topControls}</div></div><p class="text-brand-muted dark:text-[#B5A8A3]"><strong>Address / Notes:</strong> ${o.address}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#E5C687]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}${renderOrderTrackingTimeline(o)}${dispatchBar}</div>`;
+        return `<div class="bg-white dark:bg-[#18221e] p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-bold text-sm text-brand-maroon dark:text-[#f0d48a]">${o.orderCode}</span><span class="mx-1.5 text-brand-muted">•</span><span class="font-bold">${o.customerName}</span><span class="text-brand-muted dark:text-[#a3b8b0]">(${o.phone})</span>${repeatTag}${agePill}${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}<span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span></div><div class="flex flex-wrap items-center gap-1.5">${topControls}</div></div><p class="text-brand-muted dark:text-[#a3b8b0]"><strong>Address / Notes:</strong> ${o.address}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#f0d48a]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}${renderOrderTrackingTimeline(o)}${dispatchBar}</div>`;
       }).join('');
     }
 
@@ -1016,7 +1017,7 @@
       const dtLabel = formatOrderDateTime(order); const gmailAddr = getOrderGmail(order); const ageNum = extractOrderExactAge(order);
       const itemsHtml = (order.items || []).map((it, idx) => `<tr><td style="padding:8px;border:1px solid #ddd;">${idx + 1}</td><td style="padding:8px;border:1px solid #ddd;"><img src="${resolveItemImage(it)}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td><td style="padding:8px;border:1px solid #ddd;"><strong>${it.title}</strong></td><td style="padding:8px;border:1px solid #ddd;">${it.size || 'Custom'}${ageNum ? ` (Age: ${ageNum} Yrs)` : ''}</td><td style="padding:8px;border:1px solid #ddd;text-align:center;">${it.qty || 1}</td><td style="padding:8px;border:1px solid #ddd;text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td></tr>`).join('');
       const printWin = window.open('', '_blank', 'width=800,height=700'); if (!printWin) return window.showToast("Allow pop-ups to print.");
-      printWin.document.write(`<!DOCTYPE html><html><head><title>Packing Slip - ${order.orderCode}</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #6A2338;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#6A2338;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#6A2338;">${order.orderCode}</strong><br><small>${dtLabel}</small></div></div><p><strong>Ship To:</strong> ${order.customerName} (${order.phone})${ageNum ? ` • <strong>Exact Age:</strong> ${ageNum} Years` : ''}${gmailAddr ? `<br><strong>Gmail:</strong> ${gmailAddr}` : ''}<br><strong>Address:</strong> ${order.address}<br><strong>PostEx Tracking ID:</strong> ${order.postexTrackingId || 'Pending'}</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#6A2338;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size / Age</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>${itemsHtml}</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#f3ecee;border:1px solid #6A2338;">FREE DELIVERY | Total COD: ${order.total ? window.formatPKR(order.total) : 'Custom Quote'}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
+      printWin.document.write(`<!DOCTYPE html><html><head><title>Packing Slip - ${order.orderCode}</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #065f46;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#065f46;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#065f46;">${order.orderCode}</strong><br><small>${dtLabel}</small></div></div><p><strong>Ship To:</strong> ${order.customerName} (${order.phone})${ageNum ? ` • <strong>Exact Age:</strong> ${ageNum} Years` : ''}${gmailAddr ? `<br><strong>Gmail:</strong> ${gmailAddr}` : ''}<br><strong>Address:</strong> ${order.address}<br><strong>PostEx Tracking ID:</strong> ${order.postexTrackingId || 'Pending'}</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#065f46;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size / Age</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>${itemsHtml}</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#ecfdf5;border:1px solid #065f46;">FREE DELIVERY | Total COD: ${order.total ? window.formatPKR(order.total) : 'Custom Quote'}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
       printWin.document.close();
     };
 
@@ -1030,10 +1031,10 @@
       ];
     }
 
-    let customBgHex = localStorage.getItem('ahinoor_custom_bg_hex') || '#FDF2F4';
+    let customBgHex = localStorage.getItem('ahinoor_custom_bg_hex') || '#FFFFFF';
 
     const UNIFIED_THEMES = [
-      { id: 'dhaaga-rangrez', ui: 'dhaaga-editorial', name: '★ Dhaaga Rangrez Editorial (Featured)', tag: 'Linen, Ivory & Artisan Brass', bg: '#FAF7F2', bgDark: '#171311', primary: '#7A2E2E', primaryDark: '#2A1414', accent: '#B8863B', card: '#FFFFFF', text: '#1E1B18' },
+      { id: 'dhaaga-rangrez', ui: 'dhaaga-editorial', name: '★ Dhaaga Rangrez (Emerald & Gold)', tag: 'Crisp White, Emerald #065f46 & Gold', bg: '#ffffff', bgDark: '#0f1715', primary: '#065f46', primaryDark: '#022c22', accent: '#a16207', card: '#ffffff', text: '#262626' },
       { id: 'velvet-rose', ui: 'classic-editorial', name: '1. Royal Maroon & Rose', tag: 'Signature Boutique', bg: '#FDF2F4', bgDark: '#1A0E12', primary: '#6A2338', primaryDark: '#2E1119', accent: '#9E7B3E', card: '#FFFFFF', text: '#242021' },
       { id: 'royal-gold', ui: 'royal-gold', name: '2. Champagne Gold & Ivory', tag: 'Luxury Bridal', bg: '#FDF8EC', bgDark: '#1B160C', primary: '#7A591C', primaryDark: '#3A280A', accent: '#C59B38', card: '#FFFDF7', text: '#2A2112' },
       { id: 'blush-peony', ui: 'rose-gold-chic', name: '3. Blush Peony & Plum', tag: 'Soft Feminine', bg: '#FCEEF2', bgDark: '#1E0E15', primary: '#8A2E52', primaryDark: '#3E1123', accent: '#C97B98', card: '#FFFFFF', text: '#2B1720' },
@@ -1049,12 +1050,12 @@
     ];
 
     const HEAVY_ANIMATIONS = [
-      { id: 'gold-shimmer', name: '1. Royal Gold Dust & Bokeh', desc: 'Sunehri chamakte particles aur floating luxury orbs — har theme mein royal look deta hai.', previewBg: 'linear-gradient(135deg,#2E1119,#6A2338)', dotColor: '#FDE68A', animCss: 'prevFloatUp 3.2s infinite ease-in-out' },
+      { id: 'gold-shimmer', name: '1. Royal Gold Dust & Bokeh', desc: 'Sunehri chamakte particles aur floating luxury orbs — har theme mein royal look deta hai.', previewBg: 'linear-gradient(135deg,#022c22,#065f46)', dotColor: '#f0d48a', animCss: 'prevFloatUp 3.2s infinite ease-in-out' },
       { id: 'rose-petals', name: '2. Velvet Rose Petals & Sparkle', desc: 'Gulab ki pattiyan aur silk shimmer jo light aur dark dono backgrounds par khubsurat dikhti hain.', previewBg: 'linear-gradient(135deg,#4A152B,#9D3B63)', dotColor: '#FBCFE8', animCss: 'prevPetal 3.6s infinite linear' },
       { id: 'emerald-fireflies', name: '3. Emerald & Champagne Fireflies', desc: 'Chamakti hui jugnu lights aur jewel glow jo har color combination ko zinda kar deti hain.', previewBg: 'linear-gradient(135deg,#0B3A2F,#176B58)', dotColor: '#6EE7B7', animCss: 'prevFloatUp 2.8s infinite ease-in-out' },
       { id: 'aurora-silk', name: '4. Silk Ribbon & Aurora Waves', desc: 'Lehraati hui chamakdar silk waves aur soft glow jo poori screen par luxury feel deti hain.', previewBg: 'linear-gradient(135deg,#1E1B4B,#582660)', dotColor: '#E9D5FF', animCss: 'prevWave 3.4s infinite ease-in-out' },
       { id: 'diamond-glitter', name: '5. Diamond Starlight Glitter', desc: 'Heere jaise chamakte stars aur shooting sparkles jo har dress card ke peeche nazar aate hain.', previewBg: 'linear-gradient(135deg,#1F2937,#4B5563)', dotColor: '#FFFFFF', animCss: 'prevTwinkle 2.2s infinite ease-in-out' },
-      { id: 'none', name: '6. Off (Static Clean)', desc: 'Bina kisi background animation ke bilkul saada aur fast mode.', previewBg: 'linear-gradient(135deg,#E5E7EB,#D1D5DB)', dotColor: '#6B7280', animCss: 'none' }
+      { id: 'none', name: '6. Off (Static Clean)', desc: 'Bina kisi background animation ke bilkul saada aur fast mode (Dhaaga Rangrez Default).', previewBg: 'linear-gradient(135deg,#E5E7EB,#D1D5DB)', dotColor: '#6B7280', animCss: 'none' }
     ];
 
     function applyThemeToAdminPanel() {
@@ -1065,6 +1066,7 @@
       document.documentElement.style.setProperty('--adm-primary', th.primary);
       document.documentElement.style.setProperty('--adm-primary-dark', th.primaryDark);
       document.documentElement.style.setProperty('--adm-accent', th.accent);
+      document.body.setAttribute('data-ui-theme', uiThemeKey || th.ui);
     }
 
     function persistCatalogConfigFast(toastMsg) {
@@ -1108,7 +1110,7 @@
       if (grid) {
         grid.innerHTML = UNIFIED_THEMES.map(th => {
           const isActive = bgColorKey === th.id;
-          return `<button type="button" onclick="selectUnifiedThemeCard('${th.id}')" class="text-left rounded-2xl border-2 p-3 transition-all hover:scale-[1.02] ${isActive ? 'border-brand-maroon ring-2 ring-amber-400 shadow-lg' : 'border-[#DFD7C8] dark:border-[#3E2E33] hover:border-brand-gold'}" style="background:${th.bg}; color:${th.text};">
+          return `<button type="button" onclick="selectUnifiedThemeCard('${th.id}')" class="text-left rounded-2xl border-2 p-3 transition-all hover:scale-[1.02] ${isActive ? 'border-brand-maroon ring-2 ring-amber-400 shadow-lg' : 'border-[#e5e5e5] dark:border-[#1f332c] hover:border-brand-gold'}" style="background:${th.bg}; color:${th.text};">
             <!-- Miniature Storefront Visual Mockup -->
             <div class="rounded-xl overflow-hidden border border-black/10 shadow-2xs mb-2.5" style="background:${th.bg};">
               <div class="px-2.5 py-1.5 flex items-center justify-between text-white text-[9px] font-bold" style="background:linear-gradient(135deg, ${th.primary}, ${th.primaryDark});">
@@ -1141,7 +1143,7 @@
                 <p class="font-bold text-xs truncate">${th.name}</p>
                 <p class="text-[10px] opacity-75 truncate">${th.tag}</p>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${isActive ? 'bg-emerald-600 text-white' : 'bg-black/10'}">${isActive ? '✓ Active' : 'Apply'}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${isActive ? 'bg-emerald-700 text-white' : 'bg-black/10'}">${isActive ? '✓ Active' : 'Apply'}</span>
             </div>
           </button>`;
         }).join('');
@@ -1149,10 +1151,10 @@
 
       const animGrid = document.getElementById('admin-animation-cards-grid');
       if (animGrid) {
-        const activeAnim = HEAVY_ANIMATIONS.some(a => a.id === seasonMode) ? seasonMode : 'gold-shimmer';
+        const activeAnim = HEAVY_ANIMATIONS.some(a => a.id === seasonMode) ? seasonMode : 'none';
         animGrid.innerHTML = HEAVY_ANIMATIONS.map(an => {
           const isSel = activeAnim === an.id;
-          return `<button type="button" onclick="setSeasonThemeMode('${an.id}')" class="text-left rounded-2xl border-2 p-3.5 transition-all hover:scale-[1.01] ${isSel ? 'border-brand-maroon ring-2 ring-amber-400 bg-[#FAF7F2] dark:bg-[#1A1215] shadow-md' : 'border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC]/60 dark:bg-[#1A1215]/60'}">
+          return `<button type="button" onclick="setSeasonThemeMode('${an.id}')" class="text-left rounded-2xl border-2 p-3.5 transition-all hover:scale-[1.01] ${isSel ? 'border-brand-maroon ring-2 ring-amber-400 bg-[#fafafa] dark:bg-[#0f1715] shadow-md' : 'border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa]/60 dark:bg-[#0f1715]/60'}">
             <div id="admin-anim-preview-stage" class="h-16 rounded-xl mb-2.5 flex items-center justify-center relative" style="background:${an.previewBg};">
               ${an.id !== 'none' ? `
                 <span style="position:absolute;left:18%;top:35%;width:9px;height:9px;border-radius:9999px;background:${an.dotColor};box-shadow:0 0 12px ${an.dotColor};animation:${an.animCss};"></span>
@@ -1162,7 +1164,7 @@
               <span class="relative z-10 px-2.5 py-1 rounded-full bg-black/45 text-white text-[10px] font-bold backdrop-blur-xs">${isSel ? '✓ Active on Store' : 'Click to Activate'}</span>
             </div>
             <p class="font-bold text-xs text-brand-charcoal dark:text-[#F3EFEA]">${an.name}</p>
-            <p class="text-[11px] text-brand-muted dark:text-[#B5A8A3] mt-0.5 leading-snug">${an.desc}</p>
+            <p class="text-[11px] text-brand-muted dark:text-[#a3b8b0] mt-0.5 leading-snug">${an.desc}</p>
           </button>`;
         }).join('');
       }
@@ -1208,7 +1210,7 @@
       const vtStatus = document.getElementById('visual-theme-status');
       if (vtStatus) vtStatus.textContent = th ? `Active: ${th.name}` : `Active: Custom (${customBgHex})`;
 
-      const an = HEAVY_ANIMATIONS.find(a => a.id === seasonMode) || HEAVY_ANIMATIONS[0];
+      const an = HEAVY_ANIMATIONS.find(a => a.id === seasonMode) || HEAVY_ANIMATIONS[HEAVY_ANIMATIONS.length - 1];
       const seasonPill = document.getElementById('season-status-pill');
       if (seasonPill) seasonPill.textContent = `Animation: ${an.name.replace(/^\d+\.\s*/, '')}`;
       const adStatus = document.getElementById('spotlight-ad-status'); if (adStatus) adStatus.textContent = (spotlightAd && spotlightAd.active) ? `LIVE: ${spotlightAd.title}` : 'No Active Ad';
@@ -1298,15 +1300,14 @@
       const listEl = document.getElementById('admin-suit-controls-list'); if (!listEl) return;
       listEl.innerHTML = getAllCombinedSuits().map(s => {
         const ov = suitOverrides[s.key] || {}; const isNewNow = ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew); const disc = ov.discount;
-        return `<div class="bg-white dark:bg-[#241A1E] p-3.5 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><img src="${s.image}" onerror="this.src='https://placehold.co/64x80/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-14 h-18 rounded-xl object-cover shrink-0 bg-[#F5F2EC] border border-[#EFECE4]" /><div class="space-y-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5"><strong class="text-sm truncate">${s.title}</strong><span class="text-brand-maroon dark:text-[#E5C687] font-bold">(${window.formatPKR(s.price)})</span><span class="px-2 py-0.5 rounded-full bg-[#F5F2EC] dark:bg-[#1A1215] text-brand-muted text-[10px] font-bold uppercase">${s.category}</span>${s.soldOut ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Sold Out</span>` : ''}${isNewNow ? `<span class="px-2 py-0.5 rounded-full bg-brand-maroon text-white text-[10px] font-bold">New Arrival</span>` : ''}${disc ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">-${disc.value}${disc.type === 'percent' ? '%' : ' Rs.'}</span>` : ''}</div><div class="flex items-center gap-1.5 pt-0.5"><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, 100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">▲ +100</button><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, -100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-rose-600/15 text-rose-800 dark:text-rose-300 font-bold text-[10px]">▼ -100</button></div></div></div><div class="flex flex-wrap items-center gap-2"><button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] font-bold text-[11px] hover:border-brand-maroon">${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}</button><select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px] font-bold"><option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option><option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option></select><input type="number" id="suit-disc-val-${s.key}" value="${disc?.value || ''}" min="0" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /><button type="button" onclick="setSuitDiscount('${s.key}')" class="px-3 py-1.5 rounded-xl bg-brand-teal text-white font-bold text-[11px]">Save</button>${disc ? `<button type="button" onclick="clearSuitDiscount('${s.key}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 font-bold text-[11px]">Clear</button>` : ''}</div></div>`;
+        return `<div class="bg-white dark:bg-[#18221e] p-3.5 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><img src="${s.image}" onerror="this.src='https://placehold.co/64x80/fafafa/065f46?text=Suit'" alt="${s.title}" class="w-14 h-18 rounded-xl object-cover shrink-0 bg-[#fafafa] border border-[#e5e5e5]" /><div class="space-y-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5"><strong class="text-sm truncate">${s.title}</strong><span class="text-brand-maroon dark:text-[#f0d48a] font-bold">(${window.formatPKR(s.price)})</span><span class="px-2 py-0.5 rounded-full bg-[#fafafa] dark:bg-[#0f1715] text-brand-muted text-[10px] font-bold uppercase">${s.category}</span>${s.soldOut ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Sold Out</span>` : ''}${isNewNow ? `<span class="px-2 py-0.5 rounded-full bg-brand-maroon text-white text-[10px] font-bold">New Arrival</span>` : ''}${disc ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">-${disc.value}${disc.type === 'percent' ? '%' : ' Rs.'}</span>` : ''}</div><div class="flex items-center gap-1.5 pt-0.5"><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, 100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">▲ +100</button><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, -100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-rose-600/15 text-rose-800 dark:text-rose-300 font-bold text-[10px]">▼ -100</button></div></div></div><div class="flex flex-wrap items-center gap-2"><button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] font-bold text-[11px] hover:border-brand-maroon">${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}</button><select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px] font-bold"><option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option><option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option></select><input type="number" id="suit-disc-val-${s.key}" value="${disc?.value || ''}" min="0" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /><button type="button" onclick="setSuitDiscount('${s.key}')" class="px-3 py-1.5 rounded-xl bg-brand-teal text-white font-bold text-[11px]">Save</button>${disc ? `<button type="button" onclick="clearSuitDiscount('${s.key}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 font-bold text-[11px]">Clear</button>` : ''}</div></div>`;
       }).join('');
     }
 
     function renderManageDresses() {
       const listEl = document.getElementById('admin-manage-dresses-list'); if (!listEl) return;
-      listEl.innerHTML = getAllCombinedSuits().map(s => `<div class="bg-white dark:bg-[#241A1E] p-4 rounded-2xl border border-[#DFD7C8] dark:border-[#3E2E33] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.src='https://placehold.co/96x120/EBE6DC/6A2338?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#F5F2EC] border border-[#DFD7C8]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>${s.gallery && s.gallery.length ? `<span class="mt-1 block text-center text-[9px] font-bold text-brand-gold">+${s.gallery.length} Gallery</span>` : ''}</div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Urgency Badge</label><select id="edit-urg-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs"><option value="" ${!s.urgencyTag ? 'selected' : ''}>None</option><option value="Only 2 Left" ${s.urgencyTag === 'Only 2 Left' ? 'selected' : ''}>Only 2 Left</option><option value="Only 3 Left" ${s.urgencyTag === 'Only 3 Left' ? 'selected' : ''}>Only 3 Left</option><option value="Fast Selling" ${s.urgencyTag === 'Fast Selling' ? 'selected' : ''}>Fast Selling</option><option value="Limited Edition" ${s.urgencyTag === 'Limited Edition' ? 'selected' : ''}>Limited Edition</option></select></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Main Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Extra Close-Up Photos (Up to 3)</label><input type="file" id="edit-gal-${s.key}" accept="image/*" multiple class="w-full px-2 py-1 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#DFD7C8] dark:border-[#3E2E33] bg-[#F5F2EC] dark:bg-[#1A1215] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#176B58] hover:bg-[#115243] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
+      listEl.innerHTML = getAllCombinedSuits().map(s => `<div class="bg-white dark:bg-[#18221e] p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.src='https://placehold.co/96x120/fafafa/065f46?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#fafafa] border border-[#e5e5e5]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>${s.gallery && s.gallery.length ? `<span class="mt-1 block text-center text-[9px] font-bold text-brand-gold">+${s.gallery.length} Gallery</span>` : ''}</div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Urgency Badge</label><select id="edit-urg-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="" ${!s.urgencyTag ? 'selected' : ''}>None</option><option value="Only 2 Left" ${s.urgencyTag === 'Only 2 Left' ? 'selected' : ''}>Only 2 Left</option><option value="Only 3 Left" ${s.urgencyTag === 'Only 3 Left' ? 'selected' : ''}>Only 3 Left</option><option value="Fast Selling" ${s.urgencyTag === 'Fast Selling' ? 'selected' : ''}>Fast Selling</option><option value="Limited Edition" ${s.urgencyTag === 'Limited Edition' ? 'selected' : ''}>Limited Edition</option></select></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Main Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Extra Close-Up Photos (Up to 3)</label><input type="file" id="edit-gal-${s.key}" accept="image/*" multiple class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
     }
-
 
     let parsedBulkQueue = [];
 
@@ -1691,17 +1692,17 @@
         prevEl.innerHTML = items.map((it, i) => {
           const isDup = isDuplicateDressTitle(it.title);
           return `
-          <div class="p-2.5 rounded-2xl ${isDup ? 'bg-amber-50/90 dark:bg-amber-950/25 border-amber-400' : 'bg-[#F5F2EC] dark:bg-[#1A1215] border-[#DFD7C8] dark:border-[#3E2E33]'} border flex items-center gap-2.5">
-            <img src="${it.image}" alt="${it.title}" class="w-12 h-16 rounded-xl object-cover shrink-0 bg-white border border-[#DFD7C8]" />
+          <div class="p-2.5 rounded-2xl ${isDup ? 'bg-amber-50/90 dark:bg-amber-950/25 border-amber-400' : 'bg-[#fafafa] dark:bg-[#0f1715] border-[#e5e5e5] dark:border-[#1f332c]'} border flex items-center gap-2.5">
+            <img src="${it.image}" alt="${it.title}" class="w-12 h-16 rounded-xl object-cover shrink-0 bg-white border border-[#e5e5e5]" />
             <div class="min-w-0 flex-1 space-y-0.5">
               <div class="flex items-center justify-between gap-1">
-                <span class="font-bold text-brand-maroon dark:text-[#E5C687]">#${i + 1} • ${window.formatPKR(it.price)}</span>
+                <span class="font-bold text-brand-maroon dark:text-[#f0d48a]">#${i + 1} • ${window.formatPKR(it.price)}</span>
                 ${isDup
-                  ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#242021] text-[9px] font-extrabold uppercase">⚠️ Duplicate</span>`
-                  : `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-[#241A1E] text-[9px] font-bold uppercase">${it.category}</span>`}
+                  ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#262626] text-[9px] font-extrabold uppercase">⚠️ Duplicate</span>`
+                  : `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-[#18221e] text-[9px] font-bold uppercase">${it.category}</span>`}
               </div>
               <p class="font-bold truncate">${it.title}</p>
-              <p class="text-[10px] text-brand-muted dark:text-[#B5A8A3] truncate">${isDup ? 'Already in catalog — skipped on upload' : it.fabric}</p>
+              <p class="text-[10px] text-brand-muted dark:text-[#a3b8b0] truncate">${isDup ? 'Already in catalog — skipped on upload' : it.fabric}</p>
             </div>
           </div>`;
         }).join('');
