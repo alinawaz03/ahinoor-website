@@ -151,20 +151,24 @@
     <section id="admin-orders-view" class="hidden space-y-5">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="bg-white dark:bg-[#18221e] p-3.5 sm:p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0]">Today's Orders</span>
-          <p id="stat-today-orders" class="font-editorial text-xl sm:text-2xl font-bold text-brand-maroon dark:text-[#f0d48a] mt-1">0</p>
-        </div>
-        <div class="bg-white dark:bg-[#18221e] p-3.5 sm:p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
           <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0]">Pending Dispatch</span>
           <p id="stat-pending-orders" class="font-editorial text-xl sm:text-2xl font-bold text-amber-600 mt-1">0</p>
+          <p class="text-[10px] text-brand-muted dark:text-[#a3b8b0] mt-0.5">Confirmed, not dispatched</p>
         </div>
         <div class="bg-white dark:bg-[#18221e] p-3.5 sm:p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
           <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0]">Active Orders</span>
           <p id="stat-total-orders" class="font-editorial text-xl sm:text-2xl font-bold text-brand-charcoal dark:text-[#F3EFEA] mt-1">0</p>
+          <p class="text-[10px] text-brand-muted dark:text-[#a3b8b0] mt-0.5">New · Confirmed · Dispatched</p>
+        </div>
+        <div class="bg-white dark:bg-[#18221e] p-3.5 sm:p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0]">Delivered</span>
+          <p id="stat-delivered-orders" class="font-editorial text-xl sm:text-2xl font-bold text-brand-teal dark:text-[#4ADE80] mt-1">0</p>
+          <p class="text-[10px] text-brand-muted dark:text-[#a3b8b0] mt-0.5">Total orders delivered</p>
         </div>
         <div class="bg-white dark:bg-[#18221e] p-3.5 sm:p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c]">
           <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0]">Delivered Revenue</span>
-          <p id="stat-delivered-revenue" class="font-editorial text-xl sm:text-2xl font-bold text-brand-teal dark:text-[#4ADE80] mt-1">Rs. 0</p>
+          <p id="stat-delivered-revenue" class="font-editorial text-xl sm:text-2xl font-bold text-brand-maroon dark:text-[#f0d48a] mt-1">Rs. 0</p>
+          <p class="text-[10px] text-brand-muted dark:text-[#a3b8b0] mt-0.5">Completed COD total</p>
         </div>
       </div>
 
@@ -549,15 +553,16 @@
     }
 
     function updateOrdersRevenueSummary() {
-      const todayStr = new Date().toLocaleDateString('en-PK');
-      const todayCount = cloudOrders.filter(o => o.status !== 'Cancelled' && (o.createdAtStr === todayStr)).length;
-      const pendingCount = cloudOrders.filter(o => o.status === 'Pending').length;
-      const activeTotalCount = cloudOrders.filter(o => o.status !== 'Cancelled').length;
-      const deliveredRev = cloudOrders.filter(o => o.status === 'Delivered').reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const isConfirmedOrder = (o) => Boolean(o && (o.confirmed || o.cancelLocked || o.status === 'Confirmed'));
+      const pendingDispatchCount = cloudOrders.filter(o => o.status !== 'Cancelled' && o.status !== 'Dispatched' && o.status !== 'Delivered' && isConfirmedOrder(o)).length;
+      const activeTotalCount = cloudOrders.filter(o => o.status === 'Pending' || o.status === 'Confirmed' || o.status === 'Dispatched').length;
+      const deliveredOrders = cloudOrders.filter(o => o.status === 'Delivered');
+      const deliveredCount = deliveredOrders.length;
+      const deliveredRev = deliveredOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
 
-      if (document.getElementById('stat-today-orders')) document.getElementById('stat-today-orders').textContent = todayCount;
-      if (document.getElementById('stat-pending-orders')) document.getElementById('stat-pending-orders').textContent = pendingCount;
+      if (document.getElementById('stat-pending-orders')) document.getElementById('stat-pending-orders').textContent = pendingDispatchCount;
       if (document.getElementById('stat-total-orders')) document.getElementById('stat-total-orders').textContent = activeTotalCount;
+      if (document.getElementById('stat-delivered-orders')) document.getElementById('stat-delivered-orders').textContent = deliveredCount;
       if (document.getElementById('stat-delivered-revenue')) document.getElementById('stat-delivered-revenue').textContent = window.formatPKR(deliveredRev);
     }
 
