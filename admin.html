@@ -457,6 +457,7 @@
         <div class="flex flex-wrap gap-2 pt-1">
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider">💾 Save Email Settings</button>
           <button type="button" onclick="sendTestAlertEmail()" class="px-4 py-2.5 rounded-xl bg-brand-teal text-white text-xs font-bold">✉️ Send Test Email</button>
+          <button type="button" onclick="downloadEmailFallbackSnippet()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#262626] text-xs font-extrabold">⚡ 1-Click Fallback File</button>
         </div>
       </form>
     </section>
@@ -2213,6 +2214,30 @@
       } catch (_) {
         window.showToast("Saved locally (check Firestore rules for cloud sync)");
       }
+    };
+
+    window.downloadEmailFallbackSnippet = function() {
+      const cfg = {
+        enabled: Boolean(document.getElementById('alert-email-enabled')?.checked ?? true),
+        toEmail: (document.getElementById('alert-to-email')?.value || alertEmailConfig.toEmail || '').trim(),
+        serviceId: (document.getElementById('alert-service-id')?.value || alertEmailConfig.serviceId || '').trim(),
+        templateId: (document.getElementById('alert-template-id')?.value || alertEmailConfig.templateId || '').trim(),
+        publicKey: (document.getElementById('alert-public-key')?.value || alertEmailConfig.publicKey || '').trim()
+      };
+      if (!cfg.toEmail || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) {
+        return window.showToast("Pehle Email, Service ID, Template ID aur Public Key bharein.");
+      }
+      const snippet = `window.FALLBACK_ALERT_EMAIL_CONFIG = ${JSON.stringify(cfg, null, 2)};
+window.ALERT_EMAIL_CONFIG = { ...window.FALLBACK_ALERT_EMAIL_CONFIG };
+`;
+      const blob = new Blob([snippet], { type: 'application/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ahinoor_email_fallback_config.js';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      window.showToast("1-click fallback config downloaded ✓");
     };
 
     window.sendTestAlertEmail = async function() {
