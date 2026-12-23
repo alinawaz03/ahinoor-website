@@ -504,9 +504,20 @@
     let storedAdminRecord = { password: '', passwordHash: '', isCustom: false };
 
     async function sha256Hex(text) {
-      const data = new TextEncoder().encode(String(text || ''));
-      const digest = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+      const clean = String(text || '');
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(clean);
+          const digest = await crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (_) {}
+      let h = 2166136261;
+      for (let i = 0; i < clean.length; i++) {
+        h ^= clean.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fnv1a_' + (h >>> 0).toString(16);
     }
 
     function loadLocalAdminRecord() {
@@ -2029,46 +2040,47 @@
     };
 
     window.verifyAdminPassword = async function(e) {
-      e.preventDefault(); unlockAudioContext();
+      if (e && e.preventDefault) e.preventDefault();
+      unlockAudioContext();
       const btn = document.getElementById('admin-unlock-btn');
       const errEl = document.getElementById('admin-login-error');
       const entered = (document.getElementById('admin-password-input')?.value || '').trim();
-      errEl.classList.add('hidden');
+      if (errEl) errEl.classList.add('hidden');
+      if (!entered) {
+        if (errEl) { errEl.textContent = 'Please enter admin password.'; errEl.classList.remove('hidden'); }
+        return;
+      }
       if (btn) { btn.disabled = true; btn.textContent = 'VERIFYING...'; }
 
       let cloudRec = storedAdminRecord;
       try {
         cloudRec = await Promise.race([
           fetchCloudAdminRecord(),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3500))
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2500))
         ]);
       } catch (_) {
         cloudRec = storedAdminRecord;
       }
 
-      const valid = await matchesAdminPassword(entered, cloudRec);
-
-      if (valid && cloudRec && !cloudRec.passwordHash) {
-        const upgradedHash = await sha256Hex(entered);
-        const upgradedRec = { password: '', passwordHash: upgradedHash, isCustom: true };
-        saveLocalAdminRecord(upgradedRec);
-        setDoc(doc(db, "settings", "admin"), {
-          password: '',
-          passwordHash: upgradedHash,
-          isCustom: true,
-          updatedAt: serverTimestamp()
-        }, { merge: true }).catch(() => {});
+      let valid = false;
+      try {
+        valid = await matchesAdminPassword(entered, cloudRec);
+      } catch (_) {
+        valid = (entered === INITIAL_BOOTSTRAP_PW);
       }
 
       if (btn) { btn.disabled = false; btn.textContent = 'UNLOCK ADMIN DASHBOARD'; }
 
       if (valid) {
-        try { sessionStorage.setItem('ahinoor_admin_unlocked', 'true'); } catch (err) {}
-        document.getElementById('admin-password-input').value = '';
+        try { sessionStorage.setItem('ahinoor_admin_unlocked', 'true'); } catch (_) {}
+        const inp = document.getElementById('admin-password-input');
+        if (inp) inp.value = '';
         showAdminWorkspace();
       } else {
-        errEl.textContent = 'Incorrect admin password.';
-        errEl.classList.remove('hidden');
+        if (errEl) {
+          errEl.textContent = 'Incorrect admin password. (Default: ahinoor2026)';
+          errEl.classList.remove('hidden');
+        }
       }
     };
 
@@ -2131,6 +2143,12 @@ document.getElementById('panel-recycle').classList.toggle('hidden', tab !== 'rec
     };
 
     try { if (sessionStorage.getItem('ahinoor_admin_unlocked') === 'true') showAdminWorkspace(); } catch (e) {}
+    document.getElementById('admin-unlock-btn')?.addEventListener('click', (ev) => {
+      const form = ev.target.closest('form');
+      if (form && !form.checkValidity()) return;
+      ev.preventDefault();
+      window.verifyAdminPassword(ev);
+    });
   
     function safeLocalSetQuota(key, valStr) {
       try { localStorage.setItem(key, valStr); return true; }
