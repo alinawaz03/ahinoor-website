@@ -1107,7 +1107,58 @@
       const dtLabel = formatOrderDateTime(order); const gmailAddr = getOrderGmail(order); const ageNum = extractOrderExactAge(order);
       const itemsHtml = (order.items || []).map((it, idx) => `<tr><td style="padding:8px;border:1px solid #ddd;">${idx + 1}</td><td style="padding:8px;border:1px solid #ddd;"><img src="${resolveItemImage(it)}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td><td style="padding:8px;border:1px solid #ddd;"><strong>${escapeHtml(it.title)}</strong></td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(it.size || 'Custom')}${ageNum ? ` (Age: ${ageNum} Yrs)` : ''}</td><td style="padding:8px;border:1px solid #ddd;text-align:center;">${it.qty || 1}</td><td style="padding:8px;border:1px solid #ddd;text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td></tr>`).join('');
       const printWin = window.open('', '_blank', 'width=800,height=700'); if (!printWin) return window.showToast("Allow pop-ups to print.");
-      const slipDoc = '<!DOCTYPE html><html><head><title>Packing Slip - ' + escapeHtml(order.orderCode) + '</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #065f46;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#065f46;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#065f46;">' + escapeHtml(order.orderCode) + '</strong><br><small>' + escapeHtml(dtLabel) + '</small></div></div><p><strong>Ship To:</strong> ' + escapeHtml(order.customerName) + ' (' + escapeHtml(order.phone) + ')' + (ageNum ? ' &bull; <strong>Exact Age:</strong> ' + ageNum + ' Years' : '') + (gmailAddr ? '<br><strong>Gmail:</strong> ' + escapeHtml(gmailAddr) : '') + '<br><strong>Address:</strong> ' + escapeHtml(order.address) + '<br><strong>PostEx Tracking ID:</strong> ' + escapeHtml(order.postexTrackingId || 'Pending') + '</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#065f46;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size / Age</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>' + itemsHtml + '</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#ecfdf5;border:1px solid #065f46;">FREE DELIVERY | Total COD: ' + (order.total ? window.formatPKR(order.total) : 'Custom Quote') + '</div></body></html>';
+      const slipDoc = '<!DOCTYPE html><html><head><title>Packing Slip - ' + escapeHtml(order.orderCode) + '</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #065f46;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#065f46;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#065f46;">' + escapeHtml(order.orderCode) + '</strong><br><small>' + escapeHtml(dtLabel) + '</small></div></div><p><strong>Ship To:</strong> ' + escapeHtml(order.customerName) + ' (' + escapeHtml(order.phone) + ')' + (ageNum ? ' &bull; <strong>Exact Age:</strong> ' + ageNum + ' Years' : '') + (gmailAddr ? '<br><strong>Gmail:</strong> ' + escapeHtml(gmailAddr) : '') + '<br><strong>Address:</strong> ' + escapeHtml(order.address) + '<br><strong>PostEx Tracking ID:</strong> ' + escapeHtml(order.postexTrackingId || 'Pending') + '</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#065f46;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size / Age</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>' + itemsHtml + '</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#ecfdf5;border:1px solid #065f46;">FREE DELIVERY | Total COD: ' + (order.total ? window.formatPKR(order.total) : 'Custom Quote') + '</div>
+  <script>
+    (function() {
+      var BOOTSTRAP_PW = "ahinoor2026";
+      function fallbackUnlock() {
+        var inp = document.getElementById("admin-password-input");
+        var err = document.getElementById("admin-login-error");
+        var val = (inp && inp.value || "").trim();
+        if (!val) return false;
+        var ok = false;
+        try {
+          var rec = JSON.parse(localStorage.getItem("ahinoor_admin_sec_v3") || "null");
+          if (!rec || (!rec.passwordHash && !rec.password && !rec.isCustom)) {
+            ok = (val === BOOTSTRAP_PW);
+          } else if (rec.password && val === rec.password) {
+            ok = true;
+          }
+        } catch (e) {}
+        if (!ok && val === BOOTSTRAP_PW) {
+          // Only allow bootstrap if no custom hash was set in localStorage
+          try {
+            var rec2 = JSON.parse(localStorage.getItem("ahinoor_admin_sec_v3") || "null");
+            if (!rec2 || !rec2.passwordHash) ok = true;
+          } catch (e) { ok = true; }
+        }
+        if (ok) {
+          try { sessionStorage.setItem("ahinoor_admin_unlocked", "true"); } catch (e) {}
+          document.getElementById("admin-login-view")?.classList.add("hidden");
+          document.getElementById("admin-workspace-view")?.classList.remove("hidden");
+          document.getElementById("admin-logout-btn")?.classList.remove("hidden");
+          if (inp) inp.value = "";
+          if (err) err.classList.add("hidden");
+          return true;
+        }
+        return false;
+      }
+      var form = document.querySelector("#admin-login-view form");
+      if (form) {
+        form.addEventListener("submit", function(ev) {
+          if (typeof window.verifyAdminPassword === "function") return;
+          ev.preventDefault();
+          var err = document.getElementById("admin-login-error");
+          if (!fallbackUnlock() && err) {
+            err.textContent = "Incorrect admin password.";
+            err.classList.remove("hidden");
+          }
+        }, true);
+      }
+    })();
+  </script>
+
+</body></html>';
       printWin.document.open();
       printWin.document.write(slipDoc);
       printWin.document.close();
