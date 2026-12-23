@@ -2440,7 +2440,7 @@
       const isAdding = idx === -1;
       if (idx > -1) { wishlist.splice(idx, 1); showToast("Removed from saved favorites"); }
       else {
-        wishlist.push(strId);
+        if (!wishlist.includes(strId)) wishlist.push(strId);
         const btnEl = event && event.currentTarget ? event.currentTarget : null;
         if (btnEl) await flyToWishlistAnimation(btnEl);
         showToast("Saved to favorites! ❤️");
@@ -2775,10 +2775,21 @@
         const cachedDresses = JSON.parse(localStorage.getItem('ahinoor_cached_dresses') || '[]');
         if (Array.isArray(cachedDresses) && cachedDresses.length > 0) {
           const baseIds = new Set(BASE_PRODUCTS.map(p => String(p.id)));
+          const normT = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          const cTitles = new Set(cachedDresses.map(d => normT(d.title)).filter(Boolean));
+          const seenH = new Set();
           const merged = [
             ...cachedDresses.filter(d => !baseIds.has(String(d.id))).map(d => ({ ...d, configKey: d.cloudId || String(d.id) })),
-            ...BASE_PRODUCTS.map(p => ({ ...p, configKey: String(p.id) }))
-          ].map(p => {
+            ...BASE_PRODUCTS.filter(p => !cTitles.has(normT(p.title))).map(p => ({ ...p, configKey: String(p.id) }))
+          ].filter(p => {
+            const uid = String(p.configKey || p.id || '');
+            const tk = normT(p.title);
+            if (uid && seenH.has('id:' + uid)) return false;
+            if (tk && seenH.has('t:' + tk)) return false;
+            if (uid) seenH.add('id:' + uid);
+            if (tk) seenH.add('t:' + tk);
+            return true;
+          }).map(p => {
             const ov = window.SUIT_OVERRIDES[p.configKey] || {};
             return {
               ...p,
@@ -3203,7 +3214,23 @@ Promise.allSettled([
         const uiK = localStorage.getItem('ahinoor_ui_theme_key'); if (uiK) window.UI_THEME_KEY = uiK;
       } catch (e) {}
 
-      const merged = [...cloudDresses.map(d => ({ ...d, configKey: d.cloudId })), ...baseCopy].map(p => {
+      const normTitle = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const cloudTitleSet = new Set(cloudDresses.map(d => normTitle(d.title)).filter(Boolean));
+      const seenKeys = new Set();
+      const dedupedBase = baseCopy.filter(b => {
+        const k = normTitle(b.title);
+        if (k && cloudTitleSet.has(k)) return false;
+        return true;
+      });
+      const merged = [...cloudDresses.map(d => ({ ...d, configKey: d.cloudId })), ...dedupedBase].filter(p => {
+        const uid = String(p.configKey || p.id || '');
+        const tk = normTitle(p.title);
+        if (uid && seenKeys.has('id:' + uid)) return false;
+        if (tk && seenKeys.has('title:' + tk)) return false;
+        if (uid) seenKeys.add('id:' + uid);
+        if (tk) seenKeys.add('title:' + tk);
+        return true;
+      }).map(p => {
         const ov = window.SUIT_OVERRIDES[p.configKey] || {};
         return {
           ...p, title: ov.title || p.title, price: ov.price !== undefined ? Number(ov.price) : Number(p.price),
