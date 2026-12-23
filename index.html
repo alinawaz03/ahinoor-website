@@ -3190,17 +3190,55 @@ Promise.allSettled([
 
     window.lookupCustomerOrder = async function(e) {
       e.preventDefault();
-      const qVal = document.getElementById('track-input').value.trim().toLowerCase(); const resBox = document.getElementById('track-result');
-      resBox.innerHTML = `<p class="text-[#525252]">Searching order...</p>`; await loadOrdersOnly();
-      const found = cloudOrders.find(o => (o.orderCode && o.orderCode.toLowerCase() === qVal) || (o.phone && o.phone.replace(/\s+/g, '').toLowerCase().includes(qVal.replace(/\s+/g, ''))));
-      if (!found) { resBox.innerHTML = `<div class="p-4 rounded-xl bg-red-50 border border-red-200 text-[#b91c1c] font-semibold">Is Order ID ya Phone Number se koi order nahi mila.</div>`; return; }
-      const cancelControlHtml = (found.status === 'Pending' && !found.confirmed && !found.cancelLocked) ? `<div class="pt-2 border-t border-[#e5e5e5] flex items-center justify-between gap-2"><span class="text-[11px] text-[#525252]">Dispatch se pehle cancel kar sakte hain:</span><button type="button" onclick="customerCancelOrderByCode('${found.orderCode}', false)" class="px-3.5 py-2 rounded-lg bg-[#b91c1c] hover:bg-red-700 text-white font-bold text-xs shrink-0">Cancel Order</button></div>` : '';
-      const postexSection = found.postexTrackingId
-        ? `<div class="p-3.5 rounded-xl bg-white dark:bg-[#16211e] border border-[#e5e5e5] space-y-2"><div class="flex items-center justify-between"><span class="font-bold">PostEx Tracking ID:</span><span class="font-mono font-bold text-[#065f46] dark:text-[#f0d48a]">${found.postexTrackingId}</span></div><a href="https://postex.pk/tracking?trackingNumber=${encodeURIComponent(found.postexTrackingId)}" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-md border border-[#065f46] text-[#065f46] font-bold text-[11px]">Open PostEx Website ↗</a></div>`
-        : `<p class="text-[#525252]">PostEx Tracking ID abhi assign nahi hui (Status: <strong>${found.status}</strong>).</p>`;
-      resBox.innerHTML = `<div class="p-4 rounded-xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#263833] space-y-3"><div class="flex items-center justify-between"><div><p class="font-bold text-sm text-[#065f46] dark:text-[#f0d48a]">Order # ${found.orderCode}</p><p class="text-[#525252]">${found.customerName} · ${found.phone}</p></div>${getStatusBadge(found.status)}</div><div class="border-t border-[#e5e5e5] pt-2 space-y-1">${(found.items || []).map(it => `<div>• ${it.title} (${it.size || 'Custom'}) x${it.qty || 1}</div>`).join('')}</div>${postexSection}${cancelControlHtml}</div>`;
-    };
+      const rawInput = document.getElementById('track-input').value.trim();
+      const qVal = rawInput.toLowerCase();
+      const resBox = document.getElementById('track-result');
+      resBox.innerHTML = `<p class="text-[#525252]">Searching order &amp; PostEx tracking...</p>`;
+      await loadOrdersOnly();
 
+      const normPhone = (p) => String(p || '').replace(/\s+/g, '').toLowerCase();
+      const found = cloudOrders.find(o =>
+        (o.orderCode && o.orderCode.toLowerCase() === qVal) ||
+        (o.phone && normPhone(o.phone).includes(normPhone(qVal))) ||
+        (o.postexTrackingId && String(o.postexTrackingId).trim().toLowerCase() === qVal)
+      );
+
+      const postexUrl = `https://postex.pk/tracking?trackingNumber=${encodeURIComponent(rawInput)}`;
+
+      if (!found) {
+        // Check if it looks like a courier tracking number (e.g. digits >= 8)
+        const isTrackingNum = /^[a-z0-9-]{6,}$/i.test(rawInput) && !/^ahn-/i.test(rawInput);
+        if (isTrackingNum) {
+          resBox.innerHTML = `
+            <div class="p-4 rounded-xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#065f46]/40 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[#a16207]">External Courier Tracking</p>
+                  <p class="font-mono font-bold text-sm text-[#065f46] dark:text-[#f0d48a]">${escapeHtml(rawInput)}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] uppercase">PostEx Lookup</span>
+              </div>
+              <p class="text-[#525252] dark:text-gray-300 leading-relaxed">
+                Browser CORS/security policy ki wajah se live PostEx API direct yahan embed nahi ho sakti, lekin aap neeche button se is tracking number ka live status &amp; city movement PostEx par check kar sakte hain.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <a href="${postexUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-xs">Open Live PostEx Status ↗</a>
+                <button type="button" onclick="copyTextToClipboard('${escapeHtml(rawInput)}', 'Tracking ID copied ✓')" class="px-3 py-2 rounded-lg border border-[#e5e5e5] dark:border-[#263833] font-bold text-xs">Copy ID</button>
+              </div>
+            </div>`;
+          return;
+        }
+        resBox.innerHTML = `<div class="p-4 rounded-xl bg-red-50 border border-red-200 text-[#b91c1c] font-semibold">Is Order ID, Tracking ID ya Phone Number se koi order nahi mila.</div>`;
+        return;
+      }
+
+      const cancelControlHtml = (found.status === 'Pending' && !found.confirmed && !found.cancelLocked) ? `<div class="pt-2 border-t border-[#e5e5e5] flex items-center justify-between gap-2"><span class="text-[11px] text-[#525252]">Dispatch se pehle cancel kar sakte hain:</span><button type="button" onclick="customerCancelOrderByCode('${found.orderCode}', false)" class="px-3.5 py-2 rounded-lg bg-[#b91c1c] hover:bg-red-700 text-white font-bold text-xs shrink-0">Cancel Order</button></div>` : '';
+      const trackingIdToUse = found.postexTrackingId || rawInput;
+      const postexSection = found.postexTrackingId
+        ? `<div class="p-3.5 rounded-xl bg-white dark:bg-[#16211e] border border-[#e5e5e5] space-y-2"><div class="flex items-center justify-between"><span class="font-bold">PostEx Tracking ID:</span><span class="font-mono font-bold text-[#065f46] dark:text-[#f0d48a]">${escapeHtml(found.postexTrackingId)}</span></div><a href="https://postex.pk/tracking?trackingNumber=${encodeURIComponent(trackingIdToUse)}" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-md border border-[#065f46] text-[#065f46] font-bold text-[11px]">Open PostEx Website ↗</a></div>`
+        : `<p class="text-[#525252]">PostEx Tracking ID abhi assign nahi hui (Status: <strong>${escapeHtml(found.status)}</strong>).</p>`;
+      resBox.innerHTML = `<div class="p-4 rounded-xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#263833] space-y-3"><div class="flex items-center justify-between"><div><p class="font-bold text-sm text-[#065f46] dark:text-[#f0d48a]">Order # ${escapeHtml(found.orderCode)}</p><p class="text-[#525252]">${escapeHtml(found.customerName)} · ${escapeHtml(found.phone)}</p></div>${getStatusBadge(found.status)}</div><div class="border-t border-[#e5e5e5] pt-2 space-y-1">${(found.items || []).map(it => `<div>• ${escapeHtml(it.title)} (${escapeHtml(it.size || 'Custom')}) x${it.qty || 1}</div>`).join('')}</div>${postexSection}${cancelControlHtml}</div>`;
+    };
     function safeSetLocal(key, valStr) { try { localStorage.setItem(key, valStr); } catch (_) {} }
 
     function applyCatalogOverrides(cloudDresses) {
