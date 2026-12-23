@@ -326,6 +326,48 @@
       backface-visibility: hidden;
     }
 
+  
+    .dr-heart-fly-clone {
+      z-index: 95;
+      pointer-events: none;
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: #b91c1c;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 12px 28px -6px rgba(185, 28, 28, 0.55);
+      will-change: transform, opacity;
+    }
+    @keyframes drHeartPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.34); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .dr-heart-pop { animation: drHeartPop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+    @keyframes drCardSheen {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
+    }
+    .product-card { position: relative; overflow: hidden; }
+    .product-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      transform: translateX(-140%) skewX(-18deg);
+      pointer-events: none;
+    }
+    .product-card:hover::after {
+      animation: drCardSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-[#065f46] selection:text-white relative pb-16 lg:pb-0" data-ui-theme="dhaaga-editorial">
@@ -1154,7 +1196,7 @@
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/60">
         <span>© 2026 AHINOOR (ahinoor.online). All rights reserved.</span>
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <span>Prices in Pakistani Rupees (Rs.)</span>
+          <span>100% Free Delivery · COD</span>
           <span class="text-white/30">·</span>
           <span class="text-[#f0d48a] font-semibold">Developer: Ali Nawaz</span>
         </div>
@@ -1631,6 +1673,16 @@
     let reviewInterval = null;
     let isReviewPaused = false;
 
+    
+    window.escapeHtml = function(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    };
+    
     window.formatPKR = (amount) => 'Rs ' + Math.max(0, Math.round(Number(amount))).toLocaleString('en-PK');
 
     // Dhaaga Rangrez Fly-to-Cart Animation
@@ -2348,10 +2400,51 @@
       if (headerBtn) { headerBtn.classList.toggle('bg-[#065f46]', showOnlyWishlist); headerBtn.classList.toggle('text-white', showOnlyWishlist); }
     }
 
-    window.toggleWishlistItem = function(id, event) {
+    async function flyToWishlistAnimation(sourceEl) {
+      const target = document.getElementById('wishlist-header-btn');
+      if (!target || !sourceEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        target?.classList.remove('dr-heart-pop');
+        void target?.offsetWidth;
+        target?.classList.add('dr-heart-pop');
+        return;
+      }
+      const a = sourceEl.getBoundingClientRect();
+      const o = target.getBoundingClientRect();
+      if (!a.width || !o.width) return;
+      const clone = document.createElement('div');
+      clone.className = 'dr-heart-fly-clone';
+      clone.textContent = '❤️';
+      clone.style.left = (a.left + a.width / 2 - 17) + 'px';
+      clone.style.top = (a.top + a.height / 2 - 17) + 'px';
+      document.body.appendChild(clone);
+      const dx = (o.left + o.width / 2) - (a.left + a.width / 2);
+      const dy = (o.top + o.height / 2) - (a.top + a.height / 2);
+      try {
+        const anim = clone.animate([
+          { transform: 'translate(0,0) scale(1)', opacity: 1 },
+          { transform: `translate(${dx * 0.55}px, ${dy - 45}px) scale(1.25)`, opacity: 0.95, offset: 0.55 },
+          { transform: `translate(${dx}px, ${dy}px) scale(0.35)`, opacity: 0.2 }
+        ], { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+        await Promise.race([anim.finished.catch(() => {}), new Promise(r => setTimeout(r, 650))]);
+      } finally {
+        clone.remove();
+        target.classList.remove('dr-heart-pop');
+        void target.offsetWidth;
+        target.classList.add('dr-heart-pop');
+      }
+    }
+
+    window.toggleWishlistItem = async function(id, event) {
       if (event) event.stopPropagation();
       const strId = String(id); const idx = wishlist.indexOf(strId);
-      if (idx > -1) { wishlist.splice(idx, 1); showToast("Removed from saved favorites"); } else { wishlist.push(strId); showToast("Saved to favorites! ❤️"); }
+      const isAdding = idx === -1;
+      if (idx > -1) { wishlist.splice(idx, 1); showToast("Removed from saved favorites"); }
+      else {
+        wishlist.push(strId);
+        const btnEl = event && event.currentTarget ? event.currentTarget : null;
+        if (btnEl) await flyToWishlistAnimation(btnEl);
+        showToast("Saved to favorites! ❤️");
+      }
       try { localStorage.setItem('ahinoor_wishlist', JSON.stringify(wishlist)); } catch (e) {}
       updateWishlistUI(); renderProducts(window.currentFilter);
     };
@@ -2536,13 +2629,14 @@
     };
 
     window.changeItemQty = (idx, delta) => { if (!cart[idx]) return; cart[idx].qty += delta; if (cart[idx].qty <= 0) cart.splice(idx, 1); updateCartUI(); };
+    window.removeCartItem = (idx) => { if (!cart[idx]) return; const name = cart[idx].title; cart.splice(idx, 1); updateCartUI(); showToast(`${name} removed from cart`); };
 
     function updateCartUI() {
       saveCartLocal();
       const badge = document.getElementById('cart-badge'); const itemsContainer = document.getElementById('cart-items'); const totalEl = document.getElementById('cart-total');
       badge.textContent = cart.reduce((s, i) => s + i.qty, 0); totalEl.textContent = formatPKR(cart.reduce((s, i) => s + (i.price * i.qty), 0));
       if (cart.length === 0) { itemsContainer.innerHTML = `<div class="text-center py-16 space-y-2"><p class="font-display text-2xl font-bold">Your cart is empty</p><p class="text-xs text-[#525252]">Catalog se koi bhi stitched suit add karein.</p></div>`; return; }
-      itemsContainer.innerHTML = cart.map((item, idx) => `<div class="flex gap-3 bg-white dark:bg-[#16211e] p-3 rounded-xl border border-[#e5e5e5] dark:border-[#263833] items-center"><img src="${item.image}" onerror="this.src='https://placehold.co/80x100/fafafa/065f46?text=Suit'" alt="${item.title}" class="w-16 h-20 object-cover rounded-lg bg-[#fafafa]" /><div class="flex-1 min-w-0"><h4 class="text-sm font-bold truncate">${item.title}</h4><p class="text-[11px] text-[#525252] dark:text-gray-400">${item.size}</p><p class="text-xs font-bold text-[#065f46] dark:text-[#f0d48a] mt-0.5">${formatPKR(item.price * item.qty)}</p></div><div class="flex items-center gap-1.5 bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#263833] rounded-lg px-2 py-1"><button type="button" onclick="changeItemQty(${idx}, -1)" class="w-5 h-5 text-xs font-bold">-</button><span class="text-xs font-bold w-4 text-center">${item.qty}</span><button type="button" onclick="changeItemQty(${idx}, 1)" class="w-5 h-5 text-xs font-bold">+</button></div></div>`).join('');
+      itemsContainer.innerHTML = cart.map((item, idx) => `<div class="flex gap-3 bg-white dark:bg-[#16211e] p-3 rounded-xl border border-[#e5e5e5] dark:border-[#263833] items-center transition hover:border-[#065f46]/50"><img src="${escapeHtml(item.image)}" onerror="this.src='https://placehold.co/80x100/fafafa/065f46?text=Suit'" alt="${escapeHtml(item.title)}" class="w-16 h-20 object-cover rounded-lg bg-[#fafafa] shrink-0" /><div class="flex-1 min-w-0"><h4 class="text-sm font-bold truncate">${escapeHtml(item.title)}</h4><p class="text-[11px] text-[#525252] dark:text-gray-400 truncate">${escapeHtml(item.size)}</p><p class="text-xs font-bold text-[#065f46] dark:text-[#f0d48a] mt-0.5">${formatPKR(item.price * item.qty)}</p></div><div class="flex flex-col items-end gap-1.5 shrink-0"><div class="flex items-center gap-1.5 bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#263833] rounded-lg px-2 py-1"><button type="button" onclick="changeItemQty(${idx}, -1)" class="w-5 h-5 text-xs font-bold">-</button><span class="text-xs font-bold w-4 text-center">${item.qty}</span><button type="button" onclick="changeItemQty(${idx}, 1)" class="w-5 h-5 text-xs font-bold">+</button></div><button type="button" onclick="removeCartItem(${idx})" class="px-2 py-0.5 rounded-md bg-red-600/10 hover:bg-red-600 text-red-700 hover:text-white text-[10px] font-bold transition" title="Remove item">🗑️ Delete</button></div></div>`).join('');
     }
 
     window.openCartDrawer = () => document.getElementById('cart-drawer').classList.remove('hidden');
