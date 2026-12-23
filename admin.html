@@ -67,7 +67,7 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <a href="../index.html" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0 ring-2 ring-[#f0d48a]/60">
-          <img src="../1000827919.jpg" onerror="this.onerror=null;this.src='https://placehold.co/80x80/065f46/FFFFFF?text=A'" alt="Ahinoor" class="w-full h-full rounded-full object-contain" />
+          <img src="../1000827919.jpg" onerror="this.src='https://placehold.co/80x80/065f46/FFFFFF?text=A'" alt="Ahinoor" class="w-full h-full rounded-full object-contain" />
         </a>
         <div class="min-w-0">
           <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-[#f0d48a] block truncate">AHINOOR.ONLINE/ADMIN</span>
@@ -504,20 +504,9 @@
     let storedAdminRecord = { password: '', passwordHash: '', isCustom: false };
 
     async function sha256Hex(text) {
-      const clean = String(text || '');
-      try {
-        if (window.crypto && window.crypto.subtle) {
-          const data = new TextEncoder().encode(clean);
-          const digest = await crypto.subtle.digest('SHA-256', data);
-          return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-      } catch (_) {}
-      let h = 2166136261;
-      for (let i = 0; i < clean.length; i++) {
-        h ^= clean.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return 'fnv1a_' + (h >>> 0).toString(16);
+      const data = new TextEncoder().encode(String(text || ''));
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
     function loadLocalAdminRecord() {
@@ -560,14 +549,10 @@
       const clean = String(entered || '').trim();
       if (!clean) return false;
       const enteredHash = await sha256Hex(clean);
-      if (rec && rec.passwordHash && enteredHash === rec.passwordHash) return true;
-      if (rec && rec.password && clean === rec.password) return true;
-      if (storedAdminRecord && storedAdminRecord.passwordHash && enteredHash === storedAdminRecord.passwordHash) return true;
-      if (storedAdminRecord && storedAdminRecord.password && clean === storedAdminRecord.password) return true;
-      if (!rec || (!rec.passwordHash && !rec.password && !rec.isCustom)) {
-        return clean === INITIAL_BOOTSTRAP_PW;
-      }
-      return false;
+      if (rec && rec.passwordHash) return enteredHash === rec.passwordHash;
+      if (rec && rec.password) return clean === rec.password;
+      if (rec && rec.isCustom) return false;
+      return clean === INITIAL_BOOTSTRAP_PW;
     }
 
     let cloudOrders = []; let cloudNotifications = []; let cloudDresses = [];
@@ -576,7 +561,7 @@
     let spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
     let seasonMode = 'none'; let bgColorKey = 'dhaaga-rangrez'; let uiThemeKey = 'dhaaga-editorial';
     let knownOrderCodes = new Set(); let sharedAudioCtx = null;
-    let deletedUndoStack = []; let deletedRedoStack = []; let adminUnsubscribers = [];
+    let deletedUndoStack = []; let deletedRedoStack = [];
 
     function getOrderGmail(order) { return (order && (order.customerEmail || order.email || '')).trim(); }
 
@@ -676,7 +661,6 @@
     document.addEventListener('pointerdown', () => { unlockAudioContext(); }, { passive: true });
     document.addEventListener('keydown', () => { unlockAudioContext(); }, { passive: true });
 
-    window.escapeHtml = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     window.formatPKR = (amount) => 'Rs. ' + Math.max(0, Math.round(Number(amount))).toLocaleString('en-PK');
     window.showToast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('opacity-0'); setTimeout(() => t.classList.add('opacity-0'), 1800); };
     window.toggleAdminTheme = () => { const isDark = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('ahinoor_theme', isDark ? 'dark' : 'light'); } catch (e) {} };
@@ -976,7 +960,7 @@
           ? `<div class="pt-2 border-t border-[#e5e5e5] dark:border-[#1f332c] text-red-600 dark:text-red-400 font-semibold">This order was cancelled. Dispatch, Notify, Delivered &amp; Print Slip actions are hidden.</div>`
           : `<div class="pt-2 border-t border-[#e5e5e5] dark:border-[#1f332c] flex flex-col sm:flex-row items-stretch sm:items-center gap-2"><input type="text" id="postex-input-${o.id}" value="${o.postexTrackingId || ''}" placeholder="PostEx Tracking ID likhein..." class="flex-1 px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /><button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">🚚 Mark Dispatched</button><button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">📲 Notify Dispatch</button><button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-xs transition">✓ Delivered</button></div>`;
 
-        const itemsWithPics = (o.items || []).map(it => `<div class="flex items-center gap-3 bg-[#fafafa] dark:bg-[#0f1715] p-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c]"><img src="${resolveItemImage(it)}" onerror="this.onerror=null;this.src='https://placehold.co/64x80/fafafa/065f46?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" /><div class="min-w-0 flex-1"><p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p><p class="text-[11px] text-brand-muted dark:text-[#a3b8b0]">Size: ${it.size || 'Custom'} ${ageNum ? `• Age: ${ageNum} Yrs` : ''} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p></div></div>`).join('');
+        const itemsWithPics = (o.items || []).map(it => `<div class="flex items-center gap-3 bg-[#fafafa] dark:bg-[#0f1715] p-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c]"><img src="${resolveItemImage(it)}" onerror="this.src='https://placehold.co/64x80/fafafa/065f46?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" /><div class="min-w-0 flex-1"><p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p><p class="text-[11px] text-brand-muted dark:text-[#a3b8b0]">Size: ${it.size || 'Custom'} ${ageNum ? `• Age: ${ageNum} Yrs` : ''} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p></div></div>`).join('');
 
         return `<div class="bg-white dark:bg-[#18221e] p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-bold text-sm text-brand-maroon dark:text-[#f0d48a]">${o.orderCode}</span><span class="mx-1.5 text-brand-muted">•</span><span class="font-bold">${o.customerName}</span><span class="text-brand-muted dark:text-[#a3b8b0]">(${o.phone})</span>${repeatTag}${agePill}${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}<span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span></div><div class="flex flex-wrap items-center gap-1.5">${topControls}</div></div><p class="text-brand-muted dark:text-[#a3b8b0]"><strong>Address / Notes:</strong> ${o.address}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#f0d48a]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}${renderOrderTrackingTimeline(o)}${dispatchBar}</div>`;
       }).join('');
@@ -1105,9 +1089,9 @@
     window.printOrderSlip = function(docId) {
       const order = cloudOrders.find(o => o.id === docId); if (!order || order.status === 'Cancelled') return;
       const dtLabel = formatOrderDateTime(order); const gmailAddr = getOrderGmail(order); const ageNum = extractOrderExactAge(order);
-      const itemsHtml = (order.items || []).map((it, idx) => `<tr><td style="padding:8px;border:1px solid #ddd;">${idx + 1}</td><td style="padding:8px;border:1px solid #ddd;"><img src="${resolveItemImage(it)}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td><td style="padding:8px;border:1px solid #ddd;"><strong>${escapeHtml(it.title)}</strong></td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(it.size || 'Custom')}${ageNum ? ` (Age: ${ageNum} Yrs)` : ''}</td><td style="padding:8px;border:1px solid #ddd;text-align:center;">${it.qty || 1}</td><td style="padding:8px;border:1px solid #ddd;text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td></tr>`).join('');
+      const itemsHtml = (order.items || []).map((it, idx) => `<tr><td style="padding:8px;border:1px solid #ddd;">${idx + 1}</td><td style="padding:8px;border:1px solid #ddd;"><img src="${resolveItemImage(it)}" style="width:42px;height:54px;object-fit:cover;border-radius:4px;" /></td><td style="padding:8px;border:1px solid #ddd;"><strong>${it.title}</strong></td><td style="padding:8px;border:1px solid #ddd;">${it.size || 'Custom'}${ageNum ? ` (Age: ${ageNum} Yrs)` : ''}</td><td style="padding:8px;border:1px solid #ddd;text-align:center;">${it.qty || 1}</td><td style="padding:8px;border:1px solid #ddd;text-align:right;">${it.price ? window.formatPKR(it.price * (it.qty || 1)) : 'Custom Quote'}</td></tr>`).join('');
       const printWin = window.open('', '_blank', 'width=800,height=700'); if (!printWin) return window.showToast("Allow pop-ups to print.");
-      const slipDoc = '<!DOCTYPE html><html><head><title>Packing Slip - ' + escapeHtml(order.orderCode) + '</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #065f46;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#065f46;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#065f46;">' + escapeHtml(order.orderCode) + '</strong><br><small>' + escapeHtml(dtLabel) + '</small></div></div><p><strong>Ship To:</strong> ' + escapeHtml(order.customerName) + ' (' + escapeHtml(order.phone) + ')' + (ageNum ? ' &bull; <strong>Exact Age:</strong> ' + ageNum + ' Years' : '') + (gmailAddr ? '<br><strong>Gmail:</strong> ' + escapeHtml(gmailAddr) : '') + '<br><strong>Address:</strong> ' + escapeHtml(order.address) + '<br><strong>PostEx Tracking ID:</strong> ' + escapeHtml(order.postexTrackingId || 'Pending') + '</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#065f46;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size / Age</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>' + itemsHtml + '</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#ecfdf5;border:1px solid #065f46;">FREE DELIVERY | Total COD: ' + (order.total ? window.formatPKR(order.total) : 'Custom Quote') + '</div></body></html>';
+      const slipDoc = '<!DOCTYPE html><html><head><title>Packing Slip - ' + order.orderCode + '</title></head><body style="font-family:Arial,sans-serif;padding:24px;max-width:720px;margin:auto;"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #065f46;padding-bottom:12px;margin-bottom:18px;"><div><strong style="font-size:24px;color:#065f46;letter-spacing:2px;">AHINOOR</strong><br><small>Stitched &amp; Embroidered Wear</small></div><div style="text-align:right;"><strong>PACKING &amp; DELIVERY SLIP</strong><br>Order #: <strong style="color:#065f46;">' + order.orderCode + '</strong><br><small>' + dtLabel + '</small></div></div><p><strong>Ship To:</strong> ' + order.customerName + ' (' + order.phone + ')' + (ageNum ? ' &bull; <strong>Exact Age:</strong> ' + ageNum + ' Years' : '') + (gmailAddr ? '<br><strong>Gmail:</strong> ' + gmailAddr : '') + '<br><strong>Address:</strong> ' + order.address + '<br><strong>PostEx Tracking ID:</strong> ' + (order.postexTrackingId || 'Pending') + '</p><table style="width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;"><thead><tr style="background:#065f46;color:#fff;"><th style="padding:8px;">#</th><th style="padding:8px;">Photo</th><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:left;">Size / Age</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead><tbody>' + itemsHtml + '</tbody></table><div style="text-align:right;font-weight:bold;padding:10px;background:#ecfdf5;border:1px solid #065f46;">FREE DELIVERY | Total COD: ' + (order.total ? window.formatPKR(order.total) : 'Custom Quote') + '</div></body></html>';
       printWin.document.open();
       printWin.document.write(slipDoc);
       printWin.document.close();
@@ -1414,7 +1398,7 @@
       const listEl = document.getElementById('admin-suit-controls-list'); if (!listEl) return;
       listEl.innerHTML = getAllCombinedSuits().map(s => {
         const ov = suitOverrides[s.key] || {}; const isNewNow = ov.isNew !== undefined ? ov.isNew : Boolean(s.isNew); const disc = ov.discount;
-        return `<div class="bg-white dark:bg-[#18221e] p-3.5 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><img src="${s.image}" onerror="this.onerror=null;this.src='https://placehold.co/64x80/fafafa/065f46?text=Suit'" alt="${s.title}" class="w-14 h-18 rounded-xl object-cover shrink-0 bg-[#fafafa] border border-[#e5e5e5]" /><div class="space-y-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5"><strong class="text-sm truncate">${s.title}</strong><span class="text-brand-maroon dark:text-[#f0d48a] font-bold">(${window.formatPKR(s.price)})</span><span class="px-2 py-0.5 rounded-full bg-[#fafafa] dark:bg-[#0f1715] text-brand-muted text-[10px] font-bold uppercase">${s.category}</span>${s.soldOut ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Sold Out</span>` : ''}${isNewNow ? `<span class="px-2 py-0.5 rounded-full bg-brand-maroon text-white text-[10px] font-bold">New Arrival</span>` : ''}${disc ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">-${disc.value}${disc.type === 'percent' ? '%' : ' Rs.'}</span>` : ''}</div><div class="flex items-center gap-1.5 pt-0.5"><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, 100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">▲ +100</button><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, -100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-rose-600/15 text-rose-800 dark:text-rose-300 font-bold text-[10px]">▼ -100</button></div></div></div><div class="flex flex-wrap items-center gap-2"><button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] font-bold text-[11px] hover:border-brand-maroon">${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}</button><select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px] font-bold"><option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option><option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option></select><input type="number" id="suit-disc-val-${s.key}" value="${disc?.value || ''}" min="0" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /><button type="button" onclick="setSuitDiscount('${s.key}')" class="px-3 py-1.5 rounded-xl bg-brand-teal text-white font-bold text-[11px]">Save</button>${disc ? `<button type="button" onclick="clearSuitDiscount('${s.key}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 font-bold text-[11px]">Clear</button>` : ''}</div></div>`;
+        return `<div class="bg-white dark:bg-[#18221e] p-3.5 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><img src="${s.image}" onerror="this.src='https://placehold.co/64x80/fafafa/065f46?text=Suit'" alt="${s.title}" class="w-14 h-18 rounded-xl object-cover shrink-0 bg-[#fafafa] border border-[#e5e5e5]" /><div class="space-y-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5"><strong class="text-sm truncate">${s.title}</strong><span class="text-brand-maroon dark:text-[#f0d48a] font-bold">(${window.formatPKR(s.price)})</span><span class="px-2 py-0.5 rounded-full bg-[#fafafa] dark:bg-[#0f1715] text-brand-muted text-[10px] font-bold uppercase">${s.category}</span>${s.soldOut ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Sold Out</span>` : ''}${isNewNow ? `<span class="px-2 py-0.5 rounded-full bg-brand-maroon text-white text-[10px] font-bold">New Arrival</span>` : ''}${disc ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">-${disc.value}${disc.type === 'percent' ? '%' : ' Rs.'}</span>` : ''}</div><div class="flex items-center gap-1.5 pt-0.5"><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, 100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">▲ +100</button><button type="button" onclick="adjustSuitPrice('${s.key}', ${s.price}, -100, ${s.isCustom})" class="px-2 py-0.5 rounded bg-rose-600/15 text-rose-800 dark:text-rose-300 font-bold text-[10px]">▼ -100</button></div></div></div><div class="flex flex-wrap items-center gap-2"><button type="button" onclick="toggleSuitNewArrival('${s.key}', ${Boolean(s.isNew)})" class="px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] font-bold text-[11px] hover:border-brand-maroon">${isNewNow ? '✕ Remove New Arrival' : '+ Set New Arrival'}</button><select id="suit-disc-type-${s.key}" class="px-2.5 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px] font-bold"><option value="percent" ${disc?.type === 'percent' ? 'selected' : ''}>% Off</option><option value="flat" ${disc?.type === 'flat' ? 'selected' : ''}>Rs. Off</option></select><input type="number" id="suit-disc-val-${s.key}" value="${disc?.value || ''}" min="0" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /><button type="button" onclick="setSuitDiscount('${s.key}')" class="px-3 py-1.5 rounded-xl bg-brand-teal text-white font-bold text-[11px]">Save</button>${disc ? `<button type="button" onclick="clearSuitDiscount('${s.key}')" class="px-2.5 py-1.5 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 font-bold text-[11px]">Clear</button>` : ''}</div></div>`;
       }).join('');
     }
 
@@ -1433,7 +1417,7 @@
         listEl.innerHTML = `<div class="bg-white dark:bg-[#18221e] p-6 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] text-center text-brand-muted">Koi matching dress nahi mila.</div>`;
         return;
       }
-      listEl.innerHTML = filtered.map(s => `<div class="bg-white dark:bg-[#18221e] p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.onerror=null;this.src='https://placehold.co/96x120/fafafa/065f46?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#fafafa] border border-[#e5e5e5]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>${s.gallery && s.gallery.length ? `<span class="mt-1 block text-center text-[9px] font-bold text-brand-gold">+${s.gallery.length} Gallery</span>` : ''}</div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Urgency Badge</label><select id="edit-urg-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="" ${!s.urgencyTag ? 'selected' : ''}>None</option><option value="Only 2 Left" ${s.urgencyTag === 'Only 2 Left' ? 'selected' : ''}>Only 2 Left</option><option value="Only 3 Left" ${s.urgencyTag === 'Only 3 Left' ? 'selected' : ''}>Only 3 Left</option><option value="Fast Selling" ${s.urgencyTag === 'Fast Selling' ? 'selected' : ''}>Fast Selling</option><option value="Limited Edition" ${s.urgencyTag === 'Limited Edition' ? 'selected' : ''}>Limited Edition</option></select></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Main Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Extra Close-Up Photos (Up to 3)</label><input type="file" id="edit-gal-${s.key}" accept="image/*" multiple class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
+      listEl.innerHTML = filtered.map(s => `<div class="bg-white dark:bg-[#18221e] p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] flex flex-col md:flex-row gap-4 items-start md:items-center"><div class="relative shrink-0"><img src="${s.image}" onerror="this.src='https://placehold.co/96x120/fafafa/065f46?text=Suit'" alt="${s.title}" class="w-20 h-24 rounded-xl object-cover bg-[#fafafa] border border-[#e5e5e5]" /><span class="mt-1.5 block text-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${s.soldOut ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${s.soldOut ? 'Sold Out' : 'In Stock'}</span>${s.gallery && s.gallery.length ? `<span class="mt-1 block text-center text-[9px] font-bold text-brand-gold">+${s.gallery.length} Gallery</span>` : ''}</div><div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 w-full"><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Title</label><input type="text" id="edit-title-${s.key}" value="${s.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Price (PKR)</label><input type="number" id="edit-price-${s.key}" value="${s.price}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Category</label><select id="edit-cat-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="girls" ${s.category === 'girls' ? 'selected' : ''}>Girls Co-ords</option><option value="women" ${s.category === 'women' ? 'selected' : ''}>Women Kurtis &amp; Suits</option><option value="frocks" ${s.category === 'frocks' ? 'selected' : ''}>Frocks &amp; Peplums</option></select></div><div><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Urgency Badge</label><select id="edit-urg-${s.key}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs"><option value="" ${!s.urgencyTag ? 'selected' : ''}>None</option><option value="Only 2 Left" ${s.urgencyTag === 'Only 2 Left' ? 'selected' : ''}>Only 2 Left</option><option value="Only 3 Left" ${s.urgencyTag === 'Only 3 Left' ? 'selected' : ''}>Only 3 Left</option><option value="Fast Selling" ${s.urgencyTag === 'Fast Selling' ? 'selected' : ''}>Fast Selling</option><option value="Limited Edition" ${s.urgencyTag === 'Limited Edition' ? 'selected' : ''}>Limited Edition</option></select></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Main Picture</label><input type="file" id="edit-pic-${s.key}" accept="image/*" class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Extra Close-Up Photos (Up to 3)</label><input type="file" id="edit-gal-${s.key}" accept="image/*" multiple class="w-full px-2 py-1 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-[11px]" /></div><div class="sm:col-span-2 lg:col-span-4"><label class="block text-[10px] font-bold uppercase text-brand-muted mb-1">Embroidery / Details</label><input type="text" id="edit-emb-${s.key}" value="${(s.embroidery || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /></div></div><div class="flex flex-wrap md:flex-col gap-2 shrink-0"><button type="button" onclick="saveEditedDress('${s.key}', ${s.isCustom})" class="px-3.5 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-xs">💾 Save Edit</button><button type="button" onclick="toggleSuitSoldOut('${s.key}', ${s.isCustom}, ${s.soldOut})" class="px-3.5 py-2 rounded-xl ${s.soldOut ? 'bg-emerald-600 text-white' : 'bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-400'} font-bold text-xs">${s.soldOut ? '✓ Mark In Stock' : '🚫 Mark Sold Out'}</button>${s.isCustom ? `<button type="button" onclick="deleteCloudDress('${s.key}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">🗑️ Delete</button>` : ''}</div></div>`).join('');
     }
 
     let parsedBulkQueue = [];
@@ -2040,47 +2024,36 @@
     };
 
     window.verifyAdminPassword = async function(e) {
-      if (e && e.preventDefault) e.preventDefault();
-      unlockAudioContext();
+      e.preventDefault(); unlockAudioContext();
       const btn = document.getElementById('admin-unlock-btn');
       const errEl = document.getElementById('admin-login-error');
       const entered = (document.getElementById('admin-password-input')?.value || '').trim();
-      if (errEl) errEl.classList.add('hidden');
-      if (!entered) {
-        if (errEl) { errEl.textContent = 'Please enter admin password.'; errEl.classList.remove('hidden'); }
-        return;
-      }
+      errEl.classList.add('hidden');
       if (btn) { btn.disabled = true; btn.textContent = 'VERIFYING...'; }
 
-      let cloudRec = storedAdminRecord;
-      try {
-        cloudRec = await Promise.race([
-          fetchCloudAdminRecord(),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2500))
-        ]);
-      } catch (_) {
-        cloudRec = storedAdminRecord;
-      }
+      const cloudRec = await fetchCloudAdminRecord();
+      const valid = await matchesAdminPassword(entered, cloudRec);
 
-      let valid = false;
-      try {
-        valid = await matchesAdminPassword(entered, cloudRec);
-      } catch (_) {
-        valid = (entered === INITIAL_BOOTSTRAP_PW);
+      if (valid && cloudRec && !cloudRec.passwordHash) {
+        const upgradedHash = await sha256Hex(entered);
+        const upgradedRec = { password: '', passwordHash: upgradedHash, isCustom: true };
+        saveLocalAdminRecord(upgradedRec);
+        setDoc(doc(db, "settings", "admin"), {
+          password: '',
+          passwordHash: upgradedHash,
+          isCustom: true,
+          updatedAt: serverTimestamp()
+        }, { merge: true }).catch(() => {});
       }
 
       if (btn) { btn.disabled = false; btn.textContent = 'UNLOCK ADMIN DASHBOARD'; }
 
       if (valid) {
-        try { sessionStorage.setItem('ahinoor_admin_unlocked', 'true'); } catch (_) {}
-        const inp = document.getElementById('admin-password-input');
-        if (inp) inp.value = '';
+        try { sessionStorage.setItem('ahinoor_admin_unlocked', 'true'); } catch (err) {}
+        document.getElementById('admin-password-input').value = '';
         showAdminWorkspace();
       } else {
-        if (errEl) {
-          errEl.textContent = 'Incorrect admin password. (Default: ahinoor2026)';
-          errEl.classList.remove('hidden');
-        }
+        errEl.classList.remove('hidden');
       }
     };
 
@@ -2089,9 +2062,7 @@
       document.getElementById('admin-logout-btn').classList.remove('hidden'); window.refreshAllAdminData();
       // Real-time Firestore listeners (orders & notifications)
       try {
-        adminUnsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
-        adminUnsubscribers = [];
-        adminUnsubscribers.push(onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+        onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
           const remoteOrders = snap.docs.map(d => ({ id: d.id, isCloud: true, ...d.data() }));
           const remoteCodes = new Set(remoteOrders.map(o => o.orderCode));
           const localList = getLocalOrders();
@@ -2104,7 +2075,7 @@
           cloudOrders = combined;
           renderAdminOrders();
         }, () => {});
-        adminUnsubscribers.push(onSnapshot(query(collection(db, "admin_notifications"), orderBy("createdAt", "desc")), (snap) => {
+        onSnapshot(query(collection(db, "admin_notifications"), orderBy("createdAt", "desc")), (snap) => {
           const remoteNotifs = snap.docs.map(d => {
             const data = d.data();
             const tStr = data.createdAt && typeof data.createdAt.toDate === 'function' ? data.createdAt.toDate().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : (data.timeStr || '');
@@ -2121,7 +2092,7 @@
       }, 25000);
     }
 
-    window.logoutAdmin = function() { adminUnsubscribers.forEach(fn => { try { fn(); } catch (_) {} }); adminUnsubscribers = []; try { sessionStorage.removeItem('ahinoor_admin_unlocked'); } catch (e) {} document.getElementById('admin-workspace-view').classList.add('hidden'); document.getElementById('admin-logout-btn').classList.add('hidden'); document.getElementById('admin-login-view').classList.remove('hidden'); };
+    window.logoutAdmin = function() { try { sessionStorage.removeItem('ahinoor_admin_unlocked'); } catch (e) {} document.getElementById('admin-workspace-view').classList.add('hidden'); document.getElementById('admin-logout-btn').classList.add('hidden'); document.getElementById('admin-login-view').classList.remove('hidden'); };
 
     window.switchAdminTab = function(tab) {
       requestAnimationFrame(() => {
@@ -2143,12 +2114,6 @@ document.getElementById('panel-recycle').classList.toggle('hidden', tab !== 'rec
     };
 
     try { if (sessionStorage.getItem('ahinoor_admin_unlocked') === 'true') showAdminWorkspace(); } catch (e) {}
-    document.getElementById('admin-unlock-btn')?.addEventListener('click', (ev) => {
-      const form = ev.target.closest('form');
-      if (form && !form.checkValidity()) return;
-      ev.preventDefault();
-      window.verifyAdminPassword(ev);
-    });
   
     function safeLocalSetQuota(key, valStr) {
       try { localStorage.setItem(key, valStr); return true; }
