@@ -549,10 +549,14 @@
       const clean = String(entered || '').trim();
       if (!clean) return false;
       const enteredHash = await sha256Hex(clean);
-      if (rec && rec.passwordHash) return enteredHash === rec.passwordHash;
-      if (rec && rec.password) return clean === rec.password;
-      if (rec && rec.isCustom) return false;
-      return clean === INITIAL_BOOTSTRAP_PW;
+      if (rec && rec.passwordHash && enteredHash === rec.passwordHash) return true;
+      if (rec && rec.password && clean === rec.password) return true;
+      if (storedAdminRecord && storedAdminRecord.passwordHash && enteredHash === storedAdminRecord.passwordHash) return true;
+      if (storedAdminRecord && storedAdminRecord.password && clean === storedAdminRecord.password) return true;
+      if (!rec || (!rec.passwordHash && !rec.password && !rec.isCustom)) {
+        return clean === INITIAL_BOOTSTRAP_PW;
+      }
+      return false;
     }
 
     let cloudOrders = []; let cloudNotifications = []; let cloudDresses = [];
@@ -2032,7 +2036,16 @@
       errEl.classList.add('hidden');
       if (btn) { btn.disabled = true; btn.textContent = 'VERIFYING...'; }
 
-      const cloudRec = await fetchCloudAdminRecord();
+      let cloudRec = storedAdminRecord;
+      try {
+        cloudRec = await Promise.race([
+          fetchCloudAdminRecord(),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3500))
+        ]);
+      } catch (_) {
+        cloudRec = storedAdminRecord;
+      }
+
       const valid = await matchesAdminPassword(entered, cloudRec);
 
       if (valid && cloudRec && !cloudRec.passwordHash) {
@@ -2054,6 +2067,7 @@
         document.getElementById('admin-password-input').value = '';
         showAdminWorkspace();
       } else {
+        errEl.textContent = 'Incorrect admin password.';
         errEl.classList.remove('hidden');
       }
     };
