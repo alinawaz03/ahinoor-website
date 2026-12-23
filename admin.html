@@ -561,7 +561,7 @@
     let spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
     let seasonMode = 'none'; let bgColorKey = 'dhaaga-rangrez'; let uiThemeKey = 'dhaaga-editorial';
     let knownOrderCodes = new Set(); let sharedAudioCtx = null;
-    let deletedUndoStack = []; let deletedRedoStack = [];
+    let deletedUndoStack = []; let deletedRedoStack = []; let adminUnsubscribers = [];
 
     function getOrderGmail(order) { return (order && (order.customerEmail || order.email || '')).trim(); }
 
@@ -661,6 +661,7 @@
     document.addEventListener('pointerdown', () => { unlockAudioContext(); }, { passive: true });
     document.addEventListener('keydown', () => { unlockAudioContext(); }, { passive: true });
 
+    window.escapeHtml = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     window.formatPKR = (amount) => 'Rs. ' + Math.max(0, Math.round(Number(amount))).toLocaleString('en-PK');
     window.showToast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('opacity-0'); setTimeout(() => t.classList.add('opacity-0'), 1800); };
     window.toggleAdminTheme = () => { const isDark = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('ahinoor_theme', isDark ? 'dark' : 'light'); } catch (e) {} };
@@ -2062,7 +2063,9 @@
       document.getElementById('admin-logout-btn').classList.remove('hidden'); window.refreshAllAdminData();
       // Real-time Firestore listeners (orders & notifications)
       try {
-        onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+        adminUnsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
+        adminUnsubscribers = [];
+        adminUnsubscribers.push(onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
           const remoteOrders = snap.docs.map(d => ({ id: d.id, isCloud: true, ...d.data() }));
           const remoteCodes = new Set(remoteOrders.map(o => o.orderCode));
           const localList = getLocalOrders();
@@ -2075,7 +2078,7 @@
           cloudOrders = combined;
           renderAdminOrders();
         }, () => {});
-        onSnapshot(query(collection(db, "admin_notifications"), orderBy("createdAt", "desc")), (snap) => {
+        adminUnsubscribers.push(onSnapshot(query(collection(db, "admin_notifications"), orderBy("createdAt", "desc")), (snap) => {
           const remoteNotifs = snap.docs.map(d => {
             const data = d.data();
             const tStr = data.createdAt && typeof data.createdAt.toDate === 'function' ? data.createdAt.toDate().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : (data.timeStr || '');
@@ -2092,7 +2095,7 @@
       }, 25000);
     }
 
-    window.logoutAdmin = function() { try { sessionStorage.removeItem('ahinoor_admin_unlocked'); } catch (e) {} document.getElementById('admin-workspace-view').classList.add('hidden'); document.getElementById('admin-logout-btn').classList.add('hidden'); document.getElementById('admin-login-view').classList.remove('hidden'); };
+    window.logoutAdmin = function() { adminUnsubscribers.forEach(fn => { try { fn(); } catch (_) {} }); adminUnsubscribers = []; try { sessionStorage.removeItem('ahinoor_admin_unlocked'); } catch (e) {} document.getElementById('admin-workspace-view').classList.add('hidden'); document.getElementById('admin-logout-btn').classList.add('hidden'); document.getElementById('admin-login-view').classList.remove('hidden'); };
 
     window.switchAdminTab = function(tab) {
       requestAnimationFrame(() => {
