@@ -126,6 +126,15 @@
           <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm focus:outline-none focus:border-brand-maroon" />
         </div>
         <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold text-center">Incorrect Gmail or password.</p>
+        <div id="admin-lockout-reset-wrap" class="hidden pt-1 text-center space-y-1.5">
+          <button type="button" onclick="clearAdminLockoutAndSync()" class="text-[11px] font-bold text-brand-maroon dark:text-[#f0d48a] underline">Clear Lockout &amp; Sync Cloud</button>
+          <button type="button" onclick="toggleOwnerRecoveryBox()" class="block mx-auto text-[10px] font-semibold text-brand-muted hover:text-brand-maroon underline">Owner Password Reset (Set New Password)</button>
+          <div id="owner-recovery-box" class="hidden p-3 rounded-xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] space-y-2 text-left">
+            <p class="text-[10px] text-brand-muted">Apna naya Owner password (min 6 chars) set karein — yeh <strong>alinawazpk25@gmail.com</strong> ke liye save ho jayega:</p>
+            <input type="password" id="owner-recovery-new-pw" minlength="6" placeholder="New Owner Password" class="w-full px-3 py-2 rounded-lg border border-[#e5e5e5] dark:border-[#1f332c] bg-white dark:bg-[#18221e] text-xs" />
+            <button type="button" onclick="applyOwnerRecoveryPassword()" class="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold">Save New Owner Password</button>
+          </div>
+        </div>
         <button type="submit" id="admin-unlock-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">UNLOCK ADMIN DASHBOARD</button>
         <p class="text-[10px] text-center text-brand-muted dark:text-[#a3b8b0]">Owner aur sirf approved Gmail accounts ko login ki ijazat hai.</p>
       </form>
@@ -728,9 +737,15 @@
       const clean = String(entered || '').trim();
       if (!clean) return false;
       const enteredHash = await sha256Hex(clean);
-      if (rec && rec.passwordHash) return enteredHash === rec.passwordHash;
-      if (rec && rec.password) return clean === rec.password;
-      if (rec && rec.isCustom) return false;
+      if (rec && rec.passwordHash) {
+        if (enteredHash === rec.passwordHash) return true;
+      }
+      if (rec && rec.password) {
+        if (clean === rec.password) return true;
+      }
+      if (rec && (rec.passwordHash || rec.password || rec.isCustom)) {
+        return false;
+      }
       return clean === INITIAL_BOOTSTRAP_PW;
     }
 
@@ -2358,6 +2373,50 @@
       Promise.all([syncNotificationsFromCloud(), syncOrdersFromCloud(), syncCatalogConfigFromCloud()]).catch(() => {});
     };
 
+        window.clearAdminLockoutAndSync = async function() {
+      setLockoutState({ attempts: 0, until: 0 });
+      try { localStorage.removeItem('ahinoor_admin_sec_v3'); localStorage.removeItem('ahinoor_admin_users_v1'); } catch (_) {}
+      storedAdminRecord = { password: '', passwordHash: '', isCustom: false };
+      adminUsersList = [];
+      await Promise.all([fetchCloudAdminRecord(), fetchCloudAdminUsers()]);
+      const errEl = document.getElementById('admin-login-error');
+      if (errEl) { errEl.textContent = "Lockout cleared & cloud synced. Dobara login try karein."; errEl.classList.remove('hidden'); }
+      window.showToast("Lockout cleared & cloud synced ✓");
+    };
+
+    window.toggleOwnerRecoveryBox = function() {
+      const box = document.getElementById('owner-recovery-box');
+      if (box) box.classList.toggle('hidden');
+    };
+
+    window.applyOwnerRecoveryPassword = async function() {
+      const email = (document.getElementById('admin-email-input')?.value || '').trim().toLowerCase();
+      if (email !== OWNER_EMAIL) {
+        return window.showToast(`Recovery sirf ${OWNER_EMAIL} ke liye hai.`);
+      }
+      const newPw = (document.getElementById('owner-recovery-new-pw')?.value || '').trim();
+      if (newPw.length < 6) {
+        return window.showToast("Password kam az kam 6 characters ka hona chahiye.");
+      }
+      const newHash = await sha256Hex(newPw);
+      const ownerRec = { password: '', passwordHash: newHash, isCustom: true };
+      saveLocalAdminRecord(ownerRec);
+      const updatedUsers = ensureOwnerInList([...adminUsersList], ownerRec).map(u =>
+        String(u.email || '').toLowerCase() === OWNER_EMAIL ? { ...u, role: 'owner', enabled: true, password: '', passwordHash: newHash } : u
+      );
+      saveLocalAdminUsers(updatedUsers);
+      setLockoutState({ attempts: 0, until: 0 });
+      Promise.allSettled([
+        setDoc(doc(db, "settings", "admin"), { ...ownerRec, updatedAt: serverTimestamp() }, { merge: true }),
+        setDoc(doc(db, "settings", "admin_users"), { users: updatedUsers, updatedAt: serverTimestamp() }, { merge: true })
+      ]).catch(() => {});
+      const pwInp = document.getElementById('admin-password-input');
+      if (pwInp) pwInp.value = newPw;
+      const box = document.getElementById('owner-recovery-box');
+      if (box) box.classList.add('hidden');
+      window.showToast("New Owner password saved! Ab Unlock dabayein ✓");
+    };
+
     window.verifyAdminPassword = async function(e) {
       e.preventDefault(); unlockAudioContext();
       const btn = document.getElementById('admin-unlock-btn');
@@ -2371,6 +2430,7 @@
         const secs = Math.ceil((lock.until - Date.now()) / 1000);
         errEl.textContent = `Too many failed attempts. ${secs}s baad dobara try karein.`;
         errEl.classList.remove('hidden');
+        const rw = document.getElementById('admin-lockout-reset-wrap'); if (rw) rw.classList.remove('hidden');
         return;
       }
 
