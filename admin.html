@@ -79,6 +79,7 @@
         <button type="button" onclick="playNewOrderTone(true)" class="px-2 sm:px-2.5 py-1.5 rounded-full bg-[#f0d48a] text-brand-maroonDark hover:bg-amber-300 text-[11px] font-extrabold">🔊</button>
         <button type="button" onclick="toggleAdminTheme()" class="px-2 sm:px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold">🌙</button>
         <a href="../index.html" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold">← Store</a>
+        <span id="admin-user-badge" class="hidden max-w-[160px] truncate px-2.5 py-1 rounded-full bg-white/15 text-[#f0d48a] text-[10px] font-bold border border-[#f0d48a]/30" title="Logged in admin"></span>
         <button type="button" id="admin-logout-btn" onclick="logoutAdmin()" class="hidden px-2.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-[11px] font-bold">Logout</button>
       </div>
     </div>
@@ -115,10 +116,18 @@
         <h2 class="font-editorial text-2xl font-bold">Admin Login</h2>
         <p class="text-xs text-brand-muted dark:text-[#a3b8b0] mt-1">Authorized store owner access only.</p>
       </div>
-      <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
-        <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm text-center focus:outline-none focus:border-brand-maroon" />
-        <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold">Incorrect admin password.</p>
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-3 text-left">
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0] mb-1">Authorized Gmail</label>
+          <input type="email" id="admin-email-input" required autocomplete="username" placeholder="alinawazpk25@gmail.com" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm focus:outline-none focus:border-brand-maroon" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0] mb-1">Password</label>
+          <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm focus:outline-none focus:border-brand-maroon" />
+        </div>
+        <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold text-center">Incorrect Gmail or password.</p>
         <button type="submit" id="admin-unlock-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">UNLOCK ADMIN DASHBOARD</button>
+        <p class="text-[10px] text-center text-brand-muted dark:text-[#a3b8b0]">Owner aur sirf approved Gmail accounts ko login ki ijazat hai.</p>
       </form>
     </div>
   </main>
@@ -135,6 +144,7 @@
       <button type="button" id="admin-tab-dress" onclick="switchAdminTab('dress')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">👗 Add Dress</button>
       <button type="button" id="admin-tab-bulk" onclick="switchAdminTab('bulk')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">⚡ Auto Loader</button>
 <button type="button" id="admin-tab-recycle" onclick="switchAdminTab('recycle')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">Recycle Bin (30d)</button>
+      <button type="button" id="admin-tab-admins" onclick="switchAdminTab('admins')" class="hidden px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">👥 Team / Admins</button>
       <button type="button" id="admin-tab-password" onclick="switchAdminTab('password')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-[#18221e] border border-[#e5e5e5] dark:border-[#1f332c] transition shrink-0">🔑 Password</button>
     </div>
 
@@ -308,7 +318,7 @@
         </div>
         <form onsubmit="applySaleEvent(event)" class="flex flex-wrap items-center gap-2.5 pt-1">
           <input type="text" id="sale-event-name" list="sale-presets" required placeholder="Sale Name (e.g., 11.11 Sale, New Year Sale)" class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
-          <datalist id="sale-presets"><option value="11.11 Sale"></option><option value="New Year Sale"></option><option value="Winter Clearance Sale"></option><option value="Weekend Flash Sale"></option></datalist>
+          <datalist id="sale-presets"><option value="11.11 Sale"></option><option value="New Year Sale"></option><option value="Eid Edit Sale"></option><option value="Wedding &amp; Festive Sale"></option><option value="Winter Clearance Sale"></option><option value="Weekend Flash Sale"></option></datalist>
           <select id="sale-disc-type" class="px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold"><option value="percent">% Off</option><option value="flat">Rs. Off</option></select>
           <input type="number" id="sale-disc-val" min="0" placeholder="Discount" class="w-24 px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
           <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] text-xs font-bold cursor-pointer">
@@ -432,6 +442,46 @@
 
       <div id="bulk-preview-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
     </section>
+    <section id="admin-admins-view" class="hidden space-y-5">
+      <div class="bg-white dark:bg-[#18221e] rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold">👥 Authorized Admins &amp; Role Access (Owner Only)</h2>
+          <p class="text-xs text-brand-muted dark:text-[#a3b8b0] mt-1">Jab tak kisi ki Gmail yahan add kar ke password set na karein, woh login nahi kar sakta. Staff ko sirf Alerts, Orders aur Dress management ki ijazat hoti hai.</p>
+        </div>
+        <form id="admin-add-user-form" onsubmit="addOrUpdateAdminUser(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Admin Gmail *</label>
+            <input type="email" id="new-admin-email" required placeholder="staff@gmail.com" class="w-full px-3 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Password (min 6) *</label>
+            <input type="password" id="new-admin-password" required minlength="6" placeholder="Set password" class="w-full px-3 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Role</label>
+            <select id="new-admin-role" class="w-full px-3 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs font-bold">
+              <option value="staff">Staff (Orders &amp; Alerts)</option>
+              <option value="manager">Manager (Orders &amp; Catalog)</option>
+              <option value="owner">Owner (Full Access)</option>
+            </select>
+          </div>
+          <button type="submit" class="py-2.5 px-4 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider transition">+ Add / Update Admin</button>
+        </form>
+        <div id="admin-users-list" class="space-y-2.5 pt-2 text-xs"></div>
+      </div>
+
+      <div class="bg-white dark:bg-[#18221e] rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="font-editorial text-xl font-bold">🕒 Admin Activity / Audit Log</h3>
+            <p class="text-xs text-brand-muted dark:text-[#a3b8b0]">Recent logins aur order/admin actions (kis Gmail ne kab kya kiya).</p>
+          </div>
+          <button type="button" onclick="clearAdminAuditLog()" class="px-3 py-1.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] text-[11px] font-bold hover:text-red-600">Clear Log</button>
+        </div>
+        <div id="admin-audit-log-list" class="space-y-2 text-xs max-h-72 overflow-y-auto"></div>
+      </div>
+    </section>
+
 <section id="admin-password-wrap" class="hidden bg-white dark:bg-[#18221e] p-5 sm:p-6 rounded-3xl border border-[#e5e5e5] dark:border-[#1f332c] max-w-md">
       <form id="admin-password-form" onsubmit="updateAdminPassword(event)" class="space-y-4">
         <h2 class="font-editorial text-xl font-bold">Change Admin Password</h2>
@@ -501,8 +551,14 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    const OWNER_EMAIL = "alinawazpk25@gmail.com";
     const INITIAL_BOOTSTRAP_PW = "ahinoor2026";
+    const MAX_LOGIN_ATTEMPTS = 5;
+    const LOCKOUT_MS = 2 * 60 * 1000;
     let storedAdminRecord = { password: '', passwordHash: '', isCustom: false };
+    let adminUsersList = [];
+    let currentAdminSession = null;
+    let adminAuditLogs = [];
 
     async function sha256Hex(text) {
       const data = new TextEncoder().encode(String(text || ''));
@@ -529,6 +585,93 @@
       } catch (e) {}
     }
 
+    function loadLocalAdminUsers() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('ahinoor_admin_users_v1') || '[]');
+        if (Array.isArray(raw)) adminUsersList = raw;
+      } catch (e) {}
+    }
+    loadLocalAdminUsers();
+
+    function saveLocalAdminUsers(list) {
+      adminUsersList = Array.isArray(list) ? list : [];
+      try { localStorage.setItem('ahinoor_admin_users_v1', JSON.stringify(adminUsersList)); } catch (e) {}
+    }
+
+    function loadLocalAuditLogs() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('ahinoor_admin_audit_v1') || '[]');
+        if (Array.isArray(raw)) adminAuditLogs = raw;
+      } catch (e) {}
+    }
+    loadLocalAuditLogs();
+
+    function logAdminAction(action, detail = '') {
+      const actor = currentAdminSession ? `${currentAdminSession.email} (${currentAdminSession.role})` : 'System';
+      const entry = {
+        at: new Date().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }),
+        actor,
+        action,
+        detail
+      };
+      adminAuditLogs.unshift(entry);
+      adminAuditLogs = adminAuditLogs.slice(0, 60);
+      try { localStorage.setItem('ahinoor_admin_audit_v1', JSON.stringify(adminAuditLogs)); } catch (e) {}
+      renderAdminAuditLogs();
+    }
+
+    function renderAdminAuditLogs() {
+      const el = document.getElementById('admin-audit-log-list');
+      if (!el) return;
+      if (adminAuditLogs.length === 0) {
+        el.innerHTML = `<p class="text-brand-muted">Abhi tak koi activity record nahi hui.</p>`;
+        return;
+      }
+      el.innerHTML = adminAuditLogs.map(a => `
+        <div class="p-2.5 rounded-xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] flex flex-wrap items-center justify-between gap-2">
+          <div><strong class="text-brand-maroon dark:text-[#f0d48a]">${a.action}</strong>${a.detail ? ` — ${a.detail}` : ''}<span class="block text-[10px] text-brand-muted">${a.actor}</span></div>
+          <span class="text-[10px] text-brand-muted shrink-0">${a.at}</span>
+        </div>
+      `).join('');
+    }
+
+    window.clearAdminAuditLog = function() {
+      if (!isOwnerAdmin()) return window.showToast("Sirf Owner log clear kar sakta hai.");
+      adminAuditLogs = [];
+      try { localStorage.removeItem('ahinoor_admin_audit_v1'); } catch (e) {}
+      renderAdminAuditLogs();
+      window.showToast("Audit log cleared ✓");
+    };
+
+    function isOwnerAdmin() {
+      return Boolean(currentAdminSession && currentAdminSession.role === 'owner');
+    }
+
+    function applyRolePermissions() {
+      const role = currentAdminSession?.role || 'staff';
+      const isOwner = role === 'owner';
+      const isManager = role === 'manager';
+
+      const adminsTab = document.getElementById('admin-tab-admins');
+      const pwTab = document.getElementById('admin-tab-password');
+      const discTab = document.getElementById('admin-tab-discounts');
+      const adTab = document.getElementById('admin-tab-ad');
+      const recycleTab = document.getElementById('admin-tab-recycle');
+
+      if (adminsTab) adminsTab.classList.toggle('hidden', !isOwner);
+      if (pwTab) pwTab.classList.toggle('hidden', !isOwner);
+      if (discTab) discTab.classList.toggle('hidden', !(isOwner || isManager));
+      if (adTab) adTab.classList.toggle('hidden', !(isOwner || isManager));
+      if (recycleTab) recycleTab.classList.toggle('hidden', !(isOwner || isManager));
+
+      const badge = document.getElementById('admin-user-badge');
+      if (badge && currentAdminSession) {
+        const label = isOwner ? 'Owner' : (isManager ? 'Manager' : 'Staff');
+        badge.textContent = `${label}: ${currentAdminSession.email}`;
+        badge.classList.remove('hidden');
+      }
+    }
+
     async function fetchCloudAdminRecord() {
       try {
         const pwDoc = await getDoc(doc(db, "settings", "admin"));
@@ -546,6 +689,41 @@
       return storedAdminRecord;
     }
 
+    async function fetchCloudAdminUsers() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "admin_users"));
+        if (snap.exists() && Array.isArray(snap.data().users)) {
+          saveLocalAdminUsers(snap.data().users);
+        }
+      } catch (e) {}
+      return adminUsersList;
+    }
+
+    async function saveCloudAdminUsers(list) {
+      saveLocalAdminUsers(list);
+      try {
+        await setDoc(doc(db, "settings", "admin_users"), {
+          users: list,
+          updatedAt: serverTimestamp()
+        });
+      } catch (e) {}
+    }
+
+    function ensureOwnerInList(list, fallbackRec) {
+      const hasOwner = list.some(u => String(u.email || '').toLowerCase() === OWNER_EMAIL);
+      if (!hasOwner) {
+        list.unshift({
+          email: OWNER_EMAIL,
+          role: 'owner',
+          enabled: true,
+          passwordHash: fallbackRec?.passwordHash || '',
+          password: fallbackRec?.password || '',
+          createdAt: new Date().toISOString().slice(0, 10)
+        });
+      }
+      return list;
+    }
+
     async function matchesAdminPassword(entered, rec) {
       const clean = String(entered || '').trim();
       if (!clean) return false;
@@ -556,13 +734,110 @@
       return clean === INITIAL_BOOTSTRAP_PW;
     }
 
+    function getLockoutState() {
+      try { return JSON.parse(localStorage.getItem('ahinoor_admin_lockout_v1') || '{"attempts":0,"until":0}'); }
+      catch (e) { return { attempts: 0, until: 0 }; }
+    }
+
+    function setLockoutState(st) {
+      try { localStorage.setItem('ahinoor_admin_lockout_v1', JSON.stringify(st)); } catch (e) {}
+    }
+
+    function renderAdminUsersList() {
+      const el = document.getElementById('admin-users-list');
+      if (!el) return;
+      const list = ensureOwnerInList([...adminUsersList], storedAdminRecord);
+      el.innerHTML = list.map(u => {
+        const isPrimaryOwner = String(u.email || '').toLowerCase() === OWNER_EMAIL;
+        const roleBadge = u.role === 'owner'
+          ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px] uppercase">Owner</span>'
+          : (u.role === 'manager'
+            ? '<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-bold text-[10px] uppercase">Manager</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[10px] uppercase">Staff</span>');
+        const statusBadge = u.enabled === false
+          ? '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800 font-bold text-[10px] uppercase">Disabled</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold text-[10px] uppercase">Active</span>';
+        return `<div class="p-3 rounded-2xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <strong class="text-xs">${u.email}</strong>${roleBadge}${statusBadge}
+            </div>
+            <p class="text-[10px] text-brand-muted">Added: ${u.createdAt || 'Pre-configured'}</p>
+          </div>
+          ${isPrimaryOwner ? '<span class="text-[10px] font-bold text-brand-muted">Primary Owner (Protected)</span>' : `
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleAdminUserEnabled('${u.email}')" class="px-2.5 py-1 rounded-lg ${u.enabled === false ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900'} font-bold text-[10px]">${u.enabled === false ? 'Enable' : 'Disable'}</button>
+              <button type="button" onclick="removeAdminUser('${u.email}')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold text-[10px]">Remove</button>
+            </div>
+          `}
+        </div>`;
+      }).join('');
+    }
+
+    window.addOrUpdateAdminUser = async function(e) {
+      e.preventDefault();
+      if (!isOwnerAdmin()) return window.showToast("Sirf Owner admins add/update kar sakta hai.");
+      const email = (document.getElementById('new-admin-email')?.value || '').trim().toLowerCase();
+      const pw = (document.getElementById('new-admin-password')?.value || '').trim();
+      const role = (document.getElementById('new-admin-role')?.value || 'staff').trim();
+      if (!email || !email.includes('@') || pw.length < 6) return window.showToast("Valid Gmail aur min 6-char password dein!");
+
+      const hash = await sha256Hex(pw);
+      const next = [...adminUsersList];
+      const existingIdx = next.findIndex(u => String(u.email || '').toLowerCase() === email);
+      const record = {
+        email,
+        role: email === OWNER_EMAIL ? 'owner' : role,
+        enabled: true,
+        password: '',
+        passwordHash: hash,
+        createdAt: existingIdx >= 0 ? (next[existingIdx].createdAt || new Date().toISOString().slice(0, 10)) : new Date().toISOString().slice(0, 10)
+      };
+      if (existingIdx >= 0) next[existingIdx] = record;
+      else next.push(record);
+
+      await saveCloudAdminUsers(next);
+      if (email === OWNER_EMAIL) {
+        const ownerRec = { password: '', passwordHash: hash, isCustom: true };
+        saveLocalAdminRecord(ownerRec);
+        setDoc(doc(db, "settings", "admin"), { ...ownerRec, updatedAt: serverTimestamp() }).catch(() => {});
+      }
+      document.getElementById('admin-add-user-form')?.reset();
+      renderAdminUsersList();
+      logAdminAction('Admin Updated', `${email} (${record.role})`);
+      window.showToast(`Admin saved: ${email} ✓`);
+    };
+
+    window.toggleAdminUserEnabled = async function(email) {
+      if (!isOwnerAdmin()) return window.showToast("Owner only action.");
+      const clean = String(email || '').toLowerCase();
+      if (clean === OWNER_EMAIL) return;
+      const next = adminUsersList.map(u => String(u.email || '').toLowerCase() === clean ? { ...u, enabled: u.enabled === false ? true : false } : u);
+      await saveCloudAdminUsers(next);
+      renderAdminUsersList();
+      logAdminAction('Admin Status Changed', clean);
+      window.showToast("Admin status updated ✓");
+    };
+
+    window.removeAdminUser = async function(email) {
+      if (!isOwnerAdmin()) return window.showToast("Owner only action.");
+      const clean = String(email || '').toLowerCase();
+      if (clean === OWNER_EMAIL) return;
+      if (!confirm(`Remove admin access for ${clean}?`)) return;
+      const next = adminUsersList.filter(u => String(u.email || '').toLowerCase() !== clean);
+      await saveCloudAdminUsers(next);
+      renderAdminUsersList();
+      logAdminAction('Admin Removed', clean);
+      window.showToast(`Removed ${clean} ✓`);
+    };
+
     let cloudOrders = []; let cloudNotifications = []; let cloudDresses = [];
     let suitOverrides = {}; let globalDiscount = { type: 'percent', value: 0 };
     let saleEvent = { name: '', type: 'percent', value: 0, timerEnabled: true, timerEndTs: 0 };
     let spotlightAd = { active: false, articleKey: '', title: '', desc: '', image: '', discType: 'percent', discVal: 0 };
     let seasonMode = 'none'; let bgColorKey = 'dhaaga-rangrez'; let uiThemeKey = 'dhaaga-editorial';
     let knownOrderCodes = new Set(); let sharedAudioCtx = null;
-    let deletedUndoStack = []; let deletedRedoStack = [];
+    let deletedUndoStack = []; let deletedRedoStack = []; let adminUnsubscribers = [];
 
     function getOrderGmail(order) { return (order && (order.customerEmail || order.email || '')).trim(); }
 
@@ -979,7 +1254,7 @@
             ${advanceBadge}${getStatusBadge(o.status, isConfirmed)}`;
 
         const dispatchBar = isCancelled
-          ? `<div class="pt-2 border-t border-[#e5e5e5] dark:border-[#1f332c] text-red-600 dark:text-red-400 font-semibold">This order was cancelled. Dispatch, Notify, Delivered &amp; Print Slip actions are hidden.</div>`
+          ? `<div class="pt-2 border-t border-[#e5e5e5] dark:border-[#1f332c] text-red-600 dark:text-red-400 font-semibold">This order was cancelled${o.cancelReason ? ` (Reason: <strong>${escapeHtml(o.cancelReason)}</strong>)` : ''}. Dispatch, Notify, Delivered &amp; Print Slip actions are hidden.</div>`
           : `<div class="pt-2 border-t border-[#e5e5e5] dark:border-[#1f332c] flex flex-col sm:flex-row items-stretch sm:items-center gap-2"><input type="text" id="postex-input-${o.id}" value="${o.postexTrackingId || ''}" placeholder="PostEx Tracking ID likhein..." class="flex-1 px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-xs" /><button type="button" onclick="markOrderDispatched('${o.id}')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">🚚 Mark Dispatched</button><button type="button" onclick="notifyCustomerDispatch('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition">📲 Notify Dispatch</button><button type="button" onclick="markOrderDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-xs transition">✓ Delivered</button><button type="button" onclick="notifyCustomerDelivered('${o.id}')" class="px-3 py-2 rounded-xl bg-[#25D366]/15 text-[#166534] dark:text-[#4ADE80] border border-[#25D366]/40 hover:bg-[#25D366] hover:text-white font-bold text-xs transition">💬 Review Msg</button></div>`;
 
         const itemsWithPics = (o.items || []).map(it => `<div class="flex items-center gap-3 bg-[#fafafa] dark:bg-[#0f1715] p-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c]"><img src="${resolveItemImage(it)}" onerror="this.src='https://placehold.co/64x80/fafafa/065f46?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" /><div class="min-w-0 flex-1"><p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p><p class="text-[11px] text-brand-muted dark:text-[#a3b8b0]">Size: ${it.size || 'Custom'} ${ageNum ? `• Age: ${ageNum} Yrs` : ''} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p></div></div>`).join('');
@@ -1073,7 +1348,7 @@
         trackingUpdatedAt: nowStr,
         statusHistory: appendOrderStatusLog(docId, nextStatus, 'Confirmed on WhatsApp')
       });
-      window.showToast("Order Confirmed & Customer Cancel Locked 🔒");
+      logAdminAction("Order Confirmed", docId); window.showToast("Order Confirmed & Customer Cancel Locked 🔒");
 
       const waPhone = formatWhatsAppPhone(order.phone);
       const ageNum = extractOrderExactAge(order);
@@ -1107,7 +1382,7 @@
         trackingUpdatedAt: nowStr,
         statusHistory: appendOrderStatusLog(docId, 'Dispatched', `PostEx ID: ${tid}`)
       });
-      window.showToast("Dispatched & Live Tracking Activated 🚚");
+      logAdminAction("Order Dispatched", `${docId} (${tid})`); window.showToast("Dispatched & Live Tracking Activated 🚚");
     };
     window.markOrderDelivered = function(docId) {
       const nowStr = new Date().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
@@ -1134,7 +1409,7 @@
       const target = cloudOrders.find(o => o.id === docId); if (!target) return;
       deletedUndoStack.push({ order: { ...target } }); deletedRedoStack = []; updateUndoRedoButtons();
       cloudOrders = cloudOrders.filter(o => o.id !== docId); saveLocalOrders(getLocalOrders().filter(o => o.id !== docId && o.orderCode !== target.orderCode));
-      renderAdminOrders(); window.showToast("Deleted (Undo available) 🗑️");
+      renderAdminOrders(); logAdminAction("Order Deleted", target.orderCode || docId); window.showToast("Deleted (Undo available) 🗑️");
       if (target.isCloud) deleteDoc(doc(db, "orders", docId)).catch(() => {});
     };
 
@@ -2087,42 +2362,75 @@
       e.preventDefault(); unlockAudioContext();
       const btn = document.getElementById('admin-unlock-btn');
       const errEl = document.getElementById('admin-login-error');
+      const email = (document.getElementById('admin-email-input')?.value || '').trim().toLowerCase();
       const entered = (document.getElementById('admin-password-input')?.value || '').trim();
       errEl.classList.add('hidden');
+
+      const lock = getLockoutState();
+      if (lock.until && Date.now() < lock.until) {
+        const secs = Math.ceil((lock.until - Date.now()) / 1000);
+        errEl.textContent = `Too many failed attempts. ${secs}s baad dobara try karein.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
       if (btn) { btn.disabled = true; btn.textContent = 'VERIFYING...'; }
+      const [cloudRec, users] = await Promise.all([fetchCloudAdminRecord(), fetchCloudAdminUsers()]);
+      const combinedUsers = ensureOwnerInList([...users], cloudRec);
+      const matchedUser = combinedUsers.find(u => String(u.email || '').toLowerCase() === email);
 
-      const cloudRec = await fetchCloudAdminRecord();
-      const valid = await matchesAdminPassword(entered, cloudRec);
-
-      if (valid && cloudRec && !cloudRec.passwordHash) {
-        const upgradedHash = await sha256Hex(entered);
-        const upgradedRec = { password: '', passwordHash: upgradedHash, isCustom: true };
-        saveLocalAdminRecord(upgradedRec);
-        setDoc(doc(db, "settings", "admin"), {
-          password: '',
-          passwordHash: upgradedHash,
-          isCustom: true,
-          updatedAt: serverTimestamp()
-        }, { merge: true }).catch(() => {});
+      let valid = false;
+      if (matchedUser && matchedUser.enabled !== false) {
+        const recToCheck = (email === OWNER_EMAIL && !matchedUser.passwordHash) ? cloudRec : matchedUser;
+        valid = await matchesAdminPassword(entered, recToCheck);
       }
 
       if (btn) { btn.disabled = false; btn.textContent = 'UNLOCK ADMIN DASHBOARD'; }
 
-      if (valid) {
-        try { sessionStorage.setItem('ahinoor_admin_unlocked', 'true'); } catch (err) {}
-        document.getElementById('admin-password-input').value = '';
-        showAdminWorkspace();
-      } else {
+      if (!valid) {
+        const attempts = (lock.attempts || 0) + 1;
+        if (attempts >= MAX_LOGIN_ATTEMPTS) {
+          setLockoutState({ attempts: 0, until: Date.now() + LOCKOUT_MS });
+          errEl.textContent = "5 ghalat attempts! Login 2 minute ke liye lock ho gaya hai.";
+        } else {
+          setLockoutState({ attempts, until: 0 });
+          errEl.textContent = matchedUser && matchedUser.enabled === false
+            ? "Yeh Gmail account disable kar diya gaya hai."
+            : `Ghalat Gmail ya Password (${attempts}/${MAX_LOGIN_ATTEMPTS}).`;
+        }
         errEl.classList.remove('hidden');
+        return;
       }
+
+      setLockoutState({ attempts: 0, until: 0 });
+      const role = email === OWNER_EMAIL ? 'owner' : (matchedUser.role || 'staff');
+      currentAdminSession = { email, role };
+      if (email === OWNER_EMAIL && cloudRec && !cloudRec.passwordHash) {
+        const upgradedHash = await sha256Hex(entered);
+        const upgradedRec = { password: '', passwordHash: upgradedHash, isCustom: true };
+        saveLocalAdminRecord(upgradedRec);
+        setDoc(doc(db, "settings", "admin"), {
+          password: '', passwordHash: upgradedHash, isCustom: true, updatedAt: serverTimestamp()
+        }, { merge: true }).catch(() => {});
+      }
+
+      try {
+        sessionStorage.setItem('ahinoor_admin_unlocked', 'true');
+        sessionStorage.setItem('ahinoor_admin_session', JSON.stringify(currentAdminSession));
+      } catch (err) {}
+      document.getElementById('admin-password-input').value = '';
+      logAdminAction('Admin Login', `Logged in as ${role}`);
+      showAdminWorkspace();
     };
 
     function showAdminWorkspace() {
       document.getElementById('admin-login-view').classList.add('hidden'); document.getElementById('admin-workspace-view').classList.remove('hidden');
-      document.getElementById('admin-logout-btn').classList.remove('hidden'); window.refreshAllAdminData();
+      document.getElementById('admin-logout-btn').classList.remove('hidden'); applyRolePermissions(); renderAdminUsersList(); renderAdminAuditLogs(); window.refreshAllAdminData();
       // Real-time Firestore listeners (orders & notifications)
       try {
-        onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+        adminUnsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
+        adminUnsubscribers = [];
+        adminUnsubscribers.push(onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
           const remoteOrders = snap.docs.map(d => ({ id: d.id, isCloud: true, ...d.data() }));
           const remoteCodes = new Set(remoteOrders.map(o => o.orderCode));
           const localList = getLocalOrders();
@@ -2135,7 +2443,7 @@
           cloudOrders = combined;
           renderAdminOrders();
         }, () => {});
-        onSnapshot(query(collection(db, "admin_notifications"), orderBy("createdAt", "desc")), (snap) => {
+        adminUnsubscribers.push(onSnapshot(query(collection(db, "admin_notifications"), orderBy("createdAt", "desc")), (snap) => {
           const remoteNotifs = snap.docs.map(d => {
             const data = d.data();
             const tStr = data.createdAt && typeof data.createdAt.toDate === 'function' ? data.createdAt.toDate().toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : (data.timeStr || '');
@@ -2152,11 +2460,11 @@
       }, 25000);
     }
 
-    window.logoutAdmin = function() { try { sessionStorage.removeItem('ahinoor_admin_unlocked'); } catch (e) {} document.getElementById('admin-workspace-view').classList.add('hidden'); document.getElementById('admin-logout-btn').classList.add('hidden'); document.getElementById('admin-login-view').classList.remove('hidden'); };
+    window.logoutAdmin = function() { adminUnsubscribers.forEach(fn => { try { fn(); } catch (_) {} }); adminUnsubscribers = []; currentAdminSession = null; try { sessionStorage.removeItem('ahinoor_admin_unlocked'); sessionStorage.removeItem('ahinoor_admin_session'); } catch (e) {} const b = document.getElementById('admin-user-badge'); if (b) b.classList.add('hidden'); document.getElementById('admin-workspace-view').classList.add('hidden'); document.getElementById('admin-logout-btn').classList.add('hidden'); document.getElementById('admin-login-view').classList.remove('hidden'); };
 
     window.switchAdminTab = function(tab) {
       requestAnimationFrame(() => {
-        ['notifications', 'orders', 'ad', 'discounts', 'manage', 'dress', 'bulk', 'recycle', 'password'].forEach(t => {
+        ['notifications', 'orders', 'ad', 'discounts', 'manage', 'dress', 'bulk', 'recycle', 'admins', 'password'].forEach(t => {
           const b = document.getElementById('admin-tab-' + t);
           if (b) { b.classList.toggle('bg-brand-maroon', t === tab); b.classList.toggle('text-white', t === tab); b.classList.toggle('bg-white', t !== tab); }
         });
@@ -2168,12 +2476,14 @@
         document.getElementById('admin-dress-form-wrap').classList.toggle('hidden', tab !== 'dress');
         document.getElementById('admin-bulk-view').classList.toggle('hidden', tab !== 'bulk');
 document.getElementById('panel-recycle').classList.toggle('hidden', tab !== 'recycle');
+        document.getElementById('admin-admins-view').classList.toggle('hidden', tab !== 'admins');
         document.getElementById('admin-password-wrap').classList.toggle('hidden', tab !== 'password');
+        if (tab === 'admins') { renderAdminUsersList(); renderAdminAuditLogs(); }
         if (tab === 'recycle' && window.renderRecycleBinUI) window.renderRecycleBinUI();
       });
     };
 
-    try { if (sessionStorage.getItem('ahinoor_admin_unlocked') === 'true') showAdminWorkspace(); } catch (e) {}
+    try { if (sessionStorage.getItem('ahinoor_admin_unlocked') === 'true') { currentAdminSession = JSON.parse(sessionStorage.getItem('ahinoor_admin_session') || 'null') || { email: OWNER_EMAIL, role: 'owner' }; showAdminWorkspace(); } } catch (e) {}
   
     function safeLocalSetQuota(key, valStr) {
       try { localStorage.setItem(key, valStr); return true; }
