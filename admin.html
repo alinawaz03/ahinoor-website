@@ -182,6 +182,7 @@
           <button type="button" id="panel-undo-btn" onclick="undoDeletedOrder()" disabled class="px-3 py-2 rounded-xl bg-amber-400/20 text-amber-900 dark:text-amber-300 border border-amber-400/50 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">↩️ Undo</button>
           <button type="button" id="panel-redo-btn" onclick="redoDeletedOrder()" disabled class="px-3 py-2 rounded-xl bg-brand-teal/15 text-brand-teal dark:text-[#4ADE80] border border-brand-teal/40 text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">↪️ Redo</button>
           <button type="button" onclick="exportOrdersToExcel()" class="px-3.5 py-2 rounded-xl bg-[#065f46] hover:bg-[#022c22] text-white text-xs font-bold shadow-xs transition">📊 Excel (.csv)</button>
+          <button type="button" id="admin-postex-batch-btn" onclick="exportPostExBatchCSV()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition">🚚 PostEx Batch CSV</button>
           <button type="button" onclick="refreshAllAdminData()" class="px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] text-xs font-bold text-brand-teal hover:underline">↻ Refresh</button>
         </div>
       </div>
@@ -845,6 +846,22 @@
       window.showToast(`Parcel location updated: ${locVal} 📍`);
     };
 
+        window.exportPostExBatchCSV = function() {
+      const confirmed = (cloudOrders || []).filter(o => o.status === 'Confirmed' || (o.confirmed && o.status === 'Pending'));
+      if (confirmed.length === 0) return window.showToast("Koi Confirmed order dispatch ke liye nahi hai.");
+      const headers = ["Order Ref Number", "Customer Name", "Customer Phone", "Delivery Address", "COD Amount", "Order Detail", "Pieces"];
+      const esc = (v) => '"' + String(v ?? '').replace(/[\r\n]+/g, ' ').replace(/"/g, '""') + '"';
+      const rows = confirmed.map(o => {
+        const pieces = (o.items || []).reduce((s, it) => s + Number(it.qty || 1), 0);
+        const detail = (o.items || []).map(it => `${it.title} (${it.size || 'Custom'}) x${it.qty || 1}`).join(' | ');
+        return [o.orderCode || '', o.customerName || '', o.phone || '', o.address || '', o.total || 0, detail, pieces || 1].map(esc).join(',');
+      });
+      const blob = new Blob(["\uFEFF" + [headers.map(esc).join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Ahinoor_PostEx_Batch_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      window.showToast(`PostEx Batch CSV exported (${confirmed.length} orders) 🚚`);
+    };
+
     window.exportOrdersToExcel = function() {
       if (!cloudOrders || cloudOrders.length === 0) return window.showToast("Export karne ke liye koi order maujood nahi hai.");
       const headers = ["Order ID", "Date & Time", "Customer Name", "Exact Age", "Gmail Address", "Phone Number", "Delivery Address / Notes", "Ordered Items", "Total Price (PKR)", "PostEx Tracking ID", "Current Location", "Advance Status", "Status"];
@@ -913,9 +930,13 @@
       const ageFilter = document.getElementById('admin-order-age-filter')?.value || 'all';
 
       const phoneCounts = {};
+      const cancelledPhoneCounts = {};
       cloudOrders.forEach(ord => {
         const pk = String(ord.phone || '').replace(/\D/g, '').slice(-10);
-        if (pk.length >= 10) phoneCounts[pk] = (phoneCounts[pk] || 0) + 1;
+        if (pk.length >= 10) {
+          phoneCounts[pk] = (phoneCounts[pk] || 0) + 1;
+          if (ord.status === 'Cancelled') cancelledPhoneCounts[pk] = (cancelledPhoneCounts[pk] || 0) + 1;
+        }
       });
 
       const visibleOrders = cloudOrders.filter(ord => {
@@ -939,6 +960,7 @@
 
       container.innerHTML = visibleOrders.map(o => {
         const pk = String(o.phone || '').replace(/\D/g, '').slice(-10);
+        const riskTag = (pk.length >= 10 && cancelledPhoneCounts[pk] > 0) ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-full bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300 font-bold text-[10px] uppercase">⚠️ ${cancelledPhoneCounts[pk]} Cancelled</span>` : '';
         const repeatTag = (pk.length >= 10 && phoneCounts[pk] > 1) ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300 font-bold text-[10px] uppercase">🔁 Repeat</span>` : '';
         const ageNum = extractOrderExactAge(o);
         const agePill = ageNum ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 font-extrabold text-[10px]">🎂 Exact Age: ${ageNum} Yrs</span>` : '';
@@ -962,7 +984,7 @@
 
         const itemsWithPics = (o.items || []).map(it => `<div class="flex items-center gap-3 bg-[#fafafa] dark:bg-[#0f1715] p-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c]"><img src="${resolveItemImage(it)}" onerror="this.src='https://placehold.co/64x80/fafafa/065f46?text=Suit'" alt="${it.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 bg-white" /><div class="min-w-0 flex-1"><p class="font-bold text-brand-charcoal dark:text-[#F3EFEA] truncate">${it.title}</p><p class="text-[11px] text-brand-muted dark:text-[#a3b8b0]">Size: ${it.size || 'Custom'} ${ageNum ? `• Age: ${ageNum} Yrs` : ''} • Qty: ${it.qty || 1} ${it.price ? `• ${window.formatPKR(it.price * (it.qty || 1))}` : ''}</p></div></div>`).join('');
 
-        return `<div class="bg-white dark:bg-[#18221e] p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-bold text-sm text-brand-maroon dark:text-[#f0d48a]">${o.orderCode}</span><span class="mx-1.5 text-brand-muted">•</span><span class="font-bold">${o.customerName}</span><span class="text-brand-muted dark:text-[#a3b8b0]">(${o.phone})</span>${repeatTag}${agePill}${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}<span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span></div><div class="flex flex-wrap items-center gap-1.5">${topControls}</div></div><p class="text-brand-muted dark:text-[#a3b8b0]"><strong>Address / Notes:</strong> ${o.address}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#f0d48a]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}${renderOrderTrackingTimeline(o)}${renderOrderStatusHistoryHtml(o)}${dispatchBar}</div>`;
+        return `<div class="bg-white dark:bg-[#18221e] p-4 rounded-2xl border border-[#e5e5e5] dark:border-[#1f332c] space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-bold text-sm text-brand-maroon dark:text-[#f0d48a]">${o.orderCode}</span><span class="mx-1.5 text-brand-muted">•</span><span class="font-bold">${o.customerName}</span><span class="text-brand-muted dark:text-[#a3b8b0]">(${o.phone})</span>${repeatTag}${riskTag}${agePill}${gmailAddr ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold text-[11px]">✉️ ${gmailAddr}</span>` : ''}<span class="block sm:inline sm:ml-2 text-[11px] font-semibold text-brand-teal dark:text-[#4ADE80]">🕒 ${dtLabel}</span></div><div class="flex flex-wrap items-center gap-1.5">${topControls}</div></div><p class="text-brand-muted dark:text-[#a3b8b0]"><strong>Address / Notes:</strong> ${o.address}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsWithPics}</div>${o.total ? `<p class="font-bold text-brand-maroon dark:text-[#f0d48a]">Total: ${window.formatPKR(o.total)} (Free Delivery)</p>` : ''}${renderOrderTrackingTimeline(o)}${renderOrderStatusHistoryHtml(o)}${dispatchBar}</div>`;
       }).join('');
     }
 
