@@ -119,7 +119,7 @@
       <form onsubmit="verifyAdminPassword(event)" class="space-y-3 text-left">
         <div>
           <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0] mb-1">Authorized Gmail</label>
-          <input type="email" id="admin-email-input" required autocomplete="username" placeholder="alinawazpk25@gmail.com" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm focus:outline-none focus:border-brand-maroon" />
+          <input type="email" id="admin-email-input" required autocomplete="username" placeholder="Enter your admin Gmail" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm focus:outline-none focus:border-brand-maroon" />
         </div>
         <div>
           <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0] mb-1">Password</label>
@@ -2381,8 +2381,15 @@
 
       let valid = false;
       if (matchedUser && matchedUser.enabled !== false) {
-        const recToCheck = (email === OWNER_EMAIL && !matchedUser.passwordHash) ? cloudRec : matchedUser;
-        valid = await matchesAdminPassword(entered, recToCheck);
+        if (email === OWNER_EMAIL) {
+          // Check settings/admin (cloudRec) first, then matchedUser if it has a hash
+          valid = await matchesAdminPassword(entered, cloudRec);
+          if (!valid && matchedUser.passwordHash) {
+            valid = await matchesAdminPassword(entered, matchedUser);
+          }
+        } else {
+          valid = await matchesAdminPassword(entered, matchedUser);
+        }
       }
 
       if (btn) { btn.disabled = false; btn.textContent = 'UNLOCK ADMIN DASHBOARD'; }
