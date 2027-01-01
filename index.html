@@ -877,6 +877,9 @@
       <button type="button" id="dr-chip-girls" onclick="filterProducts('girls'); setDrChipActive('girls')" class="dr-pill-btn">Girls Co-ords</button>
       <button type="button" id="dr-chip-women" onclick="filterProducts('women'); setDrChipActive('women')" class="dr-pill-btn">Women Kurtis</button>
       <button type="button" id="dr-chip-frocks" onclick="filterProducts('frocks'); setDrChipActive('frocks')" class="dr-pill-btn">Frocks &amp; Peplums</button>
+      <button type="button" id="dr-chip-cotton" onclick="quickFabricSearch('cotton')" class="dr-pill-btn">Cotton</button>
+      <button type="button" id="dr-chip-lawn" onclick="quickFabricSearch('lawn')" class="dr-pill-btn">Lawn</button>
+      <button type="button" id="dr-chip-cambric" onclick="quickFabricSearch('cambric')" class="dr-pill-btn">Cambric</button>
     </div>
 
     <!-- Search & Sort Bar -->
@@ -1365,6 +1368,7 @@
         <div class="flex items-center justify-center gap-2">
           <p id="receipt-order-id" class="font-display text-2xl font-bold text-[#065f46] dark:text-[#f0d48a]">AHN-0000</p>
           <button type="button" onclick="copyCurrentReceiptOrderId()" class="px-2.5 py-1 rounded-md bg-white dark:bg-[#16211e] border border-[#e5e5e5] dark:border-[#263833] text-[10px] font-bold hover:border-[#065f46]">Copy ID</button>
+          <button type="button" id="receipt-copy-summary-btn" onclick="copyReceiptSummaryForWhatsApp()" class="px-2.5 py-1 rounded-md bg-[#25D366]/15 text-[#166534] dark:text-[#4ADE80] border border-[#25D366]/40 text-[10px] font-bold hover:bg-[#25D366] hover:text-white transition">Copy Summary</button>
         </div>
         <p id="receipt-customer-info" class="text-xs text-[#525252] dark:text-gray-400"></p>
       </div>
@@ -1815,6 +1819,13 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => window.showToast(label)).catch(() => window.showToast(txt));
       } else { window.showToast(txt); }
+    };
+
+        window.copyReceiptSummaryForWhatsApp = function() {
+      const code = document.getElementById('receipt-order-id')?.textContent?.trim() || 'AHN-0000';
+      const info = document.getElementById('receipt-customer-info')?.textContent?.trim() || '';
+      const txt = `AHINOOR Order Receipt\nOrder #: ${code}\nCustomer: ${info}\nTrack: https://ahinoor.online\nWhatsApp: +92 315 4124959`;
+      window.copyTextToClipboard(txt, 'Order summary copied for WhatsApp ✓');
     };
 
     window.copyCurrentReceiptOrderId = function() {
@@ -2508,6 +2519,16 @@
     };
 
     window.toggleWishlistFilter = function() { showOnlyWishlist = !showOnlyWishlist; updateWishlistUI(); renderProducts(window.currentFilter); document.getElementById('collection').scrollIntoView({ behavior: 'smooth' }); };
+        window.quickFabricSearch = function(term) {
+      const cs = document.getElementById('catalog-search');
+      const hs = document.getElementById('home-search');
+      if (cs) cs.value = term;
+      if (hs) hs.value = term;
+      searchQuery = String(term || '').trim().toLowerCase();
+      visibleCatalogLimit = CATALOG_BATCH_SIZE;
+      renderProducts(window.currentFilter);
+    };
+
     window.handleCatalogSearch = () => {
       const val = document.getElementById('catalog-search').value;
       const homeInp = document.getElementById('home-search');
@@ -3258,7 +3279,7 @@ Promise.allSettled([
             ${getStatusBadge(o.status)}
           </div>
           <div class="space-y-1">${(o.items || []).map(it => `<div>• ${it.title} (${it.size || 'Custom'}) x${it.qty || 1}</div>`).join('')}</div>
-          ${o.postexTrackingId ? `<p class="text-[#065f46] dark:text-[#4ADE80] font-bold">PostEx Tracking ID: <span class="font-mono">${o.postexTrackingId}</span></p>` : ''}
+          ${o.postexTrackingId ? `<div class="flex flex-wrap items-center gap-2 text-[#065f46] dark:text-[#4ADE80] font-bold"><span>PostEx ID: <span class="font-mono">${o.postexTrackingId}</span></span><button type="button" onclick="copyTextToClipboard('${o.postexTrackingId}', 'Tracking ID copied ✓')" class="px-2 py-0.5 rounded bg-white dark:bg-[#16211e] border border-[#e5e5e5] text-[10px] font-bold text-[#262626] dark:text-white">Copy</button><button type="button" onclick="closeHistoryModal(); openTrackModal('${o.postexTrackingId}');" class="px-2 py-0.5 rounded bg-[#065f46] text-white text-[10px] font-bold">Track Live</button></div>` : ''}
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <button type="button" onclick="reorderPastOrder('${o.orderCode}')" class="px-3 py-1.5 rounded-md bg-[#065f46] hover:bg-[#022c22] text-white font-bold text-[11px]">Reorder</button>
             ${(o.status === 'Pending' && !o.confirmed && !o.cancelLocked) ? `<button type="button" onclick="customerCancelOrderByCode('${o.orderCode}', false)" class="px-3 py-1.5 rounded-md bg-[#b91c1c] text-white font-bold text-[11px]">Cancel Order</button>` : ''}
