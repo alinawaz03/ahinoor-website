@@ -117,26 +117,16 @@
         <p class="text-xs text-brand-muted dark:text-[#a3b8b0] mt-1">Authorized store owner access only.</p>
       </div>
       <form onsubmit="verifyAdminPassword(event)" class="space-y-3 text-left">
-        <div>
+        <div id="admin-login-email-wrap" class="hidden">
           <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0] mb-1">Authorized Gmail</label>
-          <input type="email" id="admin-email-input" required autocomplete="username" placeholder="Enter your admin Gmail" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm focus:outline-none focus:border-brand-maroon" />
+          <input type="email" id="admin-email-input" autocomplete="username" placeholder="Enter your admin Gmail" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm focus:outline-none focus:border-brand-maroon" />
         </div>
         <div>
           <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted dark:text-[#a3b8b0] mb-1">Password</label>
           <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Enter Admin Password" class="w-full px-4 py-3 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm focus:outline-none focus:border-brand-maroon" />
         </div>
-        <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold text-center">Incorrect Gmail or password.</p>
-        <div id="admin-lockout-reset-wrap" class="hidden pt-1 text-center space-y-1.5">
-          <button type="button" onclick="clearAdminLockoutAndSync()" class="text-[11px] font-bold text-brand-maroon dark:text-[#f0d48a] underline">Clear Lockout &amp; Sync Cloud</button>
-          <button type="button" onclick="toggleOwnerRecoveryBox()" class="block mx-auto text-[10px] font-semibold text-brand-muted hover:text-brand-maroon underline">Owner Password Reset (Set New Password)</button>
-          <div id="owner-recovery-box" class="hidden p-3 rounded-xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] space-y-2 text-left">
-            <p class="text-[10px] text-brand-muted">Apna naya Owner password (min 6 chars) set karein — yeh <strong>alinawazpk25@gmail.com</strong> ke liye save ho jayega:</p>
-            <input type="password" id="owner-recovery-new-pw" minlength="6" placeholder="New Owner Password" class="w-full px-3 py-2 rounded-lg border border-[#e5e5e5] dark:border-[#1f332c] bg-white dark:bg-[#18221e] text-xs" />
-            <button type="button" onclick="applyOwnerRecoveryPassword()" class="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold">Save New Owner Password</button>
-          </div>
-        </div>
+        <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold text-center">Incorrect admin password.</p>
         <button type="submit" id="admin-unlock-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">UNLOCK ADMIN DASHBOARD</button>
-        <p class="text-[10px] text-center text-brand-muted dark:text-[#a3b8b0]">Owner aur sirf approved Gmail accounts ko login ki ijazat hai.</p>
       </form>
     </div>
   </main>
@@ -497,6 +487,17 @@
         <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Current Password *</label><input type="password" id="pw-current" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
         <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">New Password *</label><input type="password" id="pw-new" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
         <div><label class="block text-[10px] font-bold uppercase tracking-wider mb-1">Confirm New Password *</label><input type="password" id="pw-confirm" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-[#fafafa] dark:bg-[#0f1715] text-sm" /></div>
+        <div class="p-3.5 rounded-2xl bg-[#fafafa] dark:bg-[#0f1715] border border-[#e5e5e5] dark:border-[#1f332c] space-y-2.5">
+          <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+            <input type="checkbox" id="pw-require-email-toggle" onchange="toggleEmailLoginRequirement(this.checked)" class="rounded text-brand-maroon" />
+            <span>Require Gmail + Password on Login</span>
+          </label>
+          <div id="pw-login-email-wrap" class="hidden space-y-1">
+            <label class="block text-[10px] font-bold uppercase tracking-wider">Login Gmail Address</label>
+            <input type="email" id="pw-login-email" placeholder="e.g., alinawazpk25@gmail.com" class="w-full px-3 py-2 rounded-xl border border-[#e5e5e5] dark:border-[#1f332c] bg-white dark:bg-[#18221e] text-xs" />
+          </div>
+          <p class="text-[10px] text-brand-muted dark:text-[#a3b8b0]">Off ho to sirf purane password se login hoga. On kar ke Gmail save karein to login par Gmail + Password dono mangega.</p>
+        </div>
         <button type="submit" id="pw-submit-btn" class="w-full py-3.5 bg-brand-maroon hover:bg-brand-maroonDark text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">🔑 UPDATE ADMIN PASSWORD</button>
       </form>
     </section>
@@ -564,7 +565,49 @@
     const INITIAL_BOOTSTRAP_PW = "ahinoor2026";
     const MAX_LOGIN_ATTEMPTS = 5;
     const LOCKOUT_MS = 2 * 60 * 1000;
-    let storedAdminRecord = { password: '', passwordHash: '', isCustom: false };
+        let emailLoginConfig = { enabled: false, email: '' };
+
+    function loadEmailLoginConfig() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('ahinoor_email_login_cfg') || 'null');
+        if (raw && typeof raw === 'object') {
+          emailLoginConfig = { enabled: Boolean(raw.enabled && raw.email), email: String(raw.email || '').trim().toLowerCase() };
+        }
+      } catch (_) {}
+    }
+    loadEmailLoginConfig();
+
+    function syncLoginEmailUI() {
+      loadEmailLoginConfig();
+      const wrap = document.getElementById('admin-login-email-wrap');
+      const inp = document.getElementById('admin-email-input');
+      const showEmail = Boolean(emailLoginConfig.enabled && emailLoginConfig.email);
+      if (wrap) wrap.classList.toggle('hidden', !showEmail);
+      if (inp) {
+        inp.required = showEmail;
+        if (!showEmail) inp.value = '';
+      }
+      const pwToggle = document.getElementById('pw-require-email-toggle');
+      const pwWrap = document.getElementById('pw-login-email-wrap');
+      const pwEmail = document.getElementById('pw-login-email');
+      if (pwToggle) pwToggle.checked = showEmail;
+      if (pwWrap) pwWrap.classList.toggle('hidden', !showEmail);
+      if (pwEmail && emailLoginConfig.email) pwEmail.value = emailLoginConfig.email;
+    }
+
+    window.toggleEmailLoginRequirement = function(checked) {
+      const pwWrap = document.getElementById('pw-login-email-wrap');
+      if (pwWrap) pwWrap.classList.toggle('hidden', !checked);
+      if (!checked) {
+        emailLoginConfig = { enabled: false, email: '' };
+        try { localStorage.setItem('ahinoor_email_login_cfg', JSON.stringify(emailLoginConfig)); } catch (_) {}
+        syncLoginEmailUI();
+        setDoc(doc(db, "settings", "admin"), { requireEmailLogin: false, loginEmail: '', updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
+        window.showToast("Simple password login enabled ✓");
+      }
+    };
+
+let storedAdminRecord = { password: '', passwordHash: '', isCustom: false };
     let adminUsersList = [];
     let currentAdminSession = null;
     let adminAuditLogs = [];
@@ -691,6 +734,14 @@
             passwordHash: d.passwordHash ? String(d.passwordHash).trim() : '',
             isCustom: Boolean(d.isCustom || d.passwordHash || (d.password && d.password !== INITIAL_BOOTSTRAP_PW))
           };
+          if (d.requireEmailLogin && d.loginEmail) {
+            emailLoginConfig = { enabled: true, email: String(d.loginEmail).trim().toLowerCase() };
+            try { localStorage.setItem('ahinoor_email_login_cfg', JSON.stringify(emailLoginConfig)); } catch (_) {}
+          } else if (d.requireEmailLogin === false) {
+            emailLoginConfig = { enabled: false, email: '' };
+            try { localStorage.setItem('ahinoor_email_login_cfg', JSON.stringify(emailLoginConfig)); } catch (_) {}
+          }
+          syncLoginEmailUI();
           saveLocalAdminRecord(rec);
           return rec;
         }
@@ -2324,18 +2375,29 @@
       if (!ok) return window.showToast("Current password is incorrect!");
 
       const nextHash = await sha256Hex(next);
+      const reqEmail = Boolean(document.getElementById('pw-require-email-toggle')?.checked);
+      const loginEmail = (document.getElementById('pw-login-email')?.value || '').trim().toLowerCase();
+      if (reqEmail && (!loginEmail || !loginEmail.includes('@'))) {
+        return window.showToast("Gmail + Password login ke liye valid Gmail likhein!");
+      }
+      emailLoginConfig = reqEmail ? { enabled: true, email: loginEmail } : { enabled: false, email: '' };
+      try { localStorage.setItem('ahinoor_email_login_cfg', JSON.stringify(emailLoginConfig)); } catch (_) {}
+
       const newRec = { password: '', passwordHash: nextHash, isCustom: true };
       saveLocalAdminRecord(newRec);
       document.getElementById('admin-password-form').reset();
-      window.showToast("Admin password updated & hashed! 🔑");
+      syncLoginEmailUI();
+      window.showToast(reqEmail ? `Password & Gmail login (${loginEmail}) saved! 🔑` : "Admin password updated & hashed! 🔑");
 
       try {
         await setDoc(doc(db, "settings", "admin"), {
           password: '',
           passwordHash: nextHash,
           isCustom: true,
+          requireEmailLogin: emailLoginConfig.enabled,
+          loginEmail: emailLoginConfig.email,
           updatedAt: serverTimestamp()
-        });
+        }, { merge: true });
       } catch (err) {}
     };
 
@@ -2421,8 +2483,8 @@
       e.preventDefault(); unlockAudioContext();
       const btn = document.getElementById('admin-unlock-btn');
       const errEl = document.getElementById('admin-login-error');
-      const email = (document.getElementById('admin-email-input')?.value || '').trim().toLowerCase();
       const entered = (document.getElementById('admin-password-input')?.value || '').trim();
+      const enteredEmail = (document.getElementById('admin-email-input')?.value || '').trim().toLowerCase();
       errEl.classList.add('hidden');
 
       const lock = getLockoutState();
@@ -2430,26 +2492,16 @@
         const secs = Math.ceil((lock.until - Date.now()) / 1000);
         errEl.textContent = `Too many failed attempts. ${secs}s baad dobara try karein.`;
         errEl.classList.remove('hidden');
-        const rw = document.getElementById('admin-lockout-reset-wrap'); if (rw) rw.classList.remove('hidden');
         return;
       }
 
       if (btn) { btn.disabled = true; btn.textContent = 'VERIFYING...'; }
-      const [cloudRec, users] = await Promise.all([fetchCloudAdminRecord(), fetchCloudAdminUsers()]);
-      const combinedUsers = ensureOwnerInList([...users], cloudRec);
-      const matchedUser = combinedUsers.find(u => String(u.email || '').toLowerCase() === email);
+      const cloudRec = await fetchCloudAdminRecord();
+      loadEmailLoginConfig();
 
-      let valid = false;
-      if (matchedUser && matchedUser.enabled !== false) {
-        if (email === OWNER_EMAIL) {
-          // Check settings/admin (cloudRec) first, then matchedUser if it has a hash
-          valid = await matchesAdminPassword(entered, cloudRec);
-          if (!valid && matchedUser.passwordHash) {
-            valid = await matchesAdminPassword(entered, matchedUser);
-          }
-        } else {
-          valid = await matchesAdminPassword(entered, matchedUser);
-        }
+      let valid = await matchesAdminPassword(entered, cloudRec);
+      if (valid && emailLoginConfig.enabled && emailLoginConfig.email) {
+        valid = (enteredEmail === emailLoginConfig.email);
       }
 
       if (btn) { btn.disabled = false; btn.textContent = 'UNLOCK ADMIN DASHBOARD'; }
@@ -2461,18 +2513,19 @@
           errEl.textContent = "5 ghalat attempts! Login 2 minute ke liye lock ho gaya hai.";
         } else {
           setLockoutState({ attempts, until: 0 });
-          errEl.textContent = matchedUser && matchedUser.enabled === false
-            ? "Yeh Gmail account disable kar diya gaya hai."
-            : `Ghalat Gmail ya Password (${attempts}/${MAX_LOGIN_ATTEMPTS}).`;
+          errEl.textContent = emailLoginConfig.enabled
+            ? `Incorrect Gmail or password (${attempts}/${MAX_LOGIN_ATTEMPTS}).`
+            : `Incorrect admin password (${attempts}/${MAX_LOGIN_ATTEMPTS}).`;
         }
         errEl.classList.remove('hidden');
         return;
       }
 
       setLockoutState({ attempts: 0, until: 0 });
-      const role = email === OWNER_EMAIL ? 'owner' : (matchedUser.role || 'staff');
-      currentAdminSession = { email, role };
-      if (email === OWNER_EMAIL && cloudRec && !cloudRec.passwordHash) {
+      const activeEmail = (emailLoginConfig.enabled && emailLoginConfig.email) ? emailLoginConfig.email : OWNER_EMAIL;
+      currentAdminSession = { email: activeEmail, role: 'owner' };
+
+      if (cloudRec && !cloudRec.passwordHash) {
         const upgradedHash = await sha256Hex(entered);
         const upgradedRec = { password: '', passwordHash: upgradedHash, isCustom: true };
         saveLocalAdminRecord(upgradedRec);
@@ -2486,7 +2539,7 @@
         sessionStorage.setItem('ahinoor_admin_session', JSON.stringify(currentAdminSession));
       } catch (err) {}
       document.getElementById('admin-password-input').value = '';
-      logAdminAction('Admin Login', `Logged in as ${role}`);
+      logAdminAction('Admin Login', 'Unlocked admin panel');
       showAdminWorkspace();
     };
 
